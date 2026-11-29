@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Brand Builders Hub – Prototype</title>
+<title>Brand Builders Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
@@ -316,6 +316,7 @@ a.btn{color:var(--ink);text-decoration:none;display:inline-flex;align-items:cent
 @media(max-width:899px){.wrow{grid-template-columns:1fr}}
 #login{position:fixed;inset:0;z-index:500;background:var(--bg);display:none;align-items:center;justify-content:center;padding:20px}.lgbox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;width:100%;max-width:400px}.lglogo{margin-bottom:18px}.lglogo svg{height:28px;width:auto}.lgl{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}#login input{width:100%}body.locked{overflow:hidden}
 #role,#role+.dd,.pv{display:none!important}
+.proto{display:none!important}
 </style>
 </head>
 <body>
@@ -682,7 +683,7 @@ const AIFEED=CLEAN?[]:[
  [`Wrote blog briefs for ${S.work.filter(w=>/^Blog/.test(w.t)).length} December blogs`,"Nov 15"],
  ["Wrote October report summaries for 11 clients","Nov 3"],
  [`Built ${S.work.length} November deliverables for ${new Set(S.work.map(w=>w.cid)).size} businesses from their packages`,"Nov 1"]];
-function aiPanel(n){return `<div class="card aifeed"><div class="row" style="justify-content:space-between;margin-bottom:2px"><b style="font-size:16px">Done by Dave</b><span class="s">This week</span></div>${AIFEED.slice(0,n||7).map(a=>`<div class="a"><div class="spark">${SPARK}</div><div class="grow">${esc(a[0])}<div class="s">${a[1]}</div></div></div>`).join("")}</div>`}
+function aiPanel(n){if(!AIFEED.length)return "";return `<div class="card aifeed"><div class="row" style="justify-content:space-between;margin-bottom:2px"><b style="font-size:16px">Done by Dave</b><span class="s">This week</span></div>${AIFEED.slice(0,n||7).map(a=>`<div class="a"><div class="spark">${SPARK}</div><div class="grow">${esc(a[0])}<div class="s">${a[1]}</div></div></div>`).join("")}</div>`}
 const ISPH=()=>matchMedia("(max-width:899px)").matches;
 matchMedia("(max-width:899px)").addEventListener("change",()=>{try{render()}catch(e){}});
 function phRow(ic,t,v,on,red){return `<button class="prow" onclick="${on}"><span class="pic">${svgI(ic)}</span><span class="pt">${t}</span><span class="pv2 ${red?"red":""}">${v}</span><span class="chev">›</span></button>`}
