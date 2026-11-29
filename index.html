@@ -1396,6 +1396,23 @@ const _render2=render;render=function(){_render2();if(loaded&&document.getElemen
 (()=>{const q=new URLSearchParams(location.search).get("google");if(!q)return;history.replaceState(null,"",location.pathname);
  window.__gmsg=q.startsWith("connected:")?"Google connected: "+q.slice(10):q==="cancelled"?"Google sign-in was cancelled.":"Google didn't connect. Try again.";
  window.__gopen=true})();
+// ---------- Dave: real drafts ----------
+async function askDave(ask){const {data:{session}}=await sb.auth.getSession();const r=await fetch(SB_URL+"/functions/v1/dave",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify({ask})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Dave couldn't write that");return j.text}
+function leadFacts(l){return [`Lead: ${l.n}`,l.biz&&`Business: ${l.biz}`,l.trade&&`Trade: ${l.trade}`,l.needs&&l.needs.length&&`Wants help with: ${l.needs.join(", ")}`,l.note&&`Their note: ${l.note}`,`Came in from: ${l.src[0]}, ${ago(l.days).toLowerCase()}`,`Stage: ${l.step}`,l.texted&&`We already texted them once.`].filter(Boolean).join("\n")}
+textLead=async function(id){const l=S.leads.find(x=>x.id===id);const first=l.n.split(" ")[0];
+ openSheet(`<h1 style="margin-top:0">Text ${esc(first)}</h1><div class="s" id="dvst" style="margin-bottom:8px">Dave is writing…</div><textarea class="fi" id="dvtxt" style="min-height:140px;width:100%">${esc(fillMsg(S.autos[0].msg,l))}</textarea>
+ <div class="btns" style="margin-top:12px"><button class="btn p" onclick="sendLeadText('${id}')">${ISPH()?"Open in Messages":"Copy text"}</button><button class="btn" onclick="redoDave('${id}')">Write another</button></div>
+ <div class="s" style="white-space:normal;margin-top:8px">Sends from your phone for now. Once the carriers approve your Brand Builders number, it sends from the app.</div>`);
+ redoDave(id)}
+async function redoDave(id){const l=S.leads.find(x=>x.id===id);const st=$("#dvst");if(st)st.textContent="Dave is writing…";
+ try{const t=await askDave((l.texted?"Write a short, friendly follow-up text to this lead who hasn't replied yet.":"Write the first text to this new lead, thanking them and asking for a quick call this week.")+"\n\n"+leadFacts(l));const ta=$("#dvtxt");if(ta)ta.value=t;if($("#dvst"))$("#dvst").textContent="Dave wrote this. Edit it if you want, then send."}
+ catch(e){if($("#dvst"))$("#dvst").textContent=/ANTHROPIC/.test(e.message)?"Dave isn't connected yet, so here's your standard welcome text.":"Dave couldn't write one right now, so here's your standard welcome text."}}
+function sendLeadText(id){const l=S.leads.find(x=>x.id===id);const m=$("#dvtxt").value.trim();if(!m)return;
+ if(ISPH()&&l.phone){location.href="sms:"+l.phone.replace(/[^\d+]/g,"")+"?&body="+encodeURIComponent(m)}else{navigator.clipboard&&navigator.clipboard.writeText(m);toast("Copied. Send it to "+(l.phone||"them")+" from your phone.")}
+ (S.comments[l.id]=S.comments[l.id]||[]).push({who:"alex",t:"Texted: "+m,at:new Date().toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})});
+ l.texted=new Date();if(l.step==="New")l.step="Contacted";closeSheet();render()}
+daveDraft=async function(k){const el=document.getElementById("cmp_"+k);const T=thr(k);const hist=T.items.slice(-8).map(m=>(m.dir==="in"?"Them: ":"Us: ")+m.t).join("\n");const l=S.leads.find(x=>x.id===k),c=S.clients.find(x=>x.id===k);
+ el.value="Dave is writing…";try{el.value=await askDave(`Write the next reply in this text conversation with ${l?"a lead":c?"a client":"someone"} (${l?l.n:c?c.n:k}).\n\n${hist||"(no messages yet)"}`)}catch(e){el.value="";toast(e.message)}el.focus()}
 
 </script>
 </body>
