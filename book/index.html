@@ -171,7 +171,7 @@ textarea{min-height:76px;resize:vertical}
 <footer class="foot">Brand Builders · <a href="/privacy">Privacy</a></footer>
 <script>
 const API="https://kkbdneocxikgilizbtbo.supabase.co/functions/v1/book";
-const q=new URLSearchParams(location.search);const code=q.get("l")||"";
+const q=new URLSearchParams(location.search);const code=q.get("l")||(location.pathname.replace(/^\/(book\/?)?/,"").split("/")[0])||"";
 const myTz=Intl.DateTimeFormat().resolvedOptions().timeZone;let tz=myTz;
 let SL=[],day=null,slot=null;const $=id=>document.getElementById(id);
 const dkey=iso=>new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(iso));
