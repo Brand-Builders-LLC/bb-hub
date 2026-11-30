@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" href="/icon-192.png"><meta name="theme-color" content="#00cc66"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="BB Hub">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Brand Builders Hub</title>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" href="/icon-192.png"><meta name="theme-color" content="#00cc66"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="BB Hub"><title>Brand Builders Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
@@ -1418,9 +1418,10 @@ async function mcall(body){const {data:{session}}=await sb.auth.getSession();con
 async function fillMeta(){const g=document.getElementById("gcard");if(!g||document.getElementById("fbcard"))return;const el=document.createElement("div");el.id="fbcard";g.appendChild(el);
  el.innerHTML='<div class="card s">Checking Facebook…</div>';const s=await mcall({action:"status"});
  el.innerHTML=`<div class="card"><b>Facebook lead ads</b><div class="s" style="white-space:normal;margin:2px 0 8px">New leads land here within seconds with every form answer and the ad they came from.</div>
- ${s.error?`<div class="s" style="white-space:normal;margin-bottom:8px">Not connected yet. Paste a Facebook access token from Graph API Explorer to connect your Brand Builders page.</div><div class="row" style="gap:8px"><input id="fbtok" style="flex:1" placeholder="Paste access token"><button class="btn p" onclick="fbConnect()">Connect</button></div>`:(s.pages||[]).map(p=>`<div class="erow"><div class="grow"><b>${esc(p.name)}</b><div class="s">${p.live?"Live: new leads come in automatically":"Connected. Pull leads once to switch on live leads."}</div></div></div>`).join("")||'<div class="s">No pages found for this connection.</div>'}
- ${s.error?"":`<button class="btn p" style="margin-top:10px" id="fbsync" onclick="fbSync()">Pull leads from the last 90 days</button>`}</div>`}
-async function fbConnect(){const v=($("#fbtok").value||"").trim();if(!v)return toast("Paste the token first.");const r=await mcall({action:"connect",token:v});if(r.error)return toast(r.error);toast("Connected: "+r.pages.join(", "));const el=document.getElementById("fbcard");if(el)el.remove();render()}
+ ${s.error?`<div class="s" style="white-space:normal;margin-bottom:8px">Not connected yet. Connect your Brand Builders Facebook page with your own Facebook login.</div><button class="btn p" id="fbgo" onclick="fbConnect()">Connect Facebook</button>`:(s.pages||[]).map(p=>`<div class="erow"><div class="grow"><b>${esc(p.name)}</b><div class="s">${p.live?"Live: new leads come in automatically":"Connected. Pull leads once to switch on live leads."}</div></div></div>`).join("")||'<div class="s">No pages found for this connection.</div>'}
+ ${s.error?"":`<div class="row" style="gap:8px;margin-top:10px"><button class="btn p" id="fbsync" onclick="fbSync()">Pull leads from the last 90 days</button><button class="btn" onclick="fbConnect()">Reconnect</button></div>`}</div>`}
+async function fbConnect(){const b=$("#fbgo");if(b){b.disabled=true;b.textContent="Opening Facebook…"}const r=await mcall({action:"oauth"});if(r.error){if(b){b.disabled=false;b.textContent="Connect Facebook"}return toast(r.error)}location.href=r.url}
+(function(){const q=new URLSearchParams(location.search);if(!q.get("fb"))return;const m=q.get("msg")||"";history.replaceState(null,"",location.pathname);let n=0;const t=setInterval(()=>{n++;if(typeof loaded!=="undefined"&&loaded){clearInterval(t);if(q.get("fb")==="ok")loadAll().then(()=>{render();toast(m)});else toast(m)}if(n>60)clearInterval(t)},500)})();
 async function fbSync(){const b=$("#fbsync");if(b){b.disabled=true;b.textContent="Pulling leads…"}const r=await mcall({action:"sync"});
  if(r.error){toast(r.error);if(b){b.disabled=false;b.textContent="Pull leads from the last 90 days"}return}
  await loadAll();toast(`Found ${r.found} Facebook leads: ${r.added} new, ${r.updated} filled in.`);const el=document.getElementById("fbcard");if(el)el.remove();render()}
