@@ -312,6 +312,8 @@ a.btn{color:var(--ink);text-decoration:none;display:inline-flex;align-items:cent
 .bdt{display:inline-block;width:10px;height:10px;border-radius:50%;background:#d9dfdb;margin-right:5px;flex:none;vertical-align:middle}.bdt.g{background:var(--acc)}.bdt.h{background:#fff;box-shadow:inset 0 0 0 2.5px var(--acc)}
 .aic{width:34px;height:34px;border-radius:10px;background:#eef4f0;color:var(--grn);display:grid;place-items:center;flex:none}.aic svg{width:18px;height:18px}
 .wlist{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.wrow{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;align-items:start}.wrow:last-child{border-bottom:0}.wrow:hover{background:#fafcfb}.wc{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.tbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}@media(min-width:900px){.tbar{grid-template-columns:repeat(4,minmax(0,1fr))}}.tb{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;text-align:left;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:6px;color:var(--ink)}.tb:hover{border-color:#b7c7bd}.tbn{font-weight:650;font-size:14px}.tbt{height:6px;border-radius:9px;background:#e8eeea;overflow:hidden}.tbt i{display:block;height:100%;background:var(--acc)}.tbs{font-size:12px;color:var(--mut)}
+.wg{border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:10px;overflow:hidden}.wgh{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#f6f8f7}.wgh b{flex:1;min-width:0;font-size:15px}.wi{display:flex;align-items:center;gap:12px;padding:11px 12px;border-top:1px solid var(--line)}.wi .t{font-size:15px}.wgh .mini{white-space:nowrap}.wi.miss{cursor:pointer;color:var(--mut)}.ck{width:26px;height:26px;border-radius:50%;border:2px solid #b7c7bd;background:#fff;flex:none;cursor:pointer;padding:0;position:relative}.ck.plan{border-style:dashed;border-color:#c77700}.ck.appr{border-color:#1f2b24;background:linear-gradient(90deg,#1f2b24 50%,#fff 50%)}.ck.live{background:var(--acc);border-color:var(--acc)}.ck.live:after{content:"";position:absolute;left:8px;top:4px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 .wchip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font:inherit;font-size:13px;background:#fff;cursor:pointer;max-width:100%;color:var(--ink)}.wchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wchip i{width:8px;height:8px;border-radius:50%;flex:none}.wchip:hover{border-color:#b7c7bd}.wchip.miss{border-style:dashed;color:var(--mut)}.wchip.miss i{background:#c77700}
 @media(max-width:899px){.wrow{grid-template-columns:1fr}}
 #login{position:fixed;inset:0;z-index:500;background:var(--bg);display:none;align-items:center;justify-content:center;padding:20px}.lgbox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;width:100%;max-width:400px}.lglogo{margin-bottom:18px}.lglogo svg{height:28px;width:auto}.lgl{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}#login input{width:100%}body.locked{overflow:hidden}
@@ -375,7 +377,7 @@ a.btn{color:var(--ink);text-decoration:none;display:inline-flex;align-items:cent
   <button class="btn" id="signout" style="padding:6px 12px;font-size:13px" onclick="signOut()">Sign out</button><select id="role" hidden title="Preview as" style="max-width:150px;font-size:13px">
     <option value="owner">Owner</option>
     <optgroup label="IP Marketing"><option value="lead">IP lead</option><option value="web">Web builder</option><option value="dom">Domains &amp; social</option></optgroup>
-    <option value="masuum">Masuum</option>
+    <option value="masuum">Masum</option>
   </select>
 </header>
 <aside id="side"></aside>
@@ -392,9 +394,9 @@ const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const PEOPLE = {
   alex:{n:"Alex",c:"#1f2b24"},
   lead:{n:"Jeremy",c:"#3d5a4a",co:"IP"},
-  web:{n:"Web builder",c:"#5f7a6b",co:"IP"},
-  dom:{n:"Domains & social",c:"#7a6a4f",co:"IP",i:"S"},
-  masuum:{n:"Masuum",c:"#0b6e4f"},
+  web:{n:"Cody",c:"#5f7a6b",co:"IP"},
+  dom:{n:"Meredith",c:"#7a6a4f",co:"IP"},
+  masuum:{n:"Masum",c:"#0b6e4f"},
   dave:{n:"Dave",c:"#00b35a"}
 };
 const fixName = n => ({"Eduardonunes":"Eduardo Nunes","José gregorio Jimenez mota":"José Gregorio Jimenez Mota","Rickky Minhnguyen":"Rickky Minh Nguyen","Oswaldo Herndandez":"Oswaldo Hernandez"}[n]||n);
@@ -454,7 +456,7 @@ function ans(c,doc){c.pk.ans=c.pk.ans||{};if(!c.pk.ans[doc]){c.pk.ans[doc]={};if
 function newPacket(c,sent){c.pk={code:Math.random().toString(36).slice(2,8),sent:sent||null,opened:null,done:{},sig:null}}
 S.clients.filter(c=>c.kind==="onboarding").forEach(c=>{c.stage=0;newPacket(c,null);syncOnb(c)});
 function syncOnb(c){const L=ONB.length-1;c.onb=ONB.map((t,i)=>({t,d:i===0?!!c.pk.sent:i===L?!!(c.onb&&c.onb[L]&&c.onb[L].d):!!c.pk.done[(DOCS.find(x=>x.onb===i)||{}).k]}))}
-// ---------- blogs (from Masuum's tracker sheet) ----------
+// ---------- blogs (from Masum's tracker sheet) ----------
 const BL=[];
 const MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const CURM=TODAY.getMonth(),CURY=TODAY.getFullYear();
@@ -581,7 +583,7 @@ function actOf(c){const L=[],co=blogOf(c.id),yr=+TODAY-365*864e5;
  return L.filter(x=>+x[0]>yr).sort((a,b)=>b[0]-a[0])}
 const actRow=x=>`<div class="item"><span class="aic">${svgI(x[1])}</span><div class="grow"><div class="t" style="white-space:normal">${esc(x[2])}</div><div class="s">${fmtS(x[0])}</div></div></div>`;
 function actCard(c){const A=actOf(c);return `<div id="sec-act"><h2>Everything we've done</h2><div class="list">${A.slice(0,6).map(actRow).join("")||'<div class="empty">Nothing logged yet</div>'}</div>${A.length>6?`<button class="btn" style="width:100%;margin-top:8px" onclick="openSheet('<div class=s>${esc(c.n).replace(/'/g,"")}</div><h1>Everything we\\'ve done</h1><div class=list>'+actOf(C('${c.id}')).map(actRow).join('')+'</div>')">See all ${A.length}</button>`:""}</div>`}
-// ---------- Masuum's board (replaces his Google Sheet) ----------
+// ---------- Masum's board (replaces his Google Sheet) ----------
 const RATE={blog:35,local:40,page:35,gbp:10,photo:3};
 const LOCALK=["venturefence","premiumfence","libertyfencedeckco","legacyfence"];
 BL.forEach(co=>{co.rate=LOCALK.includes(co.k)?RATE.local:RATE.blog;co.own=["fencingunlimited","cahabaoutdoor"].includes(co.k);co.per=/2/.test(co.freq||"")?2:1});
@@ -595,21 +597,77 @@ function wCity(co){if(!co.cid)return "";const nx=cityNext(co)[0];const a=cityAsk
  return `<button class="wchip miss" onclick="event.stopPropagation();${a?`openAsk('${a.id}')`:`cityList('${co.k}')`}"><i></i><span>${esc(needTitle(co))}</span></button>`}
 function addSlot(k,M){const co=BCO(k);const b={t:"",mi:M%12,yr:Math.floor(M/12),st:"plan",id:k+"_n"+Date.now()};co.b.push(b);render();openBlog(b.id)}
 function invLines(){const L=[];wCos().forEach(co=>{const bs=co.b.filter(b=>bWhen(b)===NOWM&&(b.st==="appr"||b.st==="live"));const ps=(co.cities||[]).filter(x=>x.st!=="plan"&&x.m===NOWM);
-  if(bs.length)L.push([co,`${bs.length} blog${bs.length>1?"s":""} × $${co.rate}`,bs.length*co.rate]);if(ps.length)L.push([co,`${ps.length} city page${ps.length>1?"s":""} × $${RATE.page}`,ps.length*RATE.page])});return L}
+  if(bs.length)L.push([co,`${bs.length} blog${bs.length>1?"s":""} × $${co.rate}`,bs.length*co.rate]);if(ps.length)L.push([co,`${ps.length} city page${ps.length>1?"s":""} × $${RATE.page}`,ps.length*RATE.page]);const lps=(co.lp||[]).filter(x=>x.st!=="todo"&&x.m===NOWM);if(lps.length)L.push([co,`${lps.length} landing page${lps.length>1?"s":""} × $${RATE.page}`,lps.length*RATE.page])});return L}
+function wStats(M){const cos=wCos();let all=0,live=0,need=0;cos.forEach(co=>{const bs=co.b.filter(b=>bWhen(b)===M);all+=Math.max(co.per,bs.length);live+=bs.filter(b=>b.st==="live").length;need+=bs.filter(b=>b.st==="plan").length+Math.max(0,co.per-bs.length)});return {all,live,need}}
 function writer(){const M=NOWM+wm,cos=wCos(),cl=cos.filter(c=>!c.own),own=cos.filter(c=>c.own);
- const inM=cos.flatMap(co=>{const bs=co.b.filter(b=>bWhen(b)===M);return bs.concat(Array(Math.max(0,co.per-bs.length)).fill({st:"plan"}))});
- const n=s=>inM.filter(b=>b.st===s).length, waitC=cl.filter(co=>!cityNext(co).length).length;
- const L=invLines(),tot=L.reduce((s,x)=>s+x[2],0),bb=L.filter(x=>!x[0].own).reduce((s,x)=>s+x[2],0);
- const head=headCard({kick:"Writer board",title:"Masuum's board",sub:"Every client's blogs and city pages in one place. This replaces the Google Sheet.",
-  acts:[["Plan topics","pen","planTopics()",1],["Invoice","money","jump('sec-inv')"],["Team chat","text","tab('chat')"]],
+ const bs=wStats(M),cpub=cos.reduce((n,co)=>n+(co.cities||[]).filter(c=>c.st==="live"&&c.m===NOWM).length,0),cneed=cl.filter(co=>!cityNext(co).length).length;
+ const lpo=cos.reduce((n,co)=>n+(co.lp||[]).filter(x=>x.st!=="live").length,0),ctd=cos.filter(co=>(co.ct||{})[M]).length;
+ const ww=k=>{const a=S.work.filter(w=>w.m===NOWM&&w.t.startsWith(k));return `${a.filter(w=>w.done).length} of ${a.length} done`};
+ const L=invLines(),tot=L.reduce((s,x)=>s+x[2],0);
+ const head=headCard({kick:"Writer board",title:`${PEOPLE.masuum.n}'s board`,sub:"Tap a block to manage it. Everything you check off shows up for the team right away.",
+  acts:[["Plan topics","pen","planTopics()",1],["Team chat","text","tab('chat')"]],
   extra:`<div class="seg" style="margin-top:16px">${[0,1,2].map(i=>`<button class="${wm===i?"on":""}" onclick="wm=${i};render()">${MN[(NOWM+i)%12]}</button>`).join("")}</div>`,
-  tiles:[["flag","Need a topic",n("plan"),"jump('sec-wb')",n("plan")?"r":""],["pen","To write",n("topic"),"jump('sec-wb')"],["check","Written, waiting to publish",n("appr"),"jump('sec-wb')"],["star","Published",n("live"),"jump('sec-wb')"],["pin","Waiting on client cities",waitC,"jump('sec-wb')"],["money",`${MN[NOWM%12]} invoice so far`,"$"+tot,"jump('sec-inv')"]]});
+  tiles:[["pen","Blogs",`${bs.live} of ${bs.all} published${bs.need?` · ${bs.need} need a topic`:""}`,"wBlogs()",bs.need?"r":""],
+   ["pin","City pages",`${cpub} published this month${cneed?` · ${cneed} need cities`:""}`,"wCities()",cneed?"r":""],
+   ["globe","Landing pages",lpo?`${lpo} in progress`:"Add one when a client needs it","wLand()"],
+   ["check","Citations",`${ctd} of ${cos.length} done`,"wCits()"],
+   ["flag","Google Business posts",ww("Google Business"),"wWork('Google Business')"],
+   ["star","Library photos",ww("Library photos"),"wWork('Library photos')"]]});
  const row=co=>`<div class="wrow" ${co.cid?`onclick="go('dlv',{id:'${co.cid}'})"`:""}><div class="wn"><div class="t" style="white-space:normal">${esc(co.n)}</div><div class="s">${co.per}/mo · ${co.plan||"Growth"}${co.loc?" · "+esc(co.loc):""}</div></div><div class="wc">${wSlots(co,M)}${wm===0?wCity(co):""}</div></div>`;
- const inv=`<div id="sec-inv"><h2>${MN[NOWM%12]} invoice (builds itself)</h2><div class="card"><div class="s" style="white-space:normal;margin-bottom:8px">Counts what's marked written or published this month. Citations are free.</div>${L.map(x=>`<div class="row" style="padding:7px 0;border-top:1px solid var(--line)"><div class="grow" style="font-size:14px">${esc(x[0].n)}${x[0].own?' <span class="tag">Your company</span>':""}<div class="s">${x[1]}</div></div><b>$${x[2]}</b></div>`).join("")||'<div class="empty">Nothing written yet this month</div>'}
+ const inv=`<div class="card" style="margin-top:22px;display:flex;align-items:center;gap:12px;cursor:pointer" onclick="wInv()"><div class="grow"><b>${MN[NOWM%12]} invoice so far</b><div class="s">Builds itself from what you mark written or published</div></div><b>$${tot}</b><span class="chev">›</span></div>`;
+ return head+`<h2>Clients · ${MN[M%12]}</h2><div class="wlist">${cl.map(row).join("")}</div><h2>Your companies</h2><div class="wlist">${own.map(row).join("")}</div>${inv}`}
+const wSeg=fn=>`<div class="seg" style="margin:4px 0 6px">${[0,1,2].map(i=>`<button class="${wm===i?"on":""}" onclick="wm=${i};render();${fn}()">${MN[(NOWM+i)%12]}</button>`).join("")}</div>`;
+const wLink=v=>{v=(v||"").trim();if(!/\.[a-z]{2,}/i.test(v))return "";return /^https?:/.test(v)?v:"https://"+v};
+function wGrp(co,right,btn,rows){return `<div class="wg"><div class="wgh"><b>${esc(co.n)}</b><span class="s">${right}</span>${btn}</div>${rows}</div>`}
+// ---- Blogs
+let wRe=null;
+function wBlogs(){wRe=wBlogs;const M=NOWM+wm;const body=wCos().map(co=>{const bs=co.b.filter(b=>bWhen(b)===M);const miss=Math.max(0,co.per-bs.length);
+  return wGrp(co,`${bs.filter(b=>b.st==="live").length} of ${Math.max(co.per,bs.length)} published`,`<button class="mini" onclick="wAddBlog('${co.k}',${M})">+ Add</button>`,
+   bs.map(b=>wbRow(b)).join("")+Array(miss).fill(0).map(()=>`<div class="wi miss" onclick="wAddBlog('${co.k}',${M})"><span class="ck plan"></span><div class="grow">Add a topic</div></div>`).join(""))}).join("");
+ openSheet(`<h1>Blogs</h1><div class="s" style="white-space:normal">Tap the circle to move a blog along: to write → written → published. Tap a title to change it.</div>${wSeg("wBlogs")}${body}`)}
+function wbRow(b){const lab={plan:"Needs a topic",topic:"To write",appr:"Written",live:"Published"}[b.st]||"";
+ return `<div class="wi"><button class="ck ${b.st}" onclick="wStep('${b.id}')" aria-label="Next step"></button><div class="grow" style="cursor:pointer;min-width:0" onclick="wEditT('${b.id}')"><div class="t" style="white-space:normal;${b.t?"":"color:var(--mut)"}">${esc(b.t||"Tap to add a topic")}</div><div class="s">${lab}${b.live?` · <a href="${esc(b.live)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">view</a>`:""}</div></div></div>`}
+function wStep(id){const [co,b]=findB(id);if(!b)return;
+ if(b.st==="plan")return wEditT(id);
+ if(b.st==="topic"){b.st="appr";toast("Marked written.")}
+ else if(b.st==="appr"){const v=wLink(prompt("Paste the link to the blog on their website"));if(!v){toast("Add the link to mark it published.");return}b.live=v;b.st="live";toast("Published. It goes in the monthly report.")}
+ else{b.st="appr";toast("Moved back to written.")}
+ syncW(id);render();(wRe||wBlogs)()}
+function wEditT(id){const [co,b]=findB(id);const v=prompt("Blog topic",b.t||"");if(v===null||!v.trim())return;b.t=v.trim();if(b.st==="plan")b.st="topic";syncW(id);render();(wRe||wBlogs)()}
+function wAddBlog(k,M){const co=BCO(k);const v=prompt("New blog topic for "+co.n);if(v===null||!v.trim())return;const bs=co.b.filter(b=>bWhen(b)===M);const empty=bs.find(b=>!b.t);
+ if(empty){empty.t=v.trim();empty.st="topic";syncW(empty.id)}else co.b.push({t:v.trim(),mi:M%12,yr:Math.floor(M/12),st:"topic",id:k+"_n"+Date.now()});render();wBlogs()}
+// ---- City pages
+function wCities(){wRe=wCities;const body=wCos().map(co=>{const a=co.cities||[],pub=a.filter(c=>c.st==="live").length,nx=a.filter(c=>c.st!=="live").slice(0,3);
+  return wGrp(co,`${pub} published · ${a.length} cities`,`<button class="mini" onclick="cityList('${co.k}')">Cities</button>`,
+   nx.map(c=>`<div class="wi"><button class="ck ${c.st==="written"?"appr":"topic"}" onclick="wcStep('${c.id}')" aria-label="Next step"></button><div class="grow"><div class="t">${esc(c.n)}</div><div class="s">${CST[c.st]}</div></div></div>`).join("")||`<div class="wi miss" onclick="cityList('${co.k}')"><span class="ck plan"></span><div class="grow">No cities waiting. Tap to add the cities they serve.</div></div>`)}).join("");
+ openSheet(`<h1>City pages</h1><div class="s" style="white-space:normal">Built top to bottom from each client's city list. Tap the circle: written → published.</div>${body}`)}
+function wcStep(id){const [co,c]=findC(id);if(!c)return;if(c.st==="plan"){c.st="written";c.m=NOWM;toast("Marked written.")}
+ else if(c.st==="written"){const v=wLink(prompt("Paste the link to the city page on their website"));if(!v){toast("Add the link to mark it published.");return}c.live=v;c.st="live";c.m=NOWM;c.at=new Date(TODAY);toast("Published.")}
+ cSync(id);render();(wRe||wCities)()}
+// ---- Landing pages (special pages that aren't city pages)
+function wLand(){wRe=wLand;const body=wCos().map(co=>{const a=co.lp||[];
+  return wGrp(co,`${a.filter(x=>x.st==="live").length} published`,`<button class="mini" onclick="wAddLp('${co.k}')">+ Add</button>`,
+   a.filter(x=>x.st!=="live"||x.m===NOWM).map(x=>`<div class="wi"><button class="ck ${x.st==="written"?"appr":x.st==="live"?"live":"topic"}" onclick="wlStep('${co.k}','${x.id}')" aria-label="Next step"></button><div class="grow"><div class="t" style="white-space:normal">${esc(x.t)}</div><div class="s">${x.st==="live"?"Published":x.st==="written"?"Written":"To write"}${x.live?` · <a href="${esc(x.live)}" target="_blank" rel="noopener">view</a>`:""}</div></div></div>`).join(""))}).join("");
+ openSheet(`<h1>Landing pages</h1><div class="s" style="white-space:normal">Special pages that aren't city pages, like a service, product or promo page. Add one, then tap the circle: written → published.</div>${body}`)}
+function wAddLp(k){const co=BCO(k);const v=prompt("Landing page for "+co.n+" (for example: Aluminum fence page)");if(v===null||!v.trim())return;co.lp=co.lp||[];co.lp.push({id:uid("P"),t:v.trim(),st:"todo"});render();wLand()}
+function wlStep(k,id){const co=BCO(k),x=(co.lp||[]).find(y=>y.id===id);if(!x)return;
+ if(x.st==="todo"){x.st="written";x.m=NOWM;toast("Marked written.")}
+ else if(x.st==="written"){const v=wLink(prompt("Paste the link to the page on their website"));if(!v){toast("Add the link to mark it published.");return}x.live=v;x.st="live";x.m=NOWM;toast("Published.")}
+ else{x.st="written";toast("Moved back to written.")}render();(wRe||wLand)()}
+// ---- Citations (one per blog client each month)
+function wCits(){wRe=null;const M=NOWM+wm;const rows=wCos().map(co=>{const x=(co.ct||{})[M];return `<div class="wi"><button class="ck ${x?"live":"topic"}" onclick="wCit('${co.k}',${M})" aria-label="Done"></button><div class="grow"><div class="t">${esc(co.n)}</div><div class="s">${x?"Done"+(x.site?" · "+esc(x.site):""):"1 citation this month"}</div></div></div>`}).join("");
+ openSheet(`<h1>Citations</h1><div class="s" style="white-space:normal">One citation a month for every company we do blogs for. Tap the circle when it's added.</div>${wSeg("wCits")}<div class="wg">${rows}</div>`)}
+function wCit(k,M){const co=BCO(k);co.ct=co.ct||{};if(co.ct[M]){delete co.ct[M];toast("Unchecked.")}else{const v=prompt("Which site was it added to? (optional)","");if(v===null)return;co.ct[M]={site:v.trim(),at:new Date().toISOString()};toast("Citation checked off.")}render();wCits()}
+// ---- Google Business posts / library photos (this month's checklist items)
+function wWork(k){wRe=null;const ws=S.work.filter(w=>w.m===NOWM&&w.t.startsWith(k));
+ openSheet(`<h1>${k==="Google Business"?"Google Business posts":"Library photos"}</h1><div class="s">${MN[NOWM%12]} · tap the circle when it's done.</div><div class="wg">${ws.map(w=>`<div class="wi"><button class="ck ${w.done?"live":w.wr?"appr":"topic"}" onclick="wWT('${w.id}','${k}')" aria-label="Done"></button><div class="grow"><div class="t">${esc((C(w.cid)||{}).n||"")}</div><div class="s">${esc(w.t)}${w.fin&&PEOPLE[w.fin]?(w.done?" · live":w.wr?" · waiting on "+esc(PEOPLE[w.fin].n)+" to put it live":" · then "+esc(PEOPLE[w.fin].n)+" puts it live"):""}</div></div></div>`).join("")||'<div class="empty">Nothing this month</div>'}</div>`)}
+function wWT(id,k){const w=S.work.find(x=>x.id===id);if(!w)return;if(w.fin&&role==="masuum"){if(w.done)return toast(PEOPLE[w.fin].n+" already put this live.");w.wr=!w.wr;toast(w.wr?"Marked written. "+PEOPLE[w.fin].n+" puts it live.":"Unchecked.")}else{w.done=!w.done;if(w.done)w.wr=true}render();(wRe||(()=>wWork(k)))()}
+// ---- Invoice (moved off the home screen into its own pop-up)
+function wInv(){const L=invLines(),tot=L.reduce((s,x)=>s+x[2],0),bb=L.filter(x=>!x[0].own).reduce((s,x)=>s+x[2],0);
+ openSheet(`<h1>${MN[NOWM%12]} invoice</h1><div class="s" style="white-space:normal;margin-bottom:8px">Counts what's marked written or published this month. Citations are free.</div><div class="card">${L.map(x=>`<div class="row" style="padding:7px 0;border-top:1px solid var(--line)"><div class="grow" style="font-size:14px">${esc(x[0].n)}${x[0].own?' <span class="tag">Your company</span>':""}<div class="s">${x[1]}</div></div><b>$${x[2]}</b></div>`).join("")||'<div class="empty">Nothing written yet this month</div>'}
  <div class="row" style="padding:9px 0 0;border-top:1px solid var(--line)"><div class="grow"><b>Total</b><div class="s">Brand Builders $${bb} · Fencing Unlimited / Cahaba $${tot-bb}</div></div><b style="font-size:18px">$${tot}</b></div>
  <button class="btn p" style="width:100%;margin-top:12px" onclick="toast('Sent to Alex for approval. Pay through Payoneer once approved.')">Send to Alex</button></div>
- <h2>Rates</h2><div class="card"><div class="kv"><div>Blog</div><div>$${RATE.blog} ($${RATE.local} localized)</div><div>City page</div><div>$${RATE.page}</div><div>Google post</div><div>$${RATE.gbp}</div><div>Photo</div><div>$${RATE.photo}</div><div>Citations</div><div>Free</div></div></div></div>`;
- return head+`<div class="two"><div id="sec-wb"><h2>Clients · ${MN[M%12]}</h2><div class="wlist">${cl.map(row).join("")}</div><h2>Your companies</h2><div class="wlist">${own.map(row).join("")}</div></div><div>${inv}</div></div>`}
+ <h2>Rates</h2><div class="card"><div class="kv"><div>Blog</div><div>$${RATE.blog} ($${RATE.local} localized)</div><div>City or landing page</div><div>$${RATE.page}</div><div>Google post</div><div>$${RATE.gbp}</div><div>Photo</div><div>$${RATE.photo}</div><div>Citations</div><div>Free</div></div></div>`)}
 function planTopics(){const cos=wCos();openSheet(`<h1>Plan topics</h1><p class="s" style="white-space:normal">Pick a client and type topics, one per line. They fill the next open months in order, ${"1 or 2"} a month depending on their plan.</p>
  <select id="ptc" style="width:100%;margin-bottom:10px">${cos.map(co=>`<option value="${co.k}">${esc(co.n)} (${co.per}/mo)</option>`).join("")}</select>
  <textarea class="fi" id="ptt" style="min-height:180px;width:100%" placeholder="Best fence for sloped yards in Denver&#10;Cedar vs vinyl for Denver weather"></textarea>
@@ -664,8 +722,8 @@ const mineW=w=>w.who===me()||w.fin===me();
 const finTxt=w=>w.fin?` · then ${PEOPLE[w.fin].n} publishes`:"";
 const isOver=w=>!w.done&&w.due<TODAY;
 const me=()=>role==="owner"?"alex":role;
-const seesAll=()=>role==="owner"||role==="lead";
-const can={leads:()=>role==="owner",costs:()=>role==="owner"};
+const seesAll=()=>role!=="masuum";
+const can={leads:()=>role!=="masuum",costs:()=>role==="owner"};
 function go(v,p={}){quietClose();stack.push({v,...p});render();toTop()}
 function back(){quietClose();if(stack.length>1)stack.pop();render();toTop()}
 function tab(v){quietClose();stack=v==="home"?[{v}]:[{v:"home"},{v}];render();toTop()}
@@ -710,7 +768,7 @@ function phoneHome(){const all=S.work,over=all.filter(isOver).length,newL=S.lead
     pt("doc","Onboarding",ob+" in setup","filt='onboarding';tab('clients')"),
     can.costs()&&pt("money","Costs & profit",money(t.p)+"/mo","go('costs')")
   ].filter(Boolean).join("")}</div>`}
-function home(){if(role==="masuum")return writer();if(ISPH())return phoneHome();
+function home(){if(role==="masuum")return writer();if(ISPH())return phoneHome();if(["lead","dom","web"].includes(role))return teamHome();
   const all=S.work, done=all.filter(w=>w.done).length;
   const newL=S.leads.filter(l=>l.step==="New");
   const over=all.filter(isOver), mine=all.filter(mineW);
@@ -745,7 +803,7 @@ function hub(ic,n,s,on,cnt,red,ex){return `<button class="hub" onclick="${on}"><
 function need(c,t,s,on){return `<div class="need" onclick="${on}"><span class="dot" style="background:${c}"></span><div class="grow"><div class="t">${esc(t)}</div><div class="s">${esc(s)}</div></div><span class="chev">›</span></div>`}
 function overByClient(){const m={};S.work.filter(isOver).forEach(w=>{const n=C(w.cid).n;m[n]=(m[n]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
 function totals(){let fee=0,wl=0,ads=0;S.clients.forEach(c=>{fee+=+S.costs[c.id].fee||0;wl+=+S.costs[c.id].wl||0;ads+=+S.costs[c.id].ads||0});return{fee,wl,ads,p:fee-wl-ads}}
-function moneyLine(){const t=totals();return `<div class="row" style="justify-content:space-between"><div><div class="s">Monthly fees</div><b>${money(t.fee)}</b></div><div><div class="s">Google Ads</div><b>${money(t.ads)}</b></div><div><div class="s">IP + Masuum</div><b>${money(t.wl)}</b></div><div><div class="s">Profit</div><b style="color:var(--grn)">${money(t.p)}</b></div></div>`}
+function moneyLine(){const t=totals();return `<div class="row" style="justify-content:space-between"><div><div class="s">Monthly fees</div><b>${money(t.fee)}</b></div><div><div class="s">Google Ads</div><b>${money(t.ads)}</b></div><div><div class="s">IP + Masum</div><b>${money(t.wl)}</b></div><div><div class="s">Profit</div><b style="color:var(--grn)">${money(t.p)}</b></div></div>`}
 
 function ini(n){const w=String(n).replace(/[^A-Za-z ]/g," ").trim().split(/\s+/);return ((w[0]||"?")[0]+(w[1]?w[1][0]:"")).toUpperCase()}
 function avl(n,kind,dot){const cls=kind==="Client"?"c":kind==="New caller"?"k":"l";return `<span class="avl ${cls}">${/^\(\d/.test(n)?svgI("phone"):esc(ini(n))}${dot?'<i></i>':""}</span>`}
@@ -991,7 +1049,7 @@ function work(p){
   if(f==="topics")cl=cl.filter(c=>{const co=blogOf(c.id);return co&&bThis(co).concat(bNext(co)).some(b=>!b.t)});
   cl.sort((a,b)=>its(b).filter(isOver).length-its(a).filter(isOver).length);
   const d=S.work.filter(w=>w.done).length;
-  const wt=S.asks.filter(a=>a.st==="open");return `<div class="row" style="justify-content:space-between;align-items:center"><h1>Monthly deliverables</h1><button class="btn p" onclick="go('writer')">Masuum's board</button></div>${wt.length?`<div class="card" style="cursor:pointer" onclick="wf='wait';render()"><b>Waiting on ${new Set(wt.map(a=>a.cid)).size} clients</b><div class="s" style="white-space:normal">Dave asked for ${wt.length} things by text and email and is reminding them every ${AR.every} days.${wt.some(askFell)?` <span style="color:var(--red)">${wt.filter(askFell).length} haven't answered in ${AR.fall}+ days. Give them a call.</span>`:""}</div></div>`:""}
+  const wt=S.asks.filter(a=>a.st==="open");return `<div class="row" style="justify-content:space-between;align-items:center"><h1>Monthly deliverables</h1><button class="btn p" onclick="go('writer')">Masum's board</button></div>${wt.length?`<div class="card" style="cursor:pointer" onclick="wf='wait';render()"><b>Waiting on ${new Set(wt.map(a=>a.cid)).size} clients</b><div class="s" style="white-space:normal">Dave asked for ${wt.length} things by text and email and is reminding them every ${AR.every} days.${wt.some(askFell)?` <span style="color:var(--red)">${wt.filter(askFell).length} haven't answered in ${AR.fall}+ days. Give them a call.</span>`:""}</div></div>`:""}
   <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><b>${MONTH}: ${d} of ${S.work.length} done</b><span class="s" style="color:var(--red)">${S.work.filter(isOver).length} overdue</span></div><div class="bar"><i style="width:${d/S.work.length*100}%"></i></div></div>
   <div class="row" style="margin-bottom:10px"><select onchange="wf=this.value;render()">${[["all","All businesses"],["behind","Behind"],["open","Not finished"],["mine","Has my items"],["appr","Blogs written, not published"],["topics","Blog topics to pick"],["wait","Waiting on the client"]].map(o=>`<option value="${o[0]}" ${f===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select><span class="s">${cl.length} businesses</span></div>
   <div class="cgrid t2">${cl.map(c=>{const a=its(c),dn=a.filter(w=>w.done).length,ov=a.filter(isOver).length;const who=[...new Set(a.filter(w=>!w.done).flatMap(w=>w.fin?[w.who,w.fin]:[w.who]))];
@@ -1016,9 +1074,9 @@ function costs(){
   const rows=S.clients.filter(c=>c.kind!=="onboarding"||S.costs[c.id].fee);
   const t=totals();
   return `<h1>Costs & profit</h1>
-  <div class="note">Fees from QuickBooks recurring invoices. Google Ads is the ad budget inside each fee. IP + Masuum is from IP's August invoice and Masuum's October invoice. Fencing Unlimited and Cahaba aren't here because you don't bill yourself. Only you can see this page.</div>
+  <div class="note">Fees from QuickBooks recurring invoices. Google Ads is the ad budget inside each fee. IP + Masum is from IP's August invoice and Masum's October invoice. Fencing Unlimited and Cahaba aren't here because you don't bill yourself. Only you can see this page.</div>
   <div class="card">${moneyLine()}</div>
-  <div class="card" style="padding:6px 8px;overflow-x:auto"><table><thead><tr><th>Client</th><th class="n">Fee</th><th class="n">Google Ads</th><th class="n">IP + Masuum</th><th class="n">Profit</th></tr></thead><tbody>
+  <div class="card" style="padding:6px 8px;overflow-x:auto"><table><thead><tr><th>Client</th><th class="n">Fee</th><th class="n">Google Ads</th><th class="n">IP + Masum</th><th class="n">Profit</th></tr></thead><tbody>
   ${rows.map(c=>{const k=S.costs[c.id];const p=k.fee-k.wl-(k.ads||0);return `<tr><td>${esc(c.n)}${c.kind==="sponsored"?' <span class="tag">Sponsored</span>':""}</td><td class="n"><input inputmode="numeric" value="${k.fee}" onchange="S.costs['${c.id}'].fee=+this.value||0;render()"></td><td class="n"><input inputmode="numeric" value="${k.ads||0}" onchange="S.costs['${c.id}'].ads=+this.value||0;render()"></td><td class="n"><input inputmode="numeric" value="${k.wl}" onchange="S.costs['${c.id}'].wl=+this.value||0;render()"></td><td class="n" style="color:${p<0?"var(--red)":"var(--grn)"};font-weight:700">${money(p)}</td></tr>`}).join("")}
   ${S.lost.length?`<tr><td colspan=5 class=s style='padding-top:14px'>Lost: ${S.lost.map(x=>esc(x.n)+' ('+esc(x.why)+')').join(' · ')}</td></tr>`:''}<tr><td><b>Total</b></td><td class="n"><b>${money(t.fee)}</b></td><td class="n"><b>${money(t.ads)}</b></td><td class="n"><b>${money(t.wl)}</b></td><td class="n"><b>${money(t.p)}</b></td></tr></tbody></table></div>
   <div class="proto">Billing stays in QuickBooks. Nothing here charges anyone.</div>`;
@@ -1156,7 +1214,7 @@ function settingsAll(){
   <h2>Connections</h2><div id="gcard"></div><div id="fbwrap"></div><div class="list">${[["Texting and calls","(205) 545-5378 · waiting on carrier approval","Coming"],["Dave (AI)","Drafts texts, follow-ups and report summaries","Coming"],["AgencyAnalytics","Numbers for the monthly report","Coming"]].map(x=>`<div class="item"><div class="grow"><div class="t">${x[0]}</div><div class="s">${x[1]}</div></div><span class="tag ${x[2]==="Connected"||x[2]==="On"?"g":""}">${x[2]}</span></div>`).join("")}</div>
   <h2>Team</h2><div class="list">${[["alex","Owner · everything"],["lead","IP Marketing · head of the team · Google Ads, AgencyAnalytics, backlinks (to confirm) · sees every client"],["web","IP Marketing · builds websites, finalizes and publishes blogs, city pages and photo updates"],["dom","IP Marketing · domains, hosting and social media"],["masuum","Overseas · writes blogs and city pages, citations, Google Business posts"],["dave","AI, works in the background: texts, follow-ups, reports, competitor tracking"]].map(x=>`<div class="item">${av(x[0])}<div class="grow"><div class="t">${PEOPLE[x[0]].n}</div><div class="s" style="white-space:normal">${x[1]}</div></div>${["lead","web","dom","masuum"].includes(x[0])?`<button class="btn" style="flex:none;padding:8px 14px" onclick="previewAs('${x[0]}')">See their view</button>`:""}</div>`).join("")}</div>`;
 }
-function more(){return `<h1>More</h1><div class="list"><div class="item" onclick="tab('chat')"><div class="grow"><div class="t">Team chat</div><div class="s">You, IP Marketing and Masuum</div></div><span class="chev">›</span></div>${can.costs()?`<div class="item" onclick="go('costs')"><div class="grow"><div class="t">Costs & profit</div><div class="s">Owner only</div></div><span class="chev">›</span></div>`:""}${can.costs()?`<div class="item" onclick="go('settings')"><div class="grow"><div class="t">Settings</div><div class="s">Packages, automations, connections, team</div></div><span class="chev">›</span></div>`:""}<div class="item" ${can.costs()?"":'style="display:none"'} onclick="filt='sponsored';tab('clients')"><div class="grow"><div class="t">Lost clients</div><div class="s">29 from JobNimbus · import TBD</div></div><span class="chev">›</span></div></div>`}
+function more(){return `<h1>More</h1><div class="list"><div class="item" onclick="tab('chat')"><div class="grow"><div class="t">Team chat</div><div class="s">You, IP Marketing and Masum</div></div><span class="chev">›</span></div>${can.costs()?`<div class="item" onclick="go('costs')"><div class="grow"><div class="t">Costs & profit</div><div class="s">Owner only</div></div><span class="chev">›</span></div>`:""}${can.costs()?`<div class="item" onclick="go('settings')"><div class="grow"><div class="t">Settings</div><div class="s">Packages, automations, connections, team</div></div><span class="chev">›</span></div>`:""}<div class="item" ${can.costs()?"":'style="display:none"'} onclick="filt='sponsored';tab('clients')"><div class="grow"><div class="t">Lost clients</div><div class="s">29 from JobNimbus · import TBD</div></div><span class="chev">›</span></div></div>`}
 
 // ---------- sheets ----------
 let sheetOpen=false;
@@ -1182,7 +1240,7 @@ function dlv(p){const c=C(p.id),items=S.work.filter(w=>w.cid===c.id),d=items.fil
   <div class="list">${nx.slice(0,3).map(x=>`<div class="item" onclick="openCity('${x.id}')"><b style="width:22px;color:var(--mut)">${co.cities.indexOf(x)+1}</b><div class="grow"><div class="t" style="white-space:normal">${esc(x.n)}</div><div class="s">${CST[x.st]}</div></div><span class="chev">›</span></div>`).join("")||`<div class="empty">No cities in line. <a href="#" style="color:var(--grn)" onclick="cityList('${co.k}');return false">Add cities</a></div>`}</div>
   <div class="s" style="margin-top:6px">${done} published · ${co.cities.length} of 20 cities on file${cityAsk(c.id)?` · <a href="#" style="color:var(--grn)" onclick="openAsk('${cityAsk(c.id).id}');return false">asked for more ${fmtS(cityAsk(c.id).sent)}</a>`:""}</div></div>`})():"";
   const pkg=`<div id="sec-pkg"><div class="row" style="justify-content:space-between;align-items:center"><h2>What they get each month</h2>${seesAll()?`<button class="btn" style="padding:6px 14px" onclick="go('cedit',{id:'${c.id}'})">Edit</button>`:""}</div><div class="card">${pkHtml(c)}</div></div>`;
-  const wn=co?`<div id="sec-wn"><div class="row" style="justify-content:space-between;align-items:center"><h2>Notes for the writer</h2><button class="btn" style="padding:6px 14px" onclick="editSetup('${co.k}')">Edit</button></div><div class="card" style="white-space:normal">${co.notes.length?co.notes.map(n=>`<div style="margin-top:2px">${esc(n)}</div>`).join(""):'<div class="s" style="white-space:normal">Nothing yet. Add anything Masuum should know, like what they do and don\'t sell.</div>'}</div></div>`:"";
+  const wn=co?`<div id="sec-wn"><div class="row" style="justify-content:space-between;align-items:center"><h2>Notes for the writer</h2><button class="btn" style="padding:6px 14px" onclick="editSetup('${co.k}')">Edit</button></div><div class="card" style="white-space:normal">${co.notes.length?co.notes.map(n=>`<div style="margin-top:2px">${esc(n)}</div>`).join(""):'<div class="s" style="white-space:normal">Nothing yet. Add anything Masum should know, like what they do and don\'t sell.</div>'}</div></div>`:"";
   const month=`<div id="sec-month"><h2>${MONTH} checklist</h2><div class="list">${items.map(w=>workRow(w)).join("")||`<div class="empty">Nothing scheduled</div>`}</div></div>`;
   return head+`<div class="two"><div>${month}${cities}${wn}</div><div>${blogs}${pkg}<div id="sec-cm"><h2>Comments</h2>${thread(c.id+"_dlv")}</div></div></div>`}
 function cSync(id){S.work.filter(w=>w.city===id).forEach(w=>w.done=findC(id)[1].st==="live")}
@@ -1191,7 +1249,7 @@ function cPublish(id){const v=($("#cl_"+id).value||"").trim();if(!/\.[a-z]{2,}/i
 function openCity(id){const [co,c]=findC(id);if(!c)return;const i=co.cities.indexOf(c);const si=c.st==="live"?3:c.st==="written"?2:1;
   const steps=`<div class="bsteps">${["City","Written","Published"].map((l,k)=>`<div class="${k<si?"d":k===si?"c":""}"><i></i><span>${l}</span></div>`).join("")}</div>`;
   const dom=(co.url||"theirsite.com").replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"");
-  const main=c.st==="plan"?`<div class="s" style="white-space:normal">Masuum taps this once the page is written.</div><button class="btn p" style="width:100%;margin-top:10px" onclick="cGo('${id}','written','Marked written.')">Mark written</button>`
+  const main=c.st==="plan"?`<div class="s" style="white-space:normal">Masum taps this once the page is written.</div><button class="btn p" style="width:100%;margin-top:10px" onclick="cGo('${id}','written','Marked written.')">Mark written</button>`
    :c.st==="written"?`<div class="s" style="white-space:normal;margin-bottom:6px">Once it's on their website, paste the link here.</div><input id="cl_${id}" style="width:100%" inputmode="url" placeholder="${esc(dom)}/${esc(c.n.toLowerCase().replace(/[^a-z0-9]+/g,"-"))}"><button class="btn p" style="width:100%;margin-top:10px" onclick="cPublish('${id}')">Mark published</button>`
    :`<div class="s" style="margin-bottom:8px">How it shows in the monthly report</div>${prevCard(co,{t:c.n+" city page",live:c.live})}<a href="#" class="s" style="color:var(--grn);display:inline-block;margin-top:8px" onclick="cGo('${id}','written');return false">Change link</a>`;
   openSheet(`<div class="s">${esc(co.n)} · City #${i+1}</div><h1 style="margin:2px 0 4px">${esc(c.n)}</h1>${steps}<div class="card">${main}</div><h2>Comments</h2>${thread(id)}`)}
@@ -1231,7 +1289,7 @@ function openBlog(id){const [co,b]=findB(id);if(!b)return;const si=stepIdx(b.st)
   const steps=`<div class="bsteps">${STEPS.map((l,i)=>`<div class="${i<si?"d":i===si?"c":""}"><i></i><span>${l}</span></div>`).join("")}</div>`;
   let main="";
   if(b.st==="plan")main=`<div class="s" style="margin-bottom:6px">Blog topic</div><input id="bt_${id}" style="width:100%" placeholder="Type the topic"><button class="btn p" style="width:100%;margin-top:10px" onclick="saveTopic('${id}')">Save topic</button>`;
-  else if(b.st==="topic")main=`<div class="s" style="white-space:normal">Masuum taps this once the blog is written.</div><button class="btn p" style="width:100%;margin-top:10px" onclick="bGo('${id}','appr','Marked written.')">Mark written</button>`;
+  else if(b.st==="topic")main=`<div class="s" style="white-space:normal">Masum taps this once the blog is written.</div><button class="btn p" style="width:100%;margin-top:10px" onclick="bGo('${id}','appr','Marked written.')">Mark written</button>`;
   else if(b.st==="appr")main=`<div class="s" style="white-space:normal;margin-bottom:6px">Once it's on their website, paste the link here.</div><input id="bl_${id}" style="width:100%" inputmode="url" placeholder="${esc((co.url||"theirsite.com").replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""))}/blog/…"><button class="btn p" style="width:100%;margin-top:10px" onclick="publish('${id}')">Mark published</button>`;
   else main=b.live?`<div class="s" style="margin-bottom:8px">How it shows in the monthly report</div>${prevCard(co,b)}<a href="#" class="s" style="color:var(--grn);display:inline-block;margin-top:8px" onclick="bGo('${id}','appr');return false">Change link</a>`:`<b style="color:var(--grn)">✓ Published</b><div class="s" style="white-space:normal">Published before the switch. Its link comes over from the old sheet.</div>`;
   const back=bFrom?`<a href="#" class="s" style="color:var(--grn);display:inline-block;margin-bottom:6px" onclick="const [k,kd]=bFrom.split('|');bFrom='';blogList(k,kd);return false">‹ All ${bFrom.endsWith("up")?"planned":"published"}</a>`:"";
@@ -1239,7 +1297,7 @@ function openBlog(id){const [co,b]=findB(id);if(!b)return;const si=stepIdx(b.st)
   const lk=(f,l,ph)=>`<div class="s" style="margin:10px 0 4px">${l}</div><div class="row" style="gap:8px"><input style="flex:1;min-width:0" value="${esc(b[f]||"")}" placeholder="${ph}" onchange="setLink('${id}','${f}',this.value)">${b[f]?`<a class="btn" style="padding:6px 12px" href="${esc(b[f])}" target="_blank" rel="noopener">Open</a>`:""}</div>`;
   openSheet(`${back}<div class="s" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${esc(co.n)} · ${mo}</div><h1 style="margin:2px 0 4px">${esc(b.t||"New blog")}</h1>${b.t&&b.st!=="live"?`<a href="#" class="s" style="color:var(--grn)" onclick="editTopic('${id}');return false">Change topic</a>`:""}
   ${steps}<div class="card">${main}</div>
-  <h2>Masuum's files <span class="s" style="font-weight:400">(optional)</span></h2><div class="card">${lk("doc","Draft","Link to his draft, if he wants it here")}${lk("img","Images","Link to the image folder, if he wants it here")}</div>
+  <h2>Masum's files <span class="s" style="font-weight:400">(optional)</span></h2><div class="card">${lk("doc","Draft","Link to his draft, if he wants it here")}${lk("img","Images","Link to the image folder, if he wants it here")}</div>
   <h2>Comments</h2>${thread(id)}`)}
 function openItem(id){const w=S.work.find(x=>x.id===id);if(!w)return;if(w.blog){openBlog(w.blog);return}if(w.city){w.city.startsWith("need_")?cityList(w.city.slice(5)):openCity(w.city);return}const c=C(w.cid);
   openSheet(`<div class="row" style="justify-content:space-between"><div><div class="s">${esc(c.n)}</div><h1 style="margin:2px 0 6px">${esc(w.t)}</h1></div>${av(w.who)}</div>
@@ -1436,6 +1494,40 @@ function previewAs(r){if(role!=="owner"&&!window.PREVIEW)return;if(!window.PREVI
 async function endPreview(){if(!window.PREVIEW)return;role=window.PREVIEW.real;window.PREVIEW=null;const b=document.getElementById("pvbar");if(b)b.remove();document.body.style.paddingTop="";await loadAll();stack=[{v:"home"}];render();toTop()}
 function pvBar(){let b=document.getElementById("pvbar");if(!b){b=document.createElement("div");b.id="pvbar";b.style.cssText="position:fixed;top:0;left:0;right:0;z-index:9999;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:10px 14px;font-size:15px";document.body.appendChild(b);document.body.style.paddingTop="52px"}
 const nm=PEOPLE[role]?PEOPLE[role].n:role;b.innerHTML=`<span>You're seeing exactly what <b>${esc(nm)}</b> sees. Nothing you change here is saved.</span><select onchange="previewAs(this.value)" style="font-size:14px;padding:4px 8px;border-radius:8px">${["lead","web","dom","masuum"].map(k=>`<option value="${k}" ${k===role?"selected":""}>${esc(PEOPLE[k].n)}</option>`).join("")}</select><button onclick="endPreview()" style="background:#00cc66;color:#000;border:0;border-radius:999px;padding:7px 16px;font-weight:600;font-size:14px;cursor:pointer">Back to my view</button>`}
+
+// ================= Team home screens (Jeremy, Meredith, Cody) =================
+function wQueue(){const q=[];BL.forEach(co=>{co.b.filter(b=>b.st==="appr").forEach(b=>q.push({k:"b",co,x:b}));(co.cities||[]).filter(c=>c.st==="written").forEach(c=>q.push({k:"c",co,x:c}));(co.lp||[]).filter(x=>x.st==="written").forEach(x=>q.push({k:"l",co,x}))});
+ S.work.filter(w=>w.m===NOWM&&w.fin==="web"&&w.wr&&!w.done&&!w.blog&&!w.city).forEach(w=>q.push({k:"w",co:{n:(C(w.cid)||{}).n||""},x:w}));return q}
+function webQueue(){wRe=webQueue;const q=wQueue();const lab={b:"Blog",c:"City page",l:"Landing page",w:"Photos"};
+ const on=i=>i.k==="b"?`wStep('${i.x.id}')`:i.k==="c"?`wcStep('${i.x.id}')`:i.k==="l"?`wlStep('${BL.find(c=>(c.lp||[]).includes(i.x)).k}','${i.x.id}')`:`wWT('${i.x.id}','')`;
+ openSheet(`<h1>Ready to publish</h1><div class="s" style="white-space:normal">${PEOPLE.masuum.n} finished these. Put them live on the client's website, then tap the circle and paste the link. That's what marks them done.</div><div class="wg">${q.map(i=>`<div class="wi"><button class="ck appr" onclick="${on(i)}" aria-label="Mark live"></button><div class="grow"><div class="t" style="white-space:normal">${esc(i.x.t||i.x.n||"")}</div><div class="s">${lab[i.k]} · ${esc(i.co.n)}</div></div></div>`).join("")||'<div class="empty">Nothing waiting. You\'re all caught up.</div>'}</div>`)}
+function wTeam(k){wRe=()=>wTeam(k);const ws=S.work.filter(w=>w.m===NOWM&&(w.who===k||w.fin===k)).sort((a,b)=>a.done-b.done||a.due-b.due);
+ openSheet(`<h1>${esc(PEOPLE[k].n)}'s deliverables</h1><div class="s">${MN[NOWM%12]} · tap the circle when it's done.</div><div class="wg">${ws.map(w=>`<div class="wi"><button class="ck ${w.done?"live":w.wr?"appr":isOver(w)?"plan":"topic"}" onclick="${w.blog?`wStep('${w.blog}')`:w.city&&!/^need_/.test(w.city)?`wcStep('${w.city}')`:`wWT('${w.id}','')`}" aria-label="Done"></button><div class="grow"><div class="t" style="white-space:normal">${esc(w.t)}</div><div class="s">${esc((C(w.cid)||{}).n||"")} · ${w.done?"Done":isOver(w)?'<span style="color:var(--red)">Overdue</span>':"Due "+fmtS(w.due)}</div></div></div>`).join("")||'<div class="empty">Nothing on your list this month</div>'}</div>`)}
+function wAds(){const a=S.clients.filter(c=>c.ads);openSheet(`<h1>Google Ads clients</h1><div class="s">Clients running Google Ads and this month's ad check.</div><div class="wg">${a.map(c=>{const w=S.work.find(x=>x.cid===c.id&&x.m===NOWM&&/google ads/i.test(x.t));return `<div class="wi">${w?`<button class="ck ${w.done?"live":"topic"}" onclick="wWT('${w.id}','')" aria-label="Done"></button>`:'<span class="ck topic" style="opacity:.4"></span>'}<div class="grow" style="cursor:pointer" onclick="quietClose();go('client',{id:'${c.id}'})"><div class="t">${esc(c.n)}</div><div class="s">${c.adsb?"$"+c.adsb+"/mo ad budget":"Ad budget not set"}${w?" · "+(w.done?"checked this month":"check due "+fmtS(w.due)):""}</div></div><span class="chev">›</span></div>`}).join("")||'<div class="empty">No clients running Google Ads</div>'}</div>`)}
+function teamBar(){const ppl=["lead","web","dom","masuum"];return `<div class="tbar">${ppl.map(k=>{const a=S.work.filter(w=>w.m===NOWM&&(w.who===k||w.fin===k)),d=a.filter(w=>w.done).length,o=a.filter(isOver).length,pc=a.length?Math.round(d/a.length*100):0;
+ return `<button class="tb" onclick="wTeam('${k}')"><span class="tbn">${esc(PEOPLE[k].n)}</span><span class="tbt"><i style="width:${pc}%"></i></span><span class="tbs">${d} of ${a.length}${o?` · <b style="color:var(--red)">${o} behind</b>`:""}</span></button>`}).join("")}</div>`}
+function teamHome(){const nm=PEOPLE[role].n.split(" ")[0],g=(h=>h<12?"Good morning":h<17?"Good afternoon":"Good evening")(new Date().getHours());
+ const all=S.work.filter(w=>w.m===NOWM),mine=all.filter(mineW),md=mine.filter(w=>w.done).length,over=all.filter(isOver),newL=S.leads.filter(l=>l.step==="New"),ob=S.clients.filter(c=>c.kind==="onboarding"),wk=S.leads.filter(l=>l.at&&(Date.now()-new Date(l.at))<7*864e5).length,ads=S.clients.filter(c=>c.ads),q=wQueue(),u=unreadTotal();
+ const leadT=["flag","New leads",`${newL.length} not contacted yet · ${wk} came in this week`,"tab('leads')",newL.length?"r":""];
+ const behT=["check","Behind on deliverables",over.length?`${over.length} overdue across the team`:"Nobody is behind","tab('work')",over.length?"r":""];
+ const obT=["key","Onboarding",`${ob.length} new client${ob.length===1?"":"s"} getting set up`,"filt='onboarding';tab('clients')"];
+ const mineT=["check","Your deliverables",`${md} of ${mine.length} done this month`,`wTeam('${role}')`];
+ const T={
+  dom:{kick:"Domains, social & keeping everything on track",sub:"You see every lead, client and deliverable. Here's what needs you first.",tiles:[leadT,behT,obT,["globe","Domains, hosting & social",`${md} of ${mine.length} done this month`,`wTeam('dom')`],["text","Messages",`${u} unread`,"go('msgs')",u?"r":""],["cal","Calls booked",`${S.calls.length} discovery call${S.calls.length===1?"":"s"}`,"go('calls')"]]},
+  lead:{kick:"Google Ads & the team",sub:"You see every lead, client and deliverable. Here's what needs you first.",tiles:[["report","Google Ads clients",`${ads.length} client${ads.length===1?"":"s"} running ads`,"wAds()"],mineT,leadT,behT,obT,["text","Messages",`${u} unread`,"go('msgs')",u?"r":""]]},
+  web:{kick:"Websites & publishing",sub:`${PEOPLE.masuum.n} writes it, you put it live and check it off. Nothing counts as done until you do.`,tiles:[["globe","Ready to publish",q.length?`${q.length} waiting on you`:"All caught up","webQueue()",q.length?"r":""],obT,mineT,behT,leadT,["text","Team chat",S.chat.length?`Last: ${(PEOPLE[S.chat[S.chat.length-1].who]||{n:""}).n}`:"No messages yet","tab('chat')"]]}}[role];
+ const head=headCard({kick:T.kick,title:`${g}, ${esc(nm)}`,sub:T.sub,acts:[["Deliverables","check","tab('work')",1],["Clients","pin","filt='all';tab('clients')"],["Team chat","text","tab('chat')"]],extra:`<div class="s" style="margin:18px 0 6px;font-weight:650;color:var(--ink)">Team this month</div>${teamBar()}`,tiles:T.tiles});
+ const t=(ic,n,sub,on,cnt,red,ex)=>hub(ic,n,sub,on,cnt,red,ex);
+ const nextCall=S.calls.slice().sort((a,b)=>a.day-b.day)[0];
+ const hubs=[t("leads","Leads","Every lead that's come in","tab('leads')",newL.length,0,`Newest: <b>${esc(newL[0]?newL[0].n:"none")}</b>`),
+  t("work","Monthly deliverables",`${all.filter(w=>w.done).length} of ${all.length} done for ${MONTH.split(" ")[0]}`,"tab('work')",null,over.length,bizPickets(all)),
+  t("clients","Clients","Live and sponsored","filt='all';tab('clients')",S.clients.filter(c=>c.kind==="live"||c.kind==="sponsored").length,0,""),
+  t("onb","Onboarding","New clients getting set up","filt='onboarding';tab('clients')",ob.length,0,ob[0]?`<b>${esc(ob[0].n)}</b>`:""),
+  t("cal","Calls","Discovery calls booked","go('calls')",S.calls.length,0,nextCall?`Next: <b>${fmtD(nextCall.day).split(",")[0]} ${nextCall.time}</b>`:""),
+  t("msg","Messages","Texts, calls and voicemails","go('msgs')",null,0,`<b>${u}</b> unread`),
+  t("report","Reports","Monthly client reports","toast('Reports: AgencyAnalytics numbers plus Dave\\'s summary, sent on the 3rd')",null,0,"Next send: <b>the 3rd</b>"),
+  t("chat","Team","Chat and notes","tab('chat')",null,0,"")].join("");
+ return head+`<h2>Everything</h2><div class="hubs wide">${hubs}</div>`}
 </script>
 </body>
 </html>
