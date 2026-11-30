@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book a call · Brand Builders</title>
+<meta name="description" content="Pick a time for a 30-minute call with Alex Harris at Brand Builders.">
+<link rel="icon" href="/icon-192.png"><meta name="theme-color" content="#00cc66">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#00cc66;--gd:#00a352;--ink:#10231a;--mut:#5d6d64;--line:#dce5df;--bg:#f3f6f4;--card:#fff;--soft:#e7f8ee}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Archivo",-apple-system,BlinkMacSystemFont,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.top{display:flex;align-items:center;gap:10px;max-width:1080px;margin:0 auto;padding:22px 20px 0}
+.top svg{width:34px;height:34px}.top b{font-stretch:112%;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 20px 60px;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start}
+.intro{padding:8px 4px}
+.intro h1{font-stretch:118%;font-weight:800;font-size:40px;line-height:1.05;letter-spacing:-.025em;margin:0 0 14px;text-wrap:balance}
+.intro p{color:var(--mut);margin:0 0 22px;max-width:36ch}
+.who{display:flex;gap:12px;align-items:center;margin-bottom:22px}
+.who .av{width:46px;height:46px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}
+.who .av svg{width:26px;height:26px}
+.who b{display:block}.who span{color:var(--mut);font-size:14px}
+.cover{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.cover li{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:22px 1fr;gap:10px}
+.cover li svg{width:18px;height:18px;margin-top:3px}
+.cover li strong{display:block;font-weight:700}.cover li strong span{color:inherit;font-size:inherit}.cover li span{color:var(--mut);font-size:14.5px}
+.meta{display:flex;gap:18px;margin-top:18px;color:var(--mut);font-size:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;min-height:420px}
+.panel h2{font-size:20px;font-weight:750;margin:0 0 4px;letter-spacing:-.01em}
+.tzline{color:var(--mut);font-size:14px;margin:0 0 20px}
+.tzline button{background:none;border:0;padding:0;color:var(--gd);text-decoration:underline;cursor:pointer;font-size:14px}
+.wk{font-size:13px;font-weight:700;color:var(--mut);margin:16px 0 8px}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+/* Day "pickets": a nod to the fence in the logo */
+.day{position:relative;border:0;background:var(--soft);color:var(--ink);padding:26px 4px 14px;cursor:pointer;text-align:center;
+ clip-path:polygon(50% 0,100% 16px,100% 100%,0 100%,0 16px);border-radius:0 0 12px 12px;transition:background .15s,color .15s,transform .15s}
+.day:hover:not([disabled]){background:#d3f3e1}
+.day small{display:block;font-size:12.5px;font-weight:600;text-transform:none;color:inherit;opacity:.75}
+.day b{display:block;font-size:26px;font-weight:800;font-stretch:112%;line-height:1.1}
+.day em{display:block;font-style:normal;font-size:12px;margin-top:4px;color:var(--gd);font-weight:600}
+.day[aria-pressed="true"]{background:var(--ink);color:#fff;transform:translateY(-3px)}
+.day[aria-pressed="true"] em{color:var(--g)}
+.day[disabled]{background:#eef1ef;color:#a9b4ad;cursor:default}.day[disabled] em{color:#a9b4ad}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px;margin-top:8px}
+.t{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 6px;font-weight:650;cursor:pointer;text-align:center}
+.t:hover{border-color:var(--g)}
+.t[aria-pressed="true"]{background:var(--g);border-color:var(--g);color:#05210f}
+.hint{color:var(--mut);font-size:14.5px;padding:18px 0}
+form{margin-top:22px;border-top:1px solid var(--line);padding-top:20px;display:none}
+form.on{display:block}
+.picked{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--soft);border-radius:14px;padding:12px 14px;margin-bottom:16px;font-weight:650}
+.picked button{background:none;border:0;color:var(--gd);text-decoration:underline;cursor:pointer;font-size:14px;padding:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-weight:650;font-size:14px;margin:0 0 6px}label i{font-style:normal;color:var(--mut);font-weight:500}
+.f{margin-bottom:12px}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff}
+input:focus,select:focus,textarea:focus{border-color:var(--g);outline:none}
+textarea{min-height:76px;resize:vertical}
+.ok{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--mut);margin:6px 0 16px;font-weight:500}
+.ok input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--gd)}
+.go{width:100%;border:0;border-radius:14px;background:var(--ink);color:#fff;font-weight:750;font-size:17px;padding:15px;cursor:pointer}
+.go:hover{background:#0a1711}.go[disabled]{opacity:.6;cursor:default}
+.err{color:#b3261e;font-size:14.5px;margin:10px 0 0;min-height:1em}
+.hp{position:absolute;left:-9999px}
+.done{text-align:left;padding:6px 0}
+.done .mark{width:56px;height:56px;border-radius:50%;background:var(--g);display:grid;place-items:center;margin-bottom:16px;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.done .mark svg{width:28px;height:28px}
+.done h2{font-size:28px;font-stretch:115%;font-weight:800;letter-spacing:-.02em;margin:0 0 6px}
+.done p{color:var(--mut);margin:0 0 14px}
+.done .when{font-size:19px;font-weight:750;color:var(--ink);margin:14px 0}
+.done a.btn{display:inline-block;background:var(--ink);color:#fff;border-radius:12px;padding:11px 16px;text-decoration:none;font-weight:700}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.foot{max-width:1080px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-size:13px}.foot a{color:var(--mut)}
+.skel{height:92px;border-radius:12px;background:linear-gradient(90deg,#eef2ef,#f6f8f7,#eef2ef);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media (max-width:820px){.wrap{grid-template-columns:1fr;gap:10px}.intro h1{font-size:32px}.panel{padding:20px;border-radius:18px}.grid{grid-template-columns:1fr}.cover{display:none}.intro p{margin-bottom:14px}}
+@media (max-width:420px){.days{gap:6px}.day b{font-size:22px}.day{padding:24px 2px 12px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<header class="top"><svg viewBox="437 512 1126 976" aria-hidden="true"><path fill="#00cc66" d="M1112.52,887.5L1187.5,887.5L1187.5,1262.5L1112.52,1262.5L1112.52,887.5ZM887.517,887.5L962.517,887.5L962.517,1262.5L887.517,1262.5L887.517,887.5ZM662.517,887.5L737.517,887.5L737.517,1262.5L662.517,1262.5L662.517,887.5ZM1426.67,936.4C1475.58,891.849 1506.25,827.625 1506.25,756.25C1506.25,621.625 1397.12,512.5 1262.5,512.5L1187.5,512.5L1187.5,812.5L1112.52,812.5L1112.52,587.501L1037.52,512.501L962.517,587.501L962.517,812.5L887.517,812.5L887.517,587.501L812.517,512.501L737.517,587.501L737.517,812.5L662.517,812.5L662.517,587.501L587.517,512.501L512.517,587.501L512.517,812.5L437.5,812.5L437.5,887.5L512.517,887.5L512.517,1262.5L437.5,1262.5L437.5,1337.5L512.517,1337.5L512.517,1487.5L662.517,1487.5L662.517,1337.5L737.517,1337.5L737.517,1487.5L887.517,1487.5L887.517,1337.5L962.517,1337.5L962.517,1487.5L1112.52,1487.5L1112.52,1337.5L1187.5,1337.5L1187.5,1487.5L1262.5,1487.5C1428.2,1487.5 1562.5,1353.17 1562.5,1187.5C1562.5,1082.42 1508.48,989.95 1426.67,936.4"/></svg><b>Brand Builders</b></header>
+<main class="wrap">
+ <section class="intro">
+  <h1 id="hello">Let's get your company found on Google.</h1>
+  <p id="sub">Pick a time for a 30-minute call. We'll look at your business together and you'll leave with a clear plan, whether or not we work together.</p>
+  <div class="who"><div class="av"><svg viewBox="437 512 1126 976" aria-hidden="true"><path fill="#00cc66" d="M1112.52,887.5L1187.5,887.5L1187.5,1262.5L1112.52,1262.5L1112.52,887.5ZM887.517,887.5L962.517,887.5L962.517,1262.5L887.517,1262.5L887.517,887.5ZM662.517,887.5L737.517,887.5L737.517,1262.5L662.517,1262.5L662.517,887.5ZM1426.67,936.4C1475.58,891.849 1506.25,827.625 1506.25,756.25C1506.25,621.625 1397.12,512.5 1262.5,512.5L1187.5,512.5L1187.5,812.5L1112.52,812.5L1112.52,587.501L1037.52,512.501L962.517,587.501L962.517,812.5L887.517,812.5L887.517,587.501L812.517,512.501L737.517,587.501L737.517,812.5L662.517,812.5L662.517,587.501L587.517,512.501L512.517,587.501L512.517,812.5L437.5,812.5L437.5,887.5L512.517,887.5L512.517,1262.5L437.5,1262.5L437.5,1337.5L512.517,1337.5L512.517,1487.5L662.517,1487.5L662.517,1337.5L737.517,1337.5L737.517,1487.5L887.517,1487.5L887.517,1337.5L962.517,1337.5L962.517,1487.5L1112.52,1487.5L1112.52,1337.5L1187.5,1337.5L1187.5,1487.5L1262.5,1487.5C1428.2,1487.5 1562.5,1353.17 1562.5,1187.5C1562.5,1082.42 1508.48,989.95 1426.67,936.4"/></svg></div><div><b>Alex Harris</b><span>Owner, Brand Builders · also runs Fencing Unlimited and Cahaba Outdoor</span></div></div>
+  <ul class="cover">
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="#00a352" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><div><strong>Where you show up today</strong><span>Your Google ranking and map listing in your city, next to the competitors taking your calls.</span></div></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="#00a352" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><div><strong>What brings in jobs for <span id="tradeTxt">trade companies</span></strong><span>The website pages, reviews and Google updates that turn searches into booked estimates.</span></div></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="#00a352" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><div><strong>A straight answer on cost</strong><span>What it would take, what it costs, and whether it makes sense for where your business is.</span></div></li>
+  </ul>
+  <div class="meta"><span>30 minutes</span><span>Google Meet or phone</span></div>
+ </section>
+ <section class="panel" id="panel" aria-live="polite">
+  <h2>Choose a day</h2>
+  <p class="tzline" id="tzline">Times shown in your time zone.</p>
+  <div id="cal"><div class="skel"></div><div class="skel" style="margin-top:12px"></div></div>
+  <div id="timesWrap"></div>
+  <form id="f" novalidate>
+   <div class="picked"><span id="pickedTxt"></span><button type="button" id="change">Change</button></div>
+   <div class="grid">
+    <div class="f"><label for="name">Your name</label><input id="name" autocomplete="name" required></div>
+    <div class="f"><label for="company">Company name</label><input id="company" autocomplete="organization"></div>
+    <div class="f"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required></div>
+    <div class="f"><label for="phone">Cell phone</label><input id="phone" type="tel" autocomplete="tel" required></div>
+    <div class="f"><label for="trade">What kind of company?</label><select id="trade"><option value="">Choose one</option><option>Fence</option><option>Deck</option><option>Hardscape / patio</option><option>Landscaping</option><option>Roofing</option><option>Concrete</option><option>Pressure washing</option><option>Other trade</option></select></div>
+    <div class="f"><label for="website">Website <i>(if you have one)</i></label><input id="website" inputmode="url" autocomplete="url"></div>
+   </div>
+   <div class="f"><label for="notes">Anything we should know? <i>(optional)</i></label><textarea id="notes" placeholder="Example: we're slow in winter, want more commercial work, our site is outdated…"></textarea></div>
+   <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <label class="ok"><input type="checkbox" id="sms"><span>Text me a reminder before the call. Brand Builders may text about this call. Msg &amp; data rates may apply. Reply STOP to opt out. <a href="/sms-terms" target="_blank">SMS terms</a> · <a href="/privacy" target="_blank">Privacy</a></span></label>
+   <button class="go" id="go" type="submit">Book my call</button>
+   <p class="err" id="err" role="alert"></p>
+  </form>
+ </section>
+</main>
+<footer class="foot">Brand Builders · <a href="/privacy">Privacy</a></footer>
+<script>
+const API="https://kkbdneocxikgilizbtbo.supabase.co/functions/v1/book";
+const q=new URLSearchParams(location.search);const code=q.get("l")||"";
+const myTz=Intl.DateTimeFormat().resolvedOptions().timeZone;let tz=myTz;
+let SL=[],day=null,slot=null;const $=id=>document.getElementById(id);
+const dkey=iso=>new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(iso));
+const tzName=()=>new Intl.DateTimeFormat("en-US",{timeZone:tz,timeZoneName:"long"}).formatToParts(new Date()).find(p=>p.type==="timeZoneName").value;
+const tfmt=iso=>new Intl.DateTimeFormat("en-US",{timeZone:tz,hour:"numeric",minute:"2-digit"}).format(new Date(iso));
+const full=iso=>new Intl.DateTimeFormat("en-US",{timeZone:tz,weekday:"long",month:"long",day:"numeric"}).format(new Date(iso))+" at "+tfmt(iso);
+function tzLine(){$("tzline").innerHTML=`Times in ${tzName()}. ${tz===myTz&&myTz!=="America/Chicago"?`<button type="button" id="tzc">Show Central time</button>`:tz!==myTz?`<button type="button" id="tzc">Show my time zone</button>`:""}`;
+ const b=$("tzc");if(b)b.onclick=()=>{tz=tz===myTz?"America/Chicago":myTz;day=null;slot=null;$("f").classList.remove("on");draw()}}
+function draw(){tzLine();if(!SL.length){$("cal").innerHTML=`<p class="hint">No open times in the next two weeks. Email <a href="mailto:alex@gobrandbuilders.com">alex@gobrandbuilders.com</a> and we'll find one.</p>`;$("timesWrap").innerHTML="";return}
+ const by={};SL.forEach(s=>{(by[dkey(s)]=by[dkey(s)]||[]).push(s)});
+ // two weeks of weekdays, starting with the week of the first open time
+ const first=new Date(dkey(SL[0])+"T12:00:00");const mon=new Date(first);mon.setDate(first.getDate()-((first.getDay()+6)%7));
+ let h="";for(let w=0;w<3;w++){let row="",any=false;for(let i=0;i<5;i++){const d=new Date(mon);d.setDate(mon.getDate()+w*7+i);const k=d.toLocaleDateString("en-CA");const n=(by[k]||[]).length;if(n)any=true;
+   row+=`<button type="button" class="day" data-k="${k}" aria-pressed="${day===k}" ${n?"":"disabled"} aria-label="${d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})}, ${n} times"><small>${d.toLocaleDateString("en-US",{weekday:"short"})}</small><b>${d.getDate()}</b><em>${n?n+" open":"—"}</em></button>`}
+  if(any||w<2){const a=new Date(mon);a.setDate(mon.getDate()+w*7);const z=new Date(a);z.setDate(a.getDate()+4);const f=x=>x.toLocaleDateString("en-US",{month:"short",day:"numeric"});h+=`<div class="wk">${w===0?"This week":w===1?"Next week":"Week after"} · ${f(a)} – ${f(z)}</div><div class="days">${row}</div>`}if(!any&&w===2)break}
+ $("cal").innerHTML=h;document.querySelectorAll(".day:not([disabled])").forEach(b=>b.onclick=()=>{day=b.dataset.k;slot=null;$("f").classList.remove("on");draw();$("timesWrap").scrollIntoView({behavior:"smooth",block:"nearest"})});
+ if(!day){$("timesWrap").innerHTML=`<p class="hint">Pick a day to see open times.</p>`;return}
+ $("timesWrap").innerHTML=`<div class="wk">${new Date(day+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})}</div><div class="times">${(by[day]||[]).map(s=>`<button type="button" class="t" data-s="${s}" aria-pressed="${slot===s}">${tfmt(s)}</button>`).join("")}</div>`;
+ document.querySelectorAll(".t").forEach(b=>b.onclick=()=>{slot=b.dataset.s;draw();$("pickedTxt").textContent=full(slot);$("f").classList.add("on");$("name").value?($("email").value?$("go").focus():$("email").focus()):$("name").focus();$("f").scrollIntoView({behavior:"smooth",block:"start"})})}
+$("change").onclick=()=>{slot=null;$("f").classList.remove("on");draw();$("cal").scrollIntoView({behavior:"smooth"})};
+async function load(){try{const r=await fetch(API+(code?"?l="+encodeURIComponent(code):""));const d=await r.json();if(d.error)throw new Error(d.error);SL=d.slots||[];
+ if(d.who){const w=d.who;if(w.first){$("hello").textContent=`${w.first}, pick a time and let's talk.`}
+  if(w.trade&&!/other/i.test(w.trade)){$("tradeTxt").textContent=w.trade.toLowerCase().replace(/ing$/,"ing")+" companies"}
+  $("name").value=w.name||"";$("email").value=w.email||"";{const p=String(w.phone||"").replace(/\D/g,"").slice(-10);$("phone").value=p.length===10?`(${p.slice(0,3)}) ${p.slice(3,6)}-${p.slice(6)}`:(w.phone||"")}$("company").value=w.company||"";$("website").value=w.website||"";
+  const tm={fence:"Fence",deck:"Deck",hardscap:"Hardscape / patio",landscap:"Landscaping",roof:"Roofing",concrete:"Concrete",pressure:"Pressure washing"};for(const k in tm)if((w.trade||"").toLowerCase().includes(k)){$("trade").value=tm[k];break}}
+ draw()}catch(e){$("cal").innerHTML=`<p class="hint">Booking is having trouble loading. Please refresh, or email <a href="mailto:alex@gobrandbuilders.com">alex@gobrandbuilders.com</a>.</p>`}}
+$("f").onsubmit=async e=>{e.preventDefault();$("err").textContent="";
+ const v=id=>$(id).value.trim();if(!v("name")||!/^\S+@\S+\.\S+$/.test(v("email"))||v("phone").replace(/\D/g,"").length<10){$("err").textContent="Add your name, email and a 10-digit phone number.";return}
+ $("go").disabled=true;$("go").textContent="Booking…";
+ try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({start:slot,name:v("name"),company:v("company"),email:v("email"),phone:v("phone"),trade:v("trade"),website:v("website"),notes:v("notes"),sms:$("sms").checked,hp:$("hp").value,l:code})});const d=await r.json();
+  if(!d.ok){$("err").textContent=d.error||"Something went wrong. Please try again.";if(d.slots){SL=d.slots;slot=null;$("f").classList.remove("on");draw()}$("go").disabled=false;$("go").textContent="Book my call";return}
+  $("panel").innerHTML=`<div class="done"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#05210f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></div><h2>You're booked.</h2><p>A calendar invite is on its way to ${v("email").replace(/[<>&"]/g,"")}.</p><div class="when">${full(slot)}<br><span style="font-size:15px;color:var(--mut);font-weight:500">${tzName()}</span></div>${d.meet?`<p>Join with Google Meet, or Alex will call your cell if you'd rather talk by phone.</p><a class="btn" href="${d.meet}" target="_blank" rel="noopener">Open the Meet link</a>`:`<p>Alex will call your cell at that time.</p>`}</div>`;
+ }catch(_){$("err").textContent="Couldn't reach booking. Check your connection and try again.";$("go").disabled=false;$("go").textContent="Book my call"}};
+load();
+</script>
+</body></html>

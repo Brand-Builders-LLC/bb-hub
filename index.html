@@ -764,7 +764,7 @@ function leads(){
 function lead(p){
   seedMsgs();const l=S.leads.find(x=>x.id===p.id);const T=thr(l.id);
   const head=headCard({kick:`Lead · ${esc(l.step)}`,title:esc(l.n),sub:`<span class="tag ${l.src[1]}">${l.src[0]}</span> Came in ${ago(l.days).toLowerCase()}`,
-    acts:[["Call","phone",l.phone?`location.href='tel:${esc(l.phone)}'`:"toast('No phone number on file')",1],["Text","text",l.phone?`textLead('${l.id}')`:"toast('No phone number on file')"],["Email","mail",l.email?`location.href='mailto:${esc(l.email)}'`:"toast('No email on file')"],["Book call","cal","toast('Online booking is coming next. For now, set the time by text or call.')"]],
+    acts:[["Call","phone",l.phone?`location.href='tel:${esc(l.phone)}'`:"toast('No phone number on file')",1],["Text","text",l.phone?`textLead('${l.id}')`:"toast('No phone number on file')"],["Email","mail",l.email?`location.href='mailto:${esc(l.email)}'`:"toast('No email on file')"],["Book call","cal","copyBook('"+l.code+"')"]],
     extra:`<div class="s" style="margin:16px 0 6px">Stage</div><div class="bub">${["New","Contacted","Discovery","Proposal","Won","Lost"].map(s=>`<button class="${l.step===s?"on":""}" onclick="setStep('${l.id}','${s}')">${s}</button>`).join("")}</div>`,
     tiles:[["cal","Discovery call",l.call?`${fmtD(l.call.day)} ${l.call.time} · ${l.call.kind}`:"Not booked yet","tab('calls')"],["text","Texts",`${T.items.length} message${T.items.length===1?"":"s"}`,`go('convo',{k:'${l.id}'})`],["note","Notes",`${(S.comments[l.id]||[]).length} notes`,"jump('sec-notes')"]]});
   return head+`<div class="two"><div><h2>What's been sent</h2>
@@ -1426,6 +1426,9 @@ async function fbSync(){const b=$("#fbsync");if(b){b.disabled=true;b.textContent
  if(r.error){toast(r.error);if(b){b.disabled=false;b.textContent="Pull leads from the last 90 days"}return}
  await loadAll();toast(`Found ${r.found} Facebook leads: ${r.added} new, ${r.updated} filled in.`);const el=document.getElementById("fbcard");if(el)el.remove();render()}
 const _render3=render;render=function(){_render3();if(loaded&&role==="owner"&&document.getElementById("fbwrap"))setTimeout(fillMeta,0)};
+
+function bookUrl(code){const h=location.hostname;const base=/gobrandbuilders\.com$/.test(h)?"https://book.gobrandbuilders.com/":location.origin+"/book";return base+(code?"?l="+code:"")}
+async function copyBook(code){const u=bookUrl(code);try{await navigator.clipboard.writeText(u);toast("Booking link copied. Paste it in a text or email.")}catch(_){prompt("Their booking link:",u)}}
 
 </script>
 </body>
