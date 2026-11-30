@@ -382,6 +382,23 @@ a.btn{color:var(--ink);text-decoration:none;display:inline-flex;align-items:cent
 @media(max-width:899px){.stw{grid-template-columns:1fr;gap:14px}.str{position:static;flex-direction:row;overflow-x:auto;padding:8px;gap:6px}.strh,.srinv{display:none}.sr{flex:none;padding:9px 12px}.sri{display:none}
  .sth h1{font-size:28px}.sb{grid-auto-columns:minmax(260px,82vw)}.d2{grid-template-columns:1fr}}
 
+.stst .hubb{font:inherit;text-align:left;cursor:pointer;color:var(--ink);transition:border-color .15s,box-shadow .15s}.stst .hubb:hover{border-color:#a9bdb1}
+.stst .hubb em{display:block;font-style:normal;font-size:12px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stst .hubb.on{border-color:var(--ink);box-shadow:inset 0 -4px 0 var(--acc)}
+.sl{display:flex;flex-direction:column;gap:12px}
+.slg{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.slh{display:flex;align-items:center;gap:8px;padding:11px 16px;background:#f7f9f8;border-bottom:1px solid var(--line)}.slh b{font-size:15px}.slh .tdot{margin:0}
+.sln{font-size:12.5px;font-weight:700;color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:99px;padding:0 8px}.slh .lnk{margin-left:auto}
+.slr{display:flex;align-items:center;gap:14px;padding:11px 16px;border-top:1px solid #eef2ef;cursor:pointer}.slh+.slr{border-top:0}.slr:hover{background:#f7faf8}.slr:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.slt{flex:1;min-width:0}.sltt{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sltt.emp{color:#9aa69f;font-style:italic;font-weight:500}
+.sls{font-size:12.5px;color:var(--mut);margin-top:2px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.sli{display:flex;gap:8px;color:var(--mut)}.sli a,.sli span{display:grid;color:var(--mut)}.sli a:hover{color:var(--grn)}.sli svg{width:17px;height:17px}
+.slb{flex:none}.slx{border:1px solid var(--line);background:#f7faf8;border-radius:9px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:650;cursor:pointer;color:var(--ink);white-space:nowrap}.slx:hover{background:var(--accs);border-color:#9fdcbb;color:var(--grn)}
+.slw{font-size:12.5px;color:var(--mut);white-space:nowrap}
+.slmore{width:100%;border:0;border-top:1px solid #eef2ef;background:#fbfcfb;padding:10px;font:inherit;font-size:13.5px;color:var(--grn);font-weight:600;cursor:pointer}
+.sle{background:#fff;border:1.5px dashed #cfd9d3;border-radius:16px;padding:36px;text-align:center;display:flex;flex-direction:column;gap:4px}.sle span{color:var(--mut);font-size:14px}
+@media(max-width:899px){.slr{flex-wrap:wrap;gap:8px}.slb{width:100%}.slx{width:100%}.sli{order:2}.stst .hubb em{display:none}}
+
 /* ===== STUDIO CSS END ===== */
 </style>
 </head>
@@ -1595,7 +1612,8 @@ function teamHome(){const nm=PEOPLE[role].n.split(" ")[0],g=(h=>h<12?"Good morni
 // ===== STUDIO START =====
 // ===================== CONTENT STUDIO =====================
 // Masum's workspace (and anyone's): blogs, city pages, landing pages, citations, Google posts, photos.
-let ST={t:"blogs",m:0,view:"board",cl:"",q:""};
+let ST={t:"blogs",m:0,view:"list",cl:"",q:"",sg:{}};
+const stStage=its=>{const c=COLS[ST.t],cur=ST.sg[ST.t];if(cur&&c.some(x=>x[0]===cur))return cur;const f=c.slice(0,-1).find(([s])=>its.some(i=>i.st===s));return (f||c[0])[0]};
 const STT=[["blogs","Blogs","pen"],["cities","City pages","pin"],["lps","Landing pages","globe"],["cits","Citations","check"],["gbp","Google posts","flag"],["photos","Library photos","star"]];
 const coCol=k=>{let h=0;for(const ch of String(k))h=(h*31+ch.charCodeAt(0))%360;return `hsl(${h} 42% 40%)`};
 const mLbl=M=>MN[((M%12)+12)%12]+" "+Math.floor(M/12);
@@ -1638,15 +1656,30 @@ function studio(){stEnsure();const M=stM(),its=ST.t in COLS?stItems():[];
  const nm=STT.find(x=>x[0]===ST.t)[1];
  const addLbl={blogs:"New blog",cities:"Add cities",lps:"New landing page",cits:"Log a citation",gbp:"Log a post",photos:"Log photos"}[ST.t];
  const months=`<div class="stm"><button onclick="ST.m=Math.max(-3,ST.m-1);render()" aria-label="Previous month">‹</button><b>${mLbl(M)}</b><button onclick="ST.m=Math.min(11,ST.m+1);render()" aria-label="Next month">›</button>${ST.m!==0?`<button class="stmt" onclick="ST.m=0;render()">This month</button>`:""}</div>`;
- const filt=`<div class="stf"><input class="sts" placeholder="Search ${nm.toLowerCase()}" value="${esc(ST.q)}" oninput="ST.q=this.value;stRefresh()"><select class="stsel" onchange="ST.cl=this.value;render()"><option value="">All clients</option>${cos.map(co=>`<option value="${co.k}" ${ST.cl===co.k?"selected":""}>${esc(co.n)}</option>`).join("")}</select>${ST.t in COLS?`<div class="stv"><button class="${ST.view==="board"?"on":""}" onclick="ST.view='board';render()">Board</button><button class="${ST.view==="table"?"on":""}" onclick="ST.view='table';render()">Table</button></div>`:""}</div>`;
- const stats=ST.t in COLS?`<div class="stst">${COLS[ST.t].map(([s,l])=>{const n=its.filter(i=>i.st===s).length;return `<div class="sts1"><span>${l}</span><b>${n}</b></div>`}).join("")}<div class="sts1 prog"><span>${mLbl(M)} progress</span><b>${its.length?Math.round(its.filter(i=>["live","done"].includes(i.st)).length/its.length*100):0}%</b><i style="width:${its.length?its.filter(i=>["live","done"].includes(i.st)).length/its.length*100:0}%"></i></div></div>`:"";
- const body=ST.t in COLS?(ST.view==="table"?stTable(its):stBoard(its)):(ST.t==="gbp"?stGbp():stPhotos());
+ const filt=`<div class="stf"><input class="sts" placeholder="Search ${nm.toLowerCase()}" value="${esc(ST.q)}" oninput="ST.q=this.value;stRefresh()"><select class="stsel" onchange="ST.cl=this.value;render()"><option value="">All clients</option>${cos.map(co=>`<option value="${co.k}" ${ST.cl===co.k?"selected":""}>${esc(co.n)}</option>`).join("")}</select>${ST.t in COLS?`<div class="stv"><button class="${ST.view!=="table"?"on":""}" onclick="ST.view='list';render()">List</button><button class="${ST.view==="table"?"on":""}" onclick="ST.view='table';render()">Spreadsheet</button></div>`:""}</div>`;
+ const sg=ST.t in COLS?stStage(its):"";
+ const stats=ST.t in COLS?`<div class="stst">${COLS[ST.t].map(([s,l,h])=>{const n=its.filter(i=>i.st===s).length;const on=ST.view!=="table"&&sg===s;return `<button class="sts1 hubb ${on?"on":""}" onclick="ST.sg[ST.t]='${s}';ST.view='list';render()" aria-pressed="${on}"><span>${l}</span><b>${n}</b><em>${h}</em></button>`}).join("")}<div class="sts1 prog"><span>${mLbl(M)} progress</span><b>${its.length?Math.round(its.filter(i=>["live","done"].includes(i.st)).length/its.length*100):0}%</b><i style="width:${its.length?its.filter(i=>["live","done"].includes(i.st)).length/its.length*100:0}%"></i></div></div>`:"";
+ const body=ST.t in COLS?(ST.view==="table"?stTable(its):stList(its,sg)):(ST.t==="gbp"?stGbp():stPhotos());
  return `<div class="stw"><div class="str"><div class="strh"><div class="strk">${isW()?"Masum's":"Content"} studio</div><div class="strs">Everything we write and publish for clients</div></div>${rail}
   <button class="srinv" onclick="wInv()"><span>${MN[NOWM%12]} invoice</span><b>$${tot}</b></button>${isW()?`<button class="srinv" onclick="tab('chat')"><span>Team chat</span><b>›</b></button>`:""}</div>
   <section class="stc"><div class="sth"><div><h1>${nm}</h1><div class="s">${{blogs:"Every client's blogs, from topic to live on their site.",cities:"City pages, built in the order each client wants.",lps:"Special pages that aren't city pages: services, products, promos.",cits:"One citation a month for every client we write blogs for.",gbp:"Google Business posts for each client this month.",photos:"Photos added to each client's library this month."}[ST.t]}</div></div><div class="sthr">${months}<button class="btn p" onclick="stNew()">+ ${addLbl}</button></div></div>
   ${filt}${stats}<div id="stbody">${body}</div></section></div>`}
-function stRefresh(){const b=$("#stbody");if(!b)return render();const its=ST.t in COLS?stItems():[];b.innerHTML=ST.t in COLS?(ST.view==="table"?stTable(its):stBoard(its)):(ST.t==="gbp"?stGbp():stPhotos())}
+function stRefresh(){const b=$("#stbody");if(!b)return render();const its=ST.t in COLS?stItems():[];b.innerHTML=ST.t in COLS?(ST.view==="table"?stTable(its):stList(its,stStage(its))):(ST.t==="gbp"?stGbp():stPhotos())}
 
+// ---------- list for one stage, grouped by client ----------
+function stList(its,sg){const a=its.filter(i=>i.st===sg),lab=(COLS[ST.t].find(x=>x[0]===sg)||[])[1];
+ if(!a.length)return `<div class="sle"><b>Nothing in ${esc(lab)}</b><span>${sg===COLS[ST.t][0][0]?"You're all caught up here.":"Items show up here as they move along."}</span></div>`;
+ const g={};a.forEach(i=>{(g[i.co.k]=g[i.co.k]||{co:i.co,a:[]}).a.push(i)});
+ const grp=Object.values(g).sort((x,y)=>(y.a.some(i=>i.late)?1:0)-(x.a.some(i=>i.late)?1:0)||x.co.n.localeCompare(y.co.n));
+ return `<div class="sl">${grp.map(({co,a})=>{a.sort((x,y)=>(y.late?1:0)-(x.late?1:0)||(x.M||x.x.M||0)-(y.M||y.x.M||0)||(x.pos||0)-(y.pos||0));
+  const cap=ST.t==="cities"&&sg==="plan"?3:99,more=a.length-cap;
+  return `<div class="slg"><div class="slh"><span class="tdot" style="background:${coCol(co.k)}"></span><b>${esc(co.n)}</b><span class="sln">${a.length}</span>${ST.t==="cities"?`<button class="lnk" onclick="cityList('${co.k}')">City list</button>`:""}</div>${a.slice(0,cap).map(stRow).join("")}${more>0?`<button class="slmore" onclick="cityList('${co.k}')">${more} more cit${more>1?"ies":"y"} waiting in line</button>`:""}</div>`}).join("")}</div>`}
+function stRow(i){const {co,x}=i,ttl=i.k==="b"?x.t:i.k==="c"?x.n:i.k==="l"?x.t:(x.site||"");
+ const sub=[i.k==="b"?mLbl(i.M):i.k==="c"?`#${i.pos} in their list`:i.k==="t"?mLbl(x.M):"",x.kw?esc(x.kw):""].filter(Boolean).join(" · ");
+ const tags=(i.late?`<span class="tg r">From ${MN[((i.k==="t"?x.M:i.M)%12+12)%12]}</span>`:"")+(i.now?`<span class="tg g">This month</span>`:"");
+ const ic=(x.doc?`<a href="${esc(x.doc)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Draft">${sIc("doc")}</a>`:"")+(x.img?`<a href="${esc(x.img)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Images">${sIc("img")}</a>`:"")+((x.live||x.url)?`<a href="${esc(x.live||x.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Live page">${sIc("live")}</a>`:"")+(x.note?`<span title="Has notes">${sIc("note")}</span>`:"");
+ const btn=stNextBtn(i).replace('class="scx"','class="slx"').replace('class="scw"','class="slw"');
+ return `<div class="slr" tabindex="0" onclick="stOpen('${i.k}','${x.id}')" onkeydown="if(event.key==='Enter')stOpen('${i.k}','${x.id}')"><div class="slt"><div class="sltt ${ttl?"":"emp"}">${esc(ttl||(i.k==="b"?"Pick a topic":"Add the site"))}</div><div class="sls">${sub}${tags}</div></div><div class="sli">${ic}</div><div class="slb">${btn}</div></div>`}
 // ---------- board ----------
 function stBoard(its){const cols=COLS[ST.t];return `<div class="sb">${cols.map(([s,l,h])=>{const a=its.filter(i=>i.st===s).sort((x,y)=>(y.late?1:0)-(x.late?1:0)||(y.now?1:0)-(x.now?1:0)||x.co.n.localeCompare(y.co.n)||(x.pos||0)-(y.pos||0));
   const shown=ST.t==="cities"&&s==="plan"?stCityTrim(a):a;
