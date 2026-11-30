@@ -462,7 +462,7 @@ const BST=[["plan","Needs a topic"],["topic","Topic picked"],["appr","Written"],
 const bstN=s=>(BST.find(x=>x[0]===s)||BST[0])[1];
 BL.forEach(co=>co.b.forEach((b,i)=>{b.id=co.k+"_"+i;if(b.st==="ready")b.st="appr"}));
 const BCO=k=>BL.find(x=>x.k===k);
-const bWhen=b=>b.yr*12+b.mi, NOWM=CURY*12+CURM;
+const bWhen=b=>b.yr==null?0:b.yr*12+b.mi,bLbl=b=>b.yr==null?"Date not logged":MN[b.mi]+" "+b.yr, NOWM=CURY*12+CURM;
 const bThis=co=>co.b.filter(b=>bWhen(b)===NOWM);
 const bNext=co=>co.b.filter(b=>bWhen(b)===NOWM+1);
 const blogOf=cid=>BL.find(x=>x.cid===cid);
@@ -573,7 +573,7 @@ function answerAsk(id){const a=S.asks.find(x=>x.id===id),co=blogOf(a.cid);const 
  if(co)regenCities(co);closeSheet();toast(a.k==="cities"?`${v.length} cities added in order. The next city page is set up.`:"Saved to their file.");render()}
 // ---------- everything we've done, per client ----------
 function actOf(c){const L=[],co=blogOf(c.id),yr=+TODAY-365*864e5;
- if(co){co.b.filter(b=>b.st==="live"&&bWhen(b)<=NOWM).forEach(b=>L.push([new Date(b.yr,b.mi,20),"pen","Blog published: "+(b.t||"untitled")]));
+ if(co){co.b.filter(b=>b.st==="live"&&b.yr!=null&&bWhen(b)<=NOWM).forEach(b=>L.push([new Date(b.yr,b.mi,20),"pen","Blog published: "+(b.t||"untitled")]));
   co.cities.filter(x=>x.st==="live").forEach(x=>L.push([x.at||new Date(TODAY),"pin","City page published: "+x.n]))}
  S.asks.filter(a=>a.cid===c.id).forEach(a=>{const K=ASKK[a.k];L.push([a.sent,"text","Asked for "+K.short+" (text + email)"]);a.rem.forEach(r=>L.push([r,"text","Reminder sent: "+K.short]));if(a.ansD)L.push([a.ansD,"check","Client sent "+K.short])});
  if(!CLEAN&&c.kind==="live")[9,10].forEach(m=>{const d=new Date(2026,m,3);if(d<=TODAY)L.push([d,"report",`Monthly update sent: ${MN[m-1]} work with links${(S.costs[c.id]||{}).ads?" and Google Ads results":""}`])});
@@ -1170,7 +1170,7 @@ $("#sbg").addEventListener("click",e=>{if(e.target.id==="sbg")closeSheet()});
 let ty0=null;$("#sheet").addEventListener("touchstart",e=>{ty0=$("#sheet").scrollTop<=0?e.touches[0].clientY:null});$("#sheet").addEventListener("touchend",e=>{if(ty0!==null&&e.changedTouches[0].clientY-ty0>80)closeSheet()});
 function bdot(b){return `<i class="bdt ${b.st==="live"?"g":b.st==="appr"?"h":""}" title="${bstN(b.st)}"></i>`}
 let bshow={};
-function bRow(co,b,from){return `<div class="item" onclick="${from?`bFrom='${from}';`:"bFrom='';"}openBlog('${b.id}')">${bdot(b)}<div class="grow"><div class="t" style="white-space:normal;${b.t?"":"color:var(--mut)"}">${esc(b.t||"Pick a topic")}</div><div class="s">${MN[b.mi]} ${b.yr} · ${bstN(b.st)}</div></div><span class="chev">›</span></div>`}
+function bRow(co,b,from){return `<div class="item" onclick="${from?`bFrom='${from}';`:"bFrom='';"}openBlog('${b.id}')">${bdot(b)}<div class="grow"><div class="t" style="white-space:normal;${b.t?"":"color:var(--mut)"}">${esc(b.t||"Pick a topic")}</div><div class="s">${bLbl(b)} · ${bstN(b.st)}</div></div><span class="chev">›</span></div>`}
 function dlv(p){const c=C(p.id),items=S.work.filter(w=>w.cid===c.id),d=items.filter(w=>w.done).length,ov=items.filter(isOver).length,co=blogOf(c.id);
   const up=co?co.b.filter(b=>bWhen(b)>NOWM):[],past=co?co.b.filter(b=>bWhen(b)<NOWM).reverse():[];
   const head=headCard({kick:`Monthly deliverables · ${(PK[c.pkg]||{}).n||"Custom"}`,title:esc(c.n),sub:`<a href="#" style="color:var(--grn)" onclick="go('client',{id:'${c.id}'});return false">Client page</a>`,
@@ -1235,7 +1235,7 @@ function openBlog(id){const [co,b]=findB(id);if(!b)return;const si=stepIdx(b.st)
   else if(b.st==="appr")main=`<div class="s" style="white-space:normal;margin-bottom:6px">Once it's on their website, paste the link here.</div><input id="bl_${id}" style="width:100%" inputmode="url" placeholder="${esc((co.url||"theirsite.com").replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""))}/blog/…"><button class="btn p" style="width:100%;margin-top:10px" onclick="publish('${id}')">Mark published</button>`;
   else main=b.live?`<div class="s" style="margin-bottom:8px">How it shows in the monthly report</div>${prevCard(co,b)}<a href="#" class="s" style="color:var(--grn);display:inline-block;margin-top:8px" onclick="bGo('${id}','appr');return false">Change link</a>`:`<b style="color:var(--grn)">✓ Published</b><div class="s" style="white-space:normal">Published before the switch. Its link comes over from the old sheet.</div>`;
   const back=bFrom?`<a href="#" class="s" style="color:var(--grn);display:inline-block;margin-bottom:6px" onclick="const [k,kd]=bFrom.split('|');bFrom='';blogList(k,kd);return false">‹ All ${bFrom.endsWith("up")?"planned":"published"}</a>`:"";
-  const mo=b.st==="live"?`${MN[b.mi]} ${b.yr}`:`<select onchange="setMonth('${id}',+this.value)" style="font-size:14px;padding:2px 6px">${Array.from({length:19},(_,i)=>NOWM-1+i).concat(bWhen(b)).filter((v,i,a)=>a.indexOf(v)===i).sort((x,y)=>x-y).map(v=>`<option value="${v}" ${v===bWhen(b)?"selected":""}>${MN[v%12]} ${Math.floor(v/12)}</option>`).join("")}</select>`;
+  const mo=b.st==="live"?bLbl(b):`<select onchange="setMonth('${id}',+this.value)" style="font-size:14px;padding:2px 6px">${Array.from({length:19},(_,i)=>NOWM-1+i).concat(bWhen(b)).filter((v,i,a)=>a.indexOf(v)===i).sort((x,y)=>x-y).map(v=>`<option value="${v}" ${v===bWhen(b)?"selected":""}>${MN[v%12]} ${Math.floor(v/12)}</option>`).join("")}</select>`;
   const lk=(f,l,ph)=>`<div class="s" style="margin:10px 0 4px">${l}</div><div class="row" style="gap:8px"><input style="flex:1;min-width:0" value="${esc(b[f]||"")}" placeholder="${ph}" onchange="setLink('${id}','${f}',this.value)">${b[f]?`<a class="btn" style="padding:6px 12px" href="${esc(b[f])}" target="_blank" rel="noopener">Open</a>`:""}</div>`;
   openSheet(`${back}<div class="s" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${esc(co.n)} · ${mo}</div><h1 style="margin:2px 0 4px">${esc(b.t||"New blog")}</h1>${b.t&&b.st!=="live"?`<a href="#" class="s" style="color:var(--grn)" onclick="editTopic('${id}');return false">Change topic</a>`:""}
   ${steps}<div class="card">${main}</div>
