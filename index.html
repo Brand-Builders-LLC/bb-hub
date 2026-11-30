@@ -1412,7 +1412,7 @@ function sendLeadText(id){const l=S.leads.find(x=>x.id===id);const m=$("#dvtxt")
  (S.comments[l.id]=S.comments[l.id]||[]).push({who:"alex",t:"Texted: "+m,at:new Date().toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})});
  l.texted=new Date();if(l.step==="New")l.step="Contacted";closeSheet();render()}
 daveDraft=async function(k){const el=document.getElementById("cmp_"+k);const T=thr(k);const hist=T.items.slice(-8).map(m=>(m.dir==="in"?"Them: ":"Us: ")+m.t).join("\n");const l=S.leads.find(x=>x.id===k),c=S.clients.find(x=>x.id===k);
- el.value="Dave is writing…";try{el.value=await askDave(`Write the next reply in this text conversation with ${l?"a lead":c?"a client":"someone"} (${l?l.n:c?c.n:k}).\n\n${hist||"(no messages yet)"}`)}catch(e){el.value="";toast(e.message)}el.focus()}
+ el.value="Dave is writing…";try{el.value=await askDave(`Write the next reply in this text conversation with ${l?"a lead":c?"a client":"someone"} (${l?l.n:c?c.n:k})${l&&l.biz?" at "+l.biz:""}${l&&l.trade?", trade: "+l.trade:""}.\n\n${hist||"(no messages yet)"}\n\nTheir booking link: ${bookUrl(l&&l.code)}`)}catch(e){el.value="";toast(e.message)}el.focus()}
 // ---------- Facebook lead ads ----------
 async function mcall(body){const {data:{session}}=await sb.auth.getSession();const r=await fetch(SB_URL+"/functions/v1/meta",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify(body)});return r.json().catch(()=>({error:"No answer"}))}
 async function fillMeta(){const g=document.getElementById("fbwrap");if(!g||document.getElementById("fbcard"))return;const el=document.createElement("div");el.id="fbcard";g.appendChild(el);
