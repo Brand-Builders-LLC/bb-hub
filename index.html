@@ -194,7 +194,7 @@ aside,nav{display:none!important}
 .erow:last-of-type{border-bottom:0}
 .erow input{font:inherit;border:1px solid var(--line);border-radius:9px;padding:8px 10px;min-width:0;flex:1 1 200px}
 .stp{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
-.stp button{border:0;background:#fff;width:34px;height:32px;font-size:18px;line-height:1}
+.stp .sp{border:0;background:#fff;width:34px;height:32px;font-size:18px;line-height:1}
 .stp b{min-width:24px;text-align:center;font-variant-numeric:tabular-nums}
 .x{border:0;background:none;font-size:20px;color:var(--mut);width:28px}
 .fq{padding:12px 0;border-bottom:1px solid var(--line)}.fq:last-child{border-bottom:0}
@@ -401,6 +401,75 @@ a.btn{color:var(--ink);text-decoration:none;display:inline-flex;align-items:cent
 @media(max-width:899px){.slr{flex-wrap:wrap;gap:8px}.slb{width:100%}.slx{width:100%}.sli{order:2}.stst .hubb em{display:none}}
 
 /* ===== STUDIO CSS END ===== */
+
+/* ===== lead page + phone chrome polish ===== */
+.me{display:none}
+.lh{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:22px;margin:4px 0 10px}
+@media(min-width:900px){.lh{grid-template-columns:minmax(0,1fr) minmax(0,420px);align-items:start;padding:28px}}
+.lhtop{display:flex;gap:16px;align-items:center}
+.lav{width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:23px;letter-spacing:.02em;color:#fff;background:linear-gradient(135deg,#00cc66,#08804a);box-shadow:0 6px 16px rgba(0,153,79,.25)}
+.lhid{min-width:0}
+.lhid h1{margin:6px 0 4px!important;font-size:30px!important;line-height:1.1;letter-spacing:-.02em}
+.lst{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:750;color:var(--ink);background:#eef2ef;border-radius:999px;padding:4px 10px 4px 8px}
+.lst::before{content:"";width:7px;height:7px;border-radius:50%;background:#9aa59f}
+.lst.n{background:#fdf2df;color:#8a5200}.lst.n::before{background:#f0a020}
+.lst.w{background:var(--grns);color:var(--grn)}.lst.w::before{background:var(--acc)}
+.lst.x{background:#f1f2f4;color:var(--mut)}
+.lhs{color:var(--mut);font-size:14.5px;line-height:1.45}.lhs b{color:var(--ink);font-weight:650}
+.lacts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.la{border:1px solid var(--line);background:#fff;border-radius:16px;padding:14px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;font:inherit;font-size:13.5px;font-weight:650;color:var(--ink);cursor:pointer;transition:transform .12s,background .15s}
+.la:active{transform:scale(.96)}.la:hover{background:#f6f8f7}
+.la i{width:46px;height:46px;border-radius:50%;background:#f1f5f2;display:grid;place-items:center;color:var(--ink)}
+.la svg{width:22px;height:22px}
+.la.p{background:var(--acc);border-color:var(--acc);color:#fff}.la.p:hover{background:#00b85c}.la.p i{background:rgba(255,255,255,.22);color:#fff}
+.lstage{margin-top:22px}
+.lsh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lsh b{font-size:14px}
+.lsh button{border:0;background:none;color:var(--mut);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.lstp{display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.lstp::before{content:"";position:absolute;left:10%;right:10%;top:13px;height:3px;background:#e4e9e6;border-radius:2px}
+.lstp .lsp{position:relative;user-select:none;border:0;background:none;font:inherit;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;padding:0;color:var(--mut);font-size:12px;font-weight:650}
+.lstp .lsp::before{content:"";position:absolute;top:13px;left:-50%;width:100%;height:3px;background:transparent;z-index:0}
+.lstp .lsp:first-child::before{display:none}
+.lstp .lsp.d::before,.lstp .lsp.c::before{background:var(--acc)}
+.lstp i{position:relative;z-index:1;width:29px;height:29px;border-radius:50%;background:#fff;border:2.5px solid #d6ddd9;display:grid;place-items:center}
+.lstp i svg{width:15px;height:15px;stroke-width:3}
+.lstp .lsp.d i{background:var(--acc);border-color:var(--acc);color:#fff}
+.lstp .lsp.c i{border-color:var(--acc);box-shadow:0 0 0 5px var(--grns)}
+.lstp .lsp.c i::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--acc)}
+.lstp .lsp.c,.lstp .lsp.d{color:var(--ink)}
+.llost{background:#f6f7f8;border-radius:12px;padding:12px 14px;color:var(--mut);font-size:14px}
+.lempty{text-align:center;padding:26px 18px 22px}
+.lempty .ic{width:52px;height:52px;border-radius:16px;background:var(--grns);color:var(--grn);display:grid;place-items:center;margin:0 auto 12px}
+.lempty .ic svg{width:24px;height:24px}
+.lempty b{display:block;font-size:16.5px;margin-bottom:6px}
+.lempty p{margin:0 auto 16px;color:var(--mut);font-size:14.5px;max-width:34ch;line-height:1.5}
+.mesh{text-align:center;padding:10px 4px 6px}.mesh .lav{margin:0 auto 12px}.mesh h2{margin:0 0 2px}
+@media(max-width:899px){
+ header{padding:calc(10px + env(safe-area-inset-top)) 16px 12px!important;gap:10px!important;background:rgba(255,255,255,.94);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px)}
+ .logo{height:26px!important;min-width:0}
+ header .hsp{min-width:4px}
+ .back{width:44px;height:44px;padding:0!important;justify-content:center;border-radius:50%!important;border:0!important;background:#eef2ef!important}
+ .back b{font-size:32px!important;line-height:1!important;font-weight:400!important;margin:-4px 2px 0 0}
+ .gear{width:44px!important;height:44px!important;border-radius:50%!important}.gear svg{width:24px!important;height:24px!important}
+ #signout{display:none!important}
+ .me svg{width:23px;height:23px}
+ .me{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:#eef2ef;color:var(--ink);font:inherit;font-weight:750;font-size:15px;flex:none;cursor:pointer}
+ .lh{background:none;border:0;padding:6px 2px 0;gap:18px}
+ .lav{width:72px;height:72px;font-size:26px}
+ .lhid h1{font-size:32px!important}
+ .lacts{gap:8px}
+ .la{border:0;box-shadow:0 1px 2px rgba(20,40,30,.06),0 4px 14px rgba(20,40,30,.05);padding:16px 2px 12px}
+ .lstage{background:#fff;border-radius:16px;padding:16px 14px 14px;box-shadow:0 1px 2px rgba(20,40,30,.05)}
+ .lh .htiles{box-shadow:0 1px 2px rgba(20,40,30,.05)}
+ .lh .ht{padding:15px 16px!important}
+ .lh .ht .ic{width:36px!important;height:36px!important;border-radius:10px!important}
+ .lkv{grid-template-columns:1fr!important;gap:0!important}
+ .lkv>div:nth-child(odd){font-size:12.5px;font-weight:650;padding-top:12px}
+ .lkv>div:nth-child(even){font-size:16px;padding:2px 0 12px;border-bottom:1px solid #eef1ef}
+ .lkv>div:last-child{border-bottom:0}
+ main h2{font-size:19px;margin-top:26px}
+}
 </style>
 </head>
 <body>
@@ -455,7 +524,7 @@ a.btn{color:var(--ink);text-decoration:none;display:inline-flex;align-items:cent
         </svg>
   <div class="hsp"></div>
   <button class="gear" id="gear" aria-label="Settings" title="Settings" onclick="go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
-  <button class="btn" id="signout" style="padding:6px 12px;font-size:13px" onclick="signOut()">Sign out</button><select id="role" hidden title="Preview as" style="max-width:150px;font-size:13px">
+  <button class="me" id="me" aria-label="Account" onclick="meSheet()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.3-3.6 4.2-5.4 7.5-5.4s6.2 1.8 7.5 5.4"/></svg></button><button class="btn" id="signout" style="padding:6px 12px;font-size:13px" onclick="signOut()">Sign out</button><select id="role" hidden title="Preview as" style="max-width:150px;font-size:13px">
     <option value="owner">Owner</option>
     <optgroup label="IP Marketing"><option value="lead">IP lead</option><option value="web">Web builder</option><option value="dom">Domains &amp; social</option></optgroup>
     <option value="masuum">Masum</option>
@@ -903,13 +972,20 @@ function leads(){
 }
 function lead(p){
   seedMsgs();const l=S.leads.find(x=>x.id===p.id);const T=thr(l.id);
-  const head=headCard({kick:`Lead · ${esc(l.step)}`,title:esc(l.n),sub:`<span class="tag ${l.src[1]}">${l.src[0]}</span> Came in ${ago(l.days).toLowerCase()}`,
-    acts:[["Call","phone",l.phone?`location.href='tel:${esc(l.phone)}'`:"toast('No phone number on file')",1],["Text","text",l.phone?`textLead('${l.id}')`:"toast('No phone number on file')"],["Email","mail",l.email?`location.href='mailto:${esc(l.email)}'`:"toast('No email on file')"],["Book call","cal","copyBook('"+l.code+"')"]],
-    extra:`<div class="s" style="margin:16px 0 6px">Stage</div><div class="bub">${["New","Contacted","Discovery","Proposal","Won","Lost"].map(s=>`<button class="${l.step===s?"on":""}" onclick="setStep('${l.id}','${s}')">${s}</button>`).join("")}</div>`,
-    tiles:[["cal","Discovery call",l.call?`${fmtD(l.call.day)} ${l.call.time} · ${l.call.kind}`:"Not booked yet","tab('calls')"],["text","Texts",`${T.items.length} message${T.items.length===1?"":"s"}`,`go('convo',{k:'${l.id}'})`],["note","Notes",`${(S.comments[l.id]||[]).length} notes`,"jump('sec-notes')"]]});
+  const ST=["New","Contacted","Discovery","Proposal","Won"],ci=ST.indexOf(l.step),lost=l.step==="Lost";
+  const nophone="toast('No phone number on file')";
+  const A=[["Call","phone",l.phone?`location.href='tel:${esc(l.phone)}'`:nophone,1],["Text","text",l.phone?`textLead('${l.id}')`:nophone],["Email","mail",l.email?`location.href='mailto:${esc(l.email)}'`:"toast('No email on file')"],["Book call","cal","copyBook('"+l.code+"')"]];
+  const tiles=[["cal","Discovery call",l.call?`${fmtD(l.call.day)} ${l.call.time} · ${l.call.kind}`:"Not booked yet","tab('calls')"],["text","Texts",`${T.items.length} message${T.items.length===1?"":"s"}`,`go('convo',{k:'${l.id}'})`],["note","Notes",`${(S.comments[l.id]||[]).length} notes`,"jump('sec-notes')"]];
+  const head=`<div class="lh"><div class="lhl">
+   <div class="lhtop"><span class="lav">${esc(ini(l.n))}</span><div class="lhid"><span class="lst ${lost?"x":l.step==="Won"?"w":l.step==="New"?"n":""}">${esc(l.step)}</span><h1>${esc(l.n)}</h1>
+   <div class="lhs">${l.biz?`<b>${esc(l.biz)}</b><br>`:""}${esc(l.src[0])} · came in ${ago(l.days).toLowerCase()}</div></div></div>
+   <div class="lacts">${A.map(a=>`<button class="la ${a[3]?"p":""}" onclick="${a[2]}"><i>${svgI(a[1])}</i><span>${a[0]}</span></button>`).join("")}</div>
+   <div class="lstage"><div class="lsh"><b>Stage</b>${lost?`<button onclick="setStep('${l.id}','New')">Reopen lead</button>`:`<button onclick="setStep('${l.id}','Lost')">Mark lost</button>`}</div>
+   ${lost?`<div class="llost">This lead is marked lost.</div>`:`<div class="lstp">${ST.map((x,i)=>`<div role="button" tabindex="0" class="lsp ${i<ci?"d":i===ci?"c":""}" onclick="setStep('${l.id}','${x}')"><i>${i<ci?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':""}</i><span>${x}</span></div>`).join("")}</div>`}</div>
+  </div><div class="htiles">${tiles.map(t=>`<button class="ht" onclick="${t[3]}"><span class="ic">${svgI(t[0])}</span><b>${t[1]}</b><span>${t[2]}</span></button>`).join("")}</div></div>`;
   return head+`<div class="two"><div><h2>What's been sent</h2>
-  <div class="card">${l.auto?`<div class="msg"><div class="grow"><div class="who">Auto text <span class="when">${ago(l.days)}</span></div>${esc(fillMsg(S.autos[0].msg,l)).replace(/\n/g,"<br>")}<div class="s" style="margin-top:6px">Their link opens your booking page with name and phone already filled in. It only shows times you\'re free on all three calendars.</div></div></div><div class="msg"><div class="grow"><div class="who">Auto email <span class="when">${ago(l.days)}</span></div>Welcome + what we do for trade companies, with the booking link.</div></div><div class="msg"><div class="grow"><div class="who" style="color:var(--mut)">Next: follow-up text <span class="when">scheduled</span></div></div></div>`:`<div class="empty">Automatic texts start when the carriers approve your number. For now, tap Text and the welcome message opens on your phone, ready to send.</div>`}</div>
-  </div><div><h2>Details</h2><div class="card"><div class="kv">${l.phone?`<div>Phone</div><div><a href="tel:${esc(l.phone)}" style="color:var(--grn)">${esc(l.phone)}</a></div>`:""}${l.email?`<div>Email</div><div style="word-break:break-all"><a href="mailto:${esc(l.email)}" style="color:var(--grn)">${esc(l.email)}</a></div>`:""}${l.biz?`<div>Business</div><div>${esc(l.biz)}</div>`:""}${l.trade?`<div>Trade</div><div>${esc(l.trade)}</div>`:""}${l.needs&&l.needs.length?`<div>Wants help with</div><div>${esc(l.needs.join(", "))}</div>`:""}${l.note?`<div>Their note</div><div style="white-space:normal">${esc(l.note)}</div>`:""}${l.form?`<div>Form</div><div>${esc(l.form)}</div>`:""}${l.ad?`<div>Ad</div><div style="white-space:normal">${esc(l.ad)}${l.campaign?" · "+esc(l.campaign):""}</div>`:""}${(l.answers||[]).filter(x=>!/^(full name|first name|last name|email|phone number|phone)$/i.test(x.q)).map(x=>`<div style="text-transform:capitalize">${esc(x.q)}</div><div style="white-space:normal">${esc(x.a)}</div>`).join("")}${l.consent!=null?`<div>OK to text</div><div>${l.consent?"Yes · checked the box "+new Date(l.at).toLocaleDateString():"No, email only"}</div>`:""}<div>Source</div><div>${l.src[0]}</div><div>Came in</div><div>${ago(l.days)}</div><div>Stage</div><div>${esc(l.step)}</div><div>Booking link</div><div><a href="#" onclick="toast('Copied');return false" style="color:var(--grn)">app.gobrandbuilders.com/book?l=${l.code}</a></div><div>Discovery call</div><div>${l.call?`${fmtD(l.call.day)} ${l.call.time} · ${l.call.kind}`:"Not booked yet"}</div><div>Follow-ups</div><div>${l.auto?"Day 1, 3 and 7 by Dave":"Starts when texting is on"}</div></div></div><div id="sec-notes"><h2>Notes</h2>${thread(l.id)}</div></div></div>`;
+  <div class="card">${l.auto?`<div class="msg"><div class="grow"><div class="who">Auto text <span class="when">${ago(l.days)}</span></div>${esc(fillMsg(S.autos[0].msg,l)).replace(/\n/g,"<br>")}<div class="s" style="margin-top:6px">Their link opens your booking page with name and phone already filled in. It only shows times you\'re free on all three calendars.</div></div></div><div class="msg"><div class="grow"><div class="who">Auto email <span class="when">${ago(l.days)}</span></div>Welcome + what we do for trade companies, with the booking link.</div></div><div class="msg"><div class="grow"><div class="who" style="color:var(--mut)">Next: follow-up text <span class="when">scheduled</span></div></div></div>`:`<div class="lempty"><span class="ic">${svgI("text")}</span><b>${l.texted?"Welcome text sent from your phone":"No texts sent yet"}</b><p>Automatic texts start once the carriers approve your number. Until then, the welcome text opens on your phone ready to send.</p>${l.phone?`<button class="btn p" onclick="textLead('${l.id}')">${l.texted?"Text again":"Send welcome text"}</button>`:""}</div>`}</div>
+  </div><div><h2>Details</h2><div class="card"><div class="kv lkv">${l.phone?`<div>Phone</div><div><a href="tel:${esc(l.phone)}" style="color:var(--grn)">${esc(l.phone)}</a></div>`:""}${l.email?`<div>Email</div><div style="word-break:break-all"><a href="mailto:${esc(l.email)}" style="color:var(--grn)">${esc(l.email)}</a></div>`:""}${l.biz?`<div>Business</div><div>${esc(l.biz)}</div>`:""}${l.trade?`<div>Trade</div><div>${esc(l.trade)}</div>`:""}${l.needs&&l.needs.length?`<div>Wants help with</div><div>${esc(l.needs.join(", "))}</div>`:""}${l.note?`<div>Their note</div><div style="white-space:normal">${esc(l.note)}</div>`:""}${l.form?`<div>Form</div><div>${esc(l.form)}</div>`:""}${l.ad?`<div>Ad</div><div style="white-space:normal">${esc(l.ad)}${l.campaign?" · "+esc(l.campaign):""}</div>`:""}${(l.answers||[]).filter(x=>!/^(full name|first name|last name|email|phone number|phone)$/i.test(x.q)).map(x=>`<div style="text-transform:capitalize">${esc(x.q)}</div><div style="white-space:normal">${esc(x.a)}</div>`).join("")}${l.consent!=null?`<div>OK to text</div><div>${l.consent?"Yes · checked the box "+new Date(l.at).toLocaleDateString():"No, email only"}</div>`:""}<div>Source</div><div>${l.src[0]}</div><div>Came in</div><div>${ago(l.days)}</div><div>Stage</div><div>${esc(l.step)}</div><div>Booking link</div><div><a href="#" onclick="toast('Copied');return false" style="color:var(--grn)">app.gobrandbuilders.com/book?l=${l.code}</a></div><div>Discovery call</div><div>${l.call?`${fmtD(l.call.day)} ${l.call.time} · ${l.call.kind}`:"Not booked yet"}</div><div>Follow-ups</div><div>${l.auto?"Day 1, 3 and 7 by Dave":"Starts when texting is on"}</div></div></div><div id="sec-notes"><h2>Notes</h2>${thread(l.id)}</div></div></div>`;
 }
 function seedMsgs(){if(seedMsgs.done||CLEAN)return;seedMsgs.done=1;
   S.leads.slice(0,9).forEach((l,i)=>{if(l.auto)addMsg(l.id,{dir:"out",by:"Dave",t:fillMsg(S.autos[0].msg,l),at:ago(l.days)})});
@@ -1516,6 +1592,7 @@ function bootLive(){
  document.head.appendChild(s);
  $("#app").innerHTML='<div class="empty">Loading…</div>';
 }
+function meSheet(){const nm=(typeof meU!=="undefined"&&meU&&meU.name)||"Alex",em=(typeof meU!=="undefined"&&meU&&meU.email)||"";openSheet(`<div class="mesh"><span class="lav">${esc(ini(nm))}</span><h2>${esc(nm)}</h2><div class="s">${esc(em)}</div><button class="btn p" style="width:100%;margin-top:22px" onclick="signOut()">Sign out</button><button class="btn" style="width:100%;margin-top:10px" onclick="closeSheet()">Close</button></div>`)}
 function textLead(id){const l=S.leads.find(x=>x.id===id);const m=fillMsg(S.autos[0].msg,l);if(ISPH()){location.href="sms:"+l.phone.replace(/[^\d+]/g,"")+"?&body="+encodeURIComponent(m)}else{navigator.clipboard&&navigator.clipboard.writeText(m);toast("Welcome text copied. Send it to "+l.phone+" from your phone.")}if(!l.texted){l.texted=new Date();if(l.step==="New")l.step="Contacted";render()}}
 const _render=render;render=function(){if(!loaded&&!SEED)return;_render();};
 // ---------- Google connection (support@ sends email, alex@ calendar) ----------
