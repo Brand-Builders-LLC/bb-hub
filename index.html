@@ -470,6 +470,18 @@ a.btn{color:var(--ink);text-decoration:none;display:inline-flex;align-items:cent
  .lkv>div:last-child{border-bottom:0}
  main h2{font-size:19px;margin-top:26px}
 }
+
+.phubs{gap:12px!important;margin-top:6px}
+.phub{padding:14px 15px 15px!important;gap:3px!important;border:0!important;box-shadow:0 1px 2px rgba(20,40,30,.06),0 4px 14px rgba(20,40,30,.05)}
+.phub.w{grid-column:span 2}
+.pht{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
+.phub .pic{margin:0!important;width:36px!important;height:36px!important;border-radius:10px!important}
+.phub .pic svg{width:19px!important;height:19px!important}
+.phub .pnum{font-size:32px!important;font-weight:800;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)!important}
+.pnum small{font-size:16px;color:var(--mut);font-weight:700}
+.phub .pnum.red{color:var(--red)!important}
+.phub b{font-size:16.5px!important}
+.phub .psub{font-size:13.5px;color:var(--mut)}.phub .psub.red{color:var(--red);font-weight:650}
 </style>
 </head>
 <body>
@@ -905,18 +917,18 @@ function overview(){const all=S.work,done=all.filter(w=>w.done).length,over=all.
     st("Deliverables",over?over+" overdue":done+" done",`${done} of ${all.length} done for ${MONTH.split(" ")[0]}`,"tab('work')",over),
     !can.leads()&&st("Onboarding",ob.length,"Clients getting set up","filt='onboarding';tab('clients')")
   ].filter(Boolean).join("")}</div>`}
-function phoneHome(){const all=S.work,over=all.filter(isOver).length,newL=S.leads.filter(l=>l.step==="New").length,ob=S.clients.filter(c=>c.kind==="onboarding").length,lv=S.clients.filter(c=>c.kind!=="onboarding").length,u=unreadTotal(),t=totals(),nc=S.calls.length;
-  const pt=(ic,n,s,on,red)=>`<button class="phub" onclick="${on}"><span class="pic">${svgI(ic)}</span><b>${n}</b><span class="${red?"red":""}">${s}</span></button>`;
+function phoneHome(){const all=S.work,done=all.filter(w=>w.done).length,over=all.filter(isOver).length,newL=S.leads.filter(l=>l.step==="New").length,ob=S.clients.filter(c=>c.kind==="onboarding").length,lv=S.clients.filter(c=>c.kind!=="onboarding").length,u=unreadTotal(),t=totals(),nc=S.calls.length;
+  const nx=S.calls.slice().sort((a,b)=>a.day-b.day)[0];
+  const pt=(ic,n,num,s,on,red,wide)=>`<button class="phub ${wide?"w":""}" onclick="${on}"><span class="pht"><span class="pic">${svgI(ic)}</span><span class="pnum ${red?"red":""}">${num}</span></span><b>${n}</b><span class="psub ${red?"red":""}">${s}</span></button>`;
   return `<h1 class="ptitle">${(h=>h<12?"Good morning":h<17?"Good afternoon":"Good evening")(new Date().getHours())}${role==="owner"?', <span class="hname">Alex</span>':""}</h1>
-  ${overview()}
-  <h2>Hubs</h2><div class="phubs">${[
-    can.leads()&&pt("flag","Leads",newL?newL+" new":"All caught up","tab('leads')",newL),
-    can.leads()&&pt("text","Messages",u?u+" unread":"Nothing new","go('msgs')",u),
-    can.leads()&&pt("cal","Calls",nc+" booked","go('calls')"),
-    pt("check","Deliverables",over?over+" overdue":"On track","tab('work')",over),
-    pt("star","Clients",lv+" clients","filt='all';tab('clients')"),
-    pt("doc","Onboarding",ob+" in setup","filt='onboarding';tab('clients')"),
-    can.costs()&&pt("money","Costs & profit",money(t.p)+"/mo","go('costs')")
+  <div class="phubs">${[
+    can.leads()&&pt("flag","Leads",newL,newL?"Not contacted yet":"All caught up","tab('leads')",newL),
+    can.leads()&&pt("text","Messages",u,u?"Unread":"Nothing new","go('msgs')",u),
+    can.leads()&&pt("cal","Calls",nc,nx?"Next: "+fmtD(nx.day).split(",")[0]+" "+nx.time:"Nothing booked","go('calls')"),
+    pt("check","Deliverables",`${done}<small>/${all.length}</small>`,over?over+" overdue":"Done for "+MONTH.split(" ")[0],"tab('work')",over),
+    pt("star","Clients",lv,"Live clients","filt='all';tab('clients')"),
+    pt("doc","Onboarding",ob,"Getting set up","filt='onboarding';tab('clients')"),
+    can.costs()&&pt("money","Costs & profit",money(t.p),"Profit per month","go('costs')",0,1)
   ].filter(Boolean).join("")}</div>`}
 function home(){if(role==="masuum")return studio();if(ISPH())return phoneHome();if(["lead","dom","web"].includes(role))return teamHome();
   const all=S.work, done=all.filter(w=>w.done).length;
