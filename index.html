@@ -482,6 +482,15 @@ a.btn{color:var(--ink);text-decoration:none;display:inline-flex;align-items:cent
 .phub .pnum.red{color:var(--red)!important}
 .phub b{font-size:16.5px!important}
 .phub .psub{font-size:13.5px;color:var(--mut)}.phub .psub.red{color:var(--red);font-weight:650}
+
+.lact{padding:6px 16px!important}
+.lact>*{border-bottom:1px solid #eef1ef}.lact>*:last-child{border-bottom:0}
+.lae{display:flex;gap:12px;align-items:flex-start;padding:12px 2px;color:inherit;text-decoration:none}
+.lae .ic{width:40px;height:40px;border-radius:12px;background:#eef2ef;color:var(--ink);display:grid;place-items:center;flex:none}.lae .ic svg{width:19px;height:19px}
+.lae.in .ic{background:var(--grns);color:var(--grn)}
+.laes{font-size:13.5px;color:var(--mut)}.lemt .laesn{font-size:14px!important;color:var(--ink)!important;margin-top:4px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.laet{font-size:12.5px;color:var(--mut);white-space:nowrap;flex:none;padding-top:2px}
+.lact .lempty{padding:12px 2px}
 </style>
 </head>
 <body>
@@ -983,11 +992,11 @@ function leads(){
   <div class="lwrap">${groups.filter(g=>g[1].length).map(g=>`${g[0]?`<div class="lsec">${g[0]} <span>${g[1].length}</span></div>`:""}<div class="lgroup">${g[1].map(row).join("")}</div>`).join("")||'<div class="empty">No leads here</div>'}</div>`;
 }
 function lead(p){
-  seedMsgs();const l=S.leads.find(x=>x.id===p.id);const T=thr(l.id);
+  seedMsgs();const l=S.leads.find(x=>x.id===p.id);emSeen(l.id);const T=thr(l.id);
   const ST=["New","Contacted","Discovery","Proposal","Won"],ci=ST.indexOf(l.step),lost=l.step==="Lost";
   const nophone="toast('No phone number on file')";
   const A=[["Call","phone",l.phone?`location.href='tel:${esc(l.phone)}'`:nophone,1],["Text","text",l.phone?`textLead('${l.id}')`:nophone],["Email","mail",l.email?`location.href='mailto:${esc(l.email)}'`:"toast('No email on file')"],["Book call","cal","copyBook('"+l.code+"')"]];
-  const tiles=[["cal","Discovery call",l.call?`${fmtD(l.call.day)} ${l.call.time} · ${l.call.kind}`:"Not booked yet","tab('calls')"],["text","Texts",`${T.items.length} message${T.items.length===1?"":"s"}`,`go('convo',{k:'${l.id}'})`],["note","Notes",`${(S.comments[l.id]||[]).length} notes`,"jump('sec-notes')"]];
+  const tiles=[["cal","Discovery call",l.call?`${fmtD(l.call.day)} ${l.call.time} · ${l.call.kind}`:"Not booked yet","tab('calls')"],["text","Messages",(()=>{const n=((S.email||{})[l.id]||{items:[]}).items.length;return `${T.items.length} text${T.items.length===1?"":"s"} · ${n} email${n===1?"":"s"}`})(),`go('convo',{k:'${l.id}'})`],["note","Notes",`${(S.comments[l.id]||[]).length} notes`,"jump('sec-notes')"]];
   const head=`<div class="lh"><div class="lhl">
    <div class="lhtop"><span class="lav">${esc(ini(l.n))}</span><div class="lhid"><span class="lst ${lost?"x":l.step==="Won"?"w":l.step==="New"?"n":""}">${esc(l.step)}</span><h1>${esc(l.n)}</h1>
    <div class="lhs">${l.biz?`<b>${esc(l.biz)}</b><br>`:""}${esc(l.src[0])} · came in ${ago(l.days).toLowerCase()}</div></div></div>
@@ -995,8 +1004,12 @@ function lead(p){
    <div class="lstage"><div class="lsh"><b>Stage</b>${lost?`<button onclick="setStep('${l.id}','New')">Reopen lead</button>`:`<button onclick="setStep('${l.id}','Lost')">Mark lost</button>`}</div>
    ${lost?`<div class="llost">This lead is marked lost.</div>`:`<div class="lstp">${ST.map((x,i)=>`<div role="button" tabindex="0" class="lsp ${i<ci?"d":i===ci?"c":""}" onclick="setStep('${l.id}','${x}')"><i>${i<ci?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':""}</i><span>${x}</span></div>`).join("")}</div>`}</div>
   </div><div class="htiles">${tiles.map(t=>`<button class="ht" onclick="${t[3]}"><span class="ic">${svgI(t[0])}</span><b>${t[1]}</b><span>${t[2]}</span></button>`).join("")}</div></div>`;
-  return head+`<div class="two"><div><h2>What's been sent</h2>
-  <div class="card">${l.auto?`<div class="msg"><div class="grow"><div class="who">Auto text <span class="when">${ago(l.days)}</span></div>${esc(fillMsg(S.autos[0].msg,l)).replace(/\n/g,"<br>")}<div class="s" style="margin-top:6px">Their link opens your booking page with name and phone already filled in. It only shows times you\'re free on all three calendars.</div></div></div><div class="msg"><div class="grow"><div class="who">Auto email <span class="when">${ago(l.days)}</span></div>Welcome + what we do for trade companies, with the booking link.</div></div><div class="msg"><div class="grow"><div class="who" style="color:var(--mut)">Next: follow-up text <span class="when">scheduled</span></div></div></div>`:`<div class="lempty"><span class="ic">${svgI("text")}</span><div class="lemt"><b>${l.texted?"Welcome text sent":"No texts sent yet"}</b><span>Auto texts start when carriers approve</span></div>${l.phone?`<button class="lesend" onclick="textLead('${l.id}')">${l.texted?"Text again":"Send"}</button>`:""}</div>`}</div>
+  return head+`<div class="two"><div><h2>Activity</h2>
+  <div class="card lact">${(()=>{const E=((S.email||{})[l.id]||{items:[]}).items.slice().reverse();
+   const fmtA=t=>{const d=new Date(t);return isNaN(d)?"":d.toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})};
+   const em=E.map(e=>`<a class="lae ${e.dir==="in"?"in":""}" ${e.tid?`href="https://mail.google.com/mail/u/alex@gobrandbuilders.com/#all/${esc(e.tid)}" target="_blank" rel="noopener"`:""}><span class="ic">${svgI("mail")}</span><div class="lemt"><b>${e.dir==="in"?"They replied":(e.welcome?"Welcome email sent":"Email sent")}</b><span class="laes">${esc(e.subj||"")}</span>${e.snip&&e.dir==="in"?`<span class="laesn">${esc(e.snip)}</span>`:""}</div><span class="laet">${fmtA(e.at)}</span></a>`).join("");
+   const tx=`<div class="lempty"><span class="ic">${svgI("text")}</span><div class="lemt"><b>${l.texted?"Welcome text sent":"No texts sent yet"}</b><span>Auto texts start when carriers approve</span></div>${l.phone?`<button class="lesend" onclick="textLead('${l.id}')">${l.texted?"Text again":"Send"}</button>`:""}</div>`;
+   return em+tx})()}</div>
   </div><div><h2>Details</h2><div class="card"><div class="kv lkv">${l.phone?`<div>Phone</div><div><a href="tel:${esc(l.phone)}" style="color:var(--grn)">${esc(l.phone)}</a></div>`:""}${l.email?`<div>Email</div><div style="word-break:break-all"><a href="mailto:${esc(l.email)}" style="color:var(--grn)">${esc(l.email)}</a></div>`:""}${l.biz?`<div>Business</div><div>${esc(l.biz)}</div>`:""}${l.trade?`<div>Trade</div><div>${esc(l.trade)}</div>`:""}${l.needs&&l.needs.length?`<div>Wants help with</div><div>${esc(l.needs.join(", "))}</div>`:""}${l.note?`<div>Their note</div><div style="white-space:normal">${esc(l.note)}</div>`:""}${l.form?`<div>Form</div><div>${esc(l.form)}</div>`:""}${l.ad?`<div>Ad</div><div style="white-space:normal">${esc(l.ad)}${l.campaign?" · "+esc(l.campaign):""}</div>`:""}${(l.answers||[]).filter(x=>!/^(full name|first name|last name|email|phone number|phone)$/i.test(x.q)).map(x=>`<div style="text-transform:capitalize">${esc(x.q)}</div><div style="white-space:normal">${esc(x.a)}</div>`).join("")}${l.consent!=null?`<div>OK to text</div><div>${l.consent?"Yes · checked the box "+new Date(l.at).toLocaleDateString():"No, email only"}</div>`:""}<div>Source</div><div>${l.src[0]}</div><div>Came in</div><div>${ago(l.days)}</div><div>Stage</div><div>${esc(l.step)}</div><div>Booking link</div><div><a href="#" onclick="toast('Copied');return false" style="color:var(--grn)">app.gobrandbuilders.com/book?l=${l.code}</a></div><div>Discovery call</div><div>${l.call?`${fmtD(l.call.day)} ${l.call.time} · ${l.call.kind}`:"Not booked yet"}</div><div>Follow-ups</div><div>${l.auto?"Day 1, 3 and 7 by Dave":"Starts when texting is on"}</div></div></div><div id="sec-notes"><h2>Notes</h2>${thread(l.id)}</div></div></div>`;
 }
 function seedMsgs(){if(seedMsgs.done||CLEAN)return;seedMsgs.done=1;
@@ -1071,7 +1084,7 @@ function client(p){
   const kind=onb?"Onboarding":c.kind==="sponsored"?"Sponsored":c.kind==="siteonly"?"Site only · one-time build, no monthly deliverables":"Client";
   const tiles=[
     onb?["doc","Onboarding packet",P&&P.sent?`${pdn} of ${DOCS.length} done`:"Not sent yet","jump('sec-packet')"]:["check","Deliverables",`${d} of ${items.length} done${ov?` · ${ov} overdue`:""}`,`go('dlv',{id:'${c.id}'})`,ov?"r":""],
-    can.leads()&&["text","Texts",`${T.items.length} message${T.items.length===1?"":"s"}`,"jump('sec-texts')"],
+    can.leads()&&["text","Messages",(()=>{const n=((S.email||{})[l.id]||{items:[]}).items.length;return `${T.items.length} text${T.items.length===1?"":"s"} · ${n} email${n===1?"":"s"}`})(),"jump('sec-texts')"],
     ["key","Access",`${inPortal} of ${ACCESS.length} in portal`,"jump('sec-access')"],
     onb?["flag","Checklist",`${c.onb.filter(x=>x.d).length} of ${c.onb.length} done`,"jump('sec-onb')"]:["report","Report","Next send: Dec 3","toast('Reports: AgencyAnalytics numbers + Dave\\'s summary + proof links, sent on the 3rd')"],
     !onb&&["flag","Waiting on client",askOpen(c.id).length?`${askOpen(c.id).length} request${askOpen(c.id).length>1?"s":""} out`:"Nothing","jump('sec-asks')",askOpen(c.id).some(askFell)?"r":""],
@@ -1574,7 +1587,7 @@ async function loadAll(){const all=[];for(let f=0;;f+=1000){const {data,error}=a
  const W=by("work");S.work=W.filter(w=>w.m===NOWM);
  BL.length=0;by("co").forEach(c=>BL.push(c));
  S.comments={};rows.filter(r=>r.kind==="comments").forEach(r=>S.comments[r.id]=r.data.a);
- S.msgs={};rows.filter(r=>r.kind==="thread").forEach(r=>S.msgs[r.id]=r.data);
+ S.msgs={};rows.filter(r=>r.kind==="thread").forEach(r=>S.msgs[r.id]=r.data);S.email={};rows.filter(r=>r.kind==="email").forEach(r=>S.email[r.id]=r.data);
  S.chat=one("doc","chat",{a:[]}).a;S.calls=one("doc","calls",{a:[]}).a;S.lost=one("setting","lost",{a:[]}).a;
  const au=one("setting","autos",null);if(au)S.autos=au.a;const pk=one("config","pk",null);if(pk)Object.keys(pk).forEach(k=>PK[k]=pk[k]);
  S.costs={};if(role==="owner"){const {data}=await sb.from("costs").select("*");(data||[]).forEach(c=>S.costs[c.client_id]={fee:+c.fee,ads:+c.ads,wl:+c.wl})}
@@ -1604,6 +1617,7 @@ function bootLive(){
  document.head.appendChild(s);
  $("#app").innerHTML='<div class="empty">Loading…</div>';
 }
+function emSeen(id){const E=(S.email||{})[id];if(!E||!E.unread||!window.sb||window.PREVIEW)return;E.unread=0;sb.from("records").update({data:E}).eq("kind","email").eq("id",id).then(()=>{})}
 function meSheet(){const nm=(typeof meU!=="undefined"&&meU&&meU.name)||"Alex",em=(typeof meU!=="undefined"&&meU&&meU.email)||"";openSheet(`<div class="mesh"><span class="lav">${esc(ini(nm))}</span><h2>${esc(nm)}</h2><div class="s">${esc(em)}</div><button class="btn p" style="width:100%;margin-top:22px" onclick="signOut()">Sign out</button><button class="btn" style="width:100%;margin-top:10px" onclick="closeSheet()">Close</button></div>`)}
 function textLead(id){const l=S.leads.find(x=>x.id===id);const m=fillMsg(S.autos[0].msg,l);if(ISPH()){location.href="sms:"+l.phone.replace(/[^\d+]/g,"")+"?&body="+encodeURIComponent(m)}else{navigator.clipboard&&navigator.clipboard.writeText(m);toast("Welcome text copied. Send it to "+l.phone+" from your phone.")}if(!l.texted){l.texted=new Date();if(l.step==="New")l.step="Contacted";render()}}
 const _render=render;render=function(){if(!loaded&&!SEED)return;_render();};
@@ -1614,8 +1628,8 @@ async function fillGoogle(){const el=document.getElementById("gcard");if(!el||el
  const mail=A.find(a=>a.purpose==="mail"),cals=A.filter(a=>a.purpose==="calendar");
  const rm=(a)=>`<button class="btn" style="padding:6px 12px" onclick="gRemove('${a.email}','${a.purpose}')">Remove</button>`;
  el.innerHTML=`${s.ready?"":`<div class="note">Waiting on the Google keys in Supabase.</div>`}
- <div class="card"><b>Email sending</b><div class="s" style="white-space:normal;margin:2px 0 8px">Client emails, reports and new-lead alerts go out from this inbox.</div>
- ${mail?`<div class="erow"><div class="grow"><b>${esc(mail.email)}</b></div><span class="s" style="color:var(--grn);font-weight:650">Connected</span>${rm(mail)}</div>`:`<div class="erow"><div class="grow"><b>support@gobrandbuilders.com</b><div class="s">Not connected yet</div></div><button class="btn p" style="padding:6px 14px" onclick="gConnect('mail','support@gobrandbuilders.com')">Connect</button></div>`}</div>
+ <div class="card"><b>Email</b><div class="s" style="white-space:normal;margin:2px 0 8px">Lead emails, alerts and reports go out from this inbox, and replies from leads show up on their page in the Hub.</div>
+ ${mail?`<div class="erow"><div class="grow"><b>${esc(mail.email)}</b><div class="s">${mail.reads?"Sending + logging replies":"Sending only. Reconnect so replies show in the Hub."}</div></div>${mail.reads?`<span class="s" style="color:var(--grn);font-weight:650">Connected</span>`:`<button class="btn p" style="padding:6px 14px" onclick="gConnect('mail','${esc(mail.email)}')">Reconnect</button>`}${rm(mail)}</div>`:`<div class="erow"><div class="grow"><b>alex@gobrandbuilders.com</b><div class="s">Connect so lead emails and replies are logged in the Hub</div></div><button class="btn p" style="padding:6px 14px" onclick="gConnect('mail','alex@gobrandbuilders.com')">Connect</button></div>`}</div>
  <div class="card"><b>Calendars checked for booking</b><div class="s" style="white-space:normal;margin:2px 0 8px">Any Google account works: Brand Builders, Fencing Unlimited, personal. Booking only offers times that are free on all of them. Only busy times are read, never details.</div>
  ${cals.map(a=>`<div class="erow"><div class="grow"><b>${esc(a.email)}</b><div class="s">${a.who?esc(a.who)+"'s calendar":""}</div></div>${rm(a)}</div>`).join("")||'<div class="s" style="padding:6px 0">None yet.</div>'}
  <button class="btn p" style="margin-top:10px" onclick="gConnect('calendar')">+ Connect a Google calendar</button></div>`}
