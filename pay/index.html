@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automatic payments | Brand Builders</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f4f3;font-family:Arial,Helvetica,sans-serif;color:#1f2b24;line-height:1.55}
+header{background:#1f2b24;padding:22px 24px}header img{height:30px;display:block;margin:0 auto}
+main{max-width:520px;margin:28px auto 40px;padding:0 14px}
+.card{background:#fff;border-radius:18px;padding:26px 24px;margin-bottom:14px}
+h1{font-size:27px;line-height:1.2;margin:0 0 8px}
+p{font-size:16px;color:#3d4a42;margin:0 0 12px}
+.how{display:grid;gap:10px;margin:16px 0 4px}
+.how div{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#3d4a42}
+.how b{flex:none;width:26px;height:26px;border-radius:50%;background:#e6f9ef;color:#08804a;display:flex;align-items:center;justify-content:center;font-size:13px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#eef1ef;border-radius:12px;padding:4px;margin:0 0 16px}
+.tabs button{border:0;background:transparent;font:inherit;font-weight:700;padding:11px;border-radius:9px;color:#5b665f;cursor:pointer}
+.tabs button.on{background:#fff;color:#1f2b24;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tag{font-size:12px;font-weight:700;color:#08804a;display:block}
+label{display:block;font-size:13px;font-weight:700;color:#5b665f;margin:0 0 5px}
+input,select{width:100%;font:inherit;font-size:16px;border:1px solid #d5ddd8;border-radius:11px;padding:13px;margin:0 0 12px;background:#fff;color:#1f2b24}
+input:focus,select:focus{outline:2px solid #00cc66;border-color:#00cc66}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.auth{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#3d4a42;background:#f6f8f7;border-radius:12px;padding:12px;margin:4px 0 14px}
+.auth input{width:20px;height:20px;flex:none;margin:2px 0 0}
+.go{width:100%;border:0;border-radius:999px;background:#00cc66;color:#fff;font:inherit;font-size:17px;font-weight:700;padding:16px;cursor:pointer}
+.go:disabled{opacity:.55}
+.err{color:#b42318;font-size:14px;margin:10px 0 0;min-height:1em}
+.lock{text-align:center;font-size:12.5px;color:#7a7f7c;margin:12px 0 0}
+.done{text-align:center}.done .ck{width:64px;height:64px;border-radius:50%;background:#00cc66;color:#fff;font-size:34px;line-height:64px;margin:4px auto 14px}
+.hide{display:none}
+</style></head><body>
+<header><img src="/email/logo-white.png" alt="Brand Builders"></header>
+<main>
+<div id="load" class="card"><p>Loading…</p></div>
+
+<div id="form" class="hide">
+ <div class="card">
+  <h1 id="hi">Set up automatic payments</h1>
+  <p id="sum"></p>
+  <div class="how">
+   <div><b>1</b><span>Save your bank account or card once, right here.</span></div>
+   <div><b>2</b><span>Each month you get one itemized bill: <span id="lines"></span></span></div>
+   <div><b>3</b><span>It's paid automatically and you get an emailed receipt. Change or cancel anytime.</span></div>
+  </div>
+  <p id="cur" class="hide" style="margin-top:12px;font-size:14.5px"></p>
+ </div>
+ <div class="card">
+  <div class="tabs"><button id="tBank" class="on" onclick="tab('bank')">Bank account<span class="tag">Recommended</span></button><button id="tCard" onclick="tab('card')">Card<span class="tag">&nbsp;</span></button></div>
+  <div id="bank">
+   <label>Name on account</label><input id="bName" autocomplete="name">
+   <div class="row2"><div><label>Routing number</label><input id="bRt" inputmode="numeric" maxlength="9" autocomplete="off"></div><div><label>Account number</label><input id="bAcct" inputmode="numeric" autocomplete="off"></div></div>
+   <div class="row2"><div><label>Account type</label><select id="bType"><option value="BUSINESS_CHECKING">Business checking</option><option value="BUSINESS_SAVINGS">Business savings</option><option value="PERSONAL_CHECKING">Personal checking</option><option value="PERSONAL_SAVINGS">Personal savings</option></select></div><div><label>Phone</label><input id="bPhone" inputmode="tel" autocomplete="tel"></div></div>
+  </div>
+  <div id="card" class="hide">
+   <label>Name on card</label><input id="cName" autocomplete="cc-name">
+   <label>Card number</label><input id="cNum" inputmode="numeric" autocomplete="cc-number">
+   <div class="row"><div><label>Exp month</label><input id="cMo" inputmode="numeric" placeholder="MM" maxlength="2" autocomplete="cc-exp-month"></div><div><label>Exp year</label><input id="cYr" inputmode="numeric" placeholder="YYYY" maxlength="4" autocomplete="cc-exp-year"></div><div><label>CVC</label><input id="cCvc" inputmode="numeric" maxlength="4" autocomplete="cc-csc"></div></div>
+   <label>Billing ZIP</label><input id="cZip" inputmode="numeric" maxlength="10" autocomplete="postal-code">
+  </div>
+  <label class="auth"><input type="checkbox" id="agree"><span id="authText"></span></label>
+  <button class="go" id="go" onclick="save()">Turn on automatic payments</button>
+  <div class="err" id="err"></div>
+  <div class="lock">🔒 Secured by QuickBooks Payments. Brand Builders never sees or stores your full card or account number.</div>
+ </div>
+</div>
+
+<div id="ok" class="card done hide"><div class="ck">✓</div><h1>You're all set</h1><p id="okMsg"></p><p>You'll get an itemized receipt each month. Questions? Reply to any of our emails.</p></div>
+<div id="bad" class="card hide"><h1>This link isn't working</h1><p>Please reply to our email and we'll send you a fresh one.</p></div>
+</main>
+<script>
+const FN="https://kkbdneocxikgilizbtbo.supabase.co/functions/v1/billing";
+const code=new URLSearchParams(location.search).get("c")||"";
+let kind="bank",info=null;
+const $=id=>document.getElementById(id);
+function tab(k){kind=k;$("tBank").classList.toggle("on",k==="bank");$("tCard").classList.toggle("on",k==="card");$("bank").classList.toggle("hide",k!=="bank");$("card").classList.toggle("hide",k!=="card");$("err").textContent=""}
+function money(n){return "$"+Number(n).toLocaleString("en-US",{maximumFractionDigits:2})}
+(async()=>{try{const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"setup",c:code})});info=await r.json();if(!r.ok)throw 0;
+ $("hi").textContent="Set up automatic payments";
+ $("sum").textContent=`For ${info.name}. One simple bill each month, paid automatically on day ${info.day}.`;
+ $("lines").textContent=(info.plan>0?`your ${money(info.plan)} plan, plus `:"")+`your exact Google Ads spend${info.pct>0?` and a ${info.pct}% management fee`:""}.`;
+ if(info.method){$("cur").classList.remove("hide");$("cur").textContent=`Currently on file: ${info.method.t==="bank"?"bank account":"card"} ending in ${info.method.last4}. Saving a new one replaces it.`}
+ $("authText").textContent=`I authorize Brand Builders LLC to automatically charge this payment method each month for ${info.plan>0?"my plan plus ":""}my actual Google Ads spend${info.pct>0?` and a ${info.pct}% management fee`:""}, as itemized on my monthly receipt, until I cancel in writing. The amount may change each month based on my ad spend.`;
+ $("load").classList.add("hide");$("form").classList.remove("hide")}catch(e){$("load").classList.add("hide");$("bad").classList.remove("hide")}})();
+async function save(){
+ const err=$("err");err.textContent="";if(!$("agree").checked){err.textContent="Please check the authorization box.";return}
+ let body;
+ if(kind==="bank"){const rt=$("bRt").value.replace(/\D/g,""),ac=$("bAcct").value.replace(/\D/g,"");
+  if(!$("bName").value.trim()||rt.length!==9||ac.length<4){err.textContent="Please check the name, routing number and account number.";return}
+  body={bankAccount:{name:$("bName").value.trim(),routingNumber:rt,accountNumber:ac,accountType:$("bType").value,phone:$("bPhone").value.replace(/\D/g,"").slice(-10)||"0000000000"}}}
+ else{const n=$("cNum").value.replace(/\D/g,"");
+  if(!$("cName").value.trim()||n.length<13||!$("cMo").value||$("cYr").value.length!==4||!$("cCvc").value){err.textContent="Please check your card details.";return}
+  body={card:{number:n,expMonth:$("cMo").value.padStart(2,"0"),expYear:$("cYr").value,cvc:$("cCvc").value,name:$("cName").value.trim(),address:{postalCode:$("cZip").value.trim()}}}}
+ const go=$("go");go.disabled=true;go.textContent="Saving…";
+ try{
+  // Card/bank details go straight to Intuit and come back as a one-time token.
+  const t=await fetch("https://api.intuit.com/quickbooks/v4/payments/tokens",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  const tj=await t.json().catch(()=>({}));if(!t.ok||!tj.value)throw new Error("Those details didn't go through. Please double-check and try again.");
+  const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"save",c:code,token:tj.value,kind,agree:true,agreeText:$("authText").textContent})});
+  const o=await r.json();if(!r.ok)throw new Error(o.error||"Something went wrong.");
+  $("form").classList.add("hide");$("ok").classList.remove("hide");$("okMsg").textContent=`Automatic payments are on with your ${o.kind==="bank"?"bank account":"card"} ending in ${o.last4}.`;window.scrollTo(0,0)
+ }catch(e){err.textContent=e.message||"Something went wrong. Please try again.";go.disabled=false;go.textContent="Turn on automatic payments"}}
+</script>
+</body></html>
