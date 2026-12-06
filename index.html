@@ -511,8 +511,9 @@ a.btn{color:var(--ink);text-decoration:none;display:inline-flex;align-items:cent
 .cin div{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:#fff}.cin em{font-style:normal;color:var(--mut);font-size:17px}
 .cin input{border:0!important;outline:0;font:inherit;font-size:18px;padding:13px 8px!important;width:100%;background:none;box-shadow:none!important}
 
-body{background:var(--bg) url(/bg-waves.svg) no-repeat right top/max(1400px,100vw) auto fixed}
-body.cv{background-image:none}
+html{background:var(--bg) url(/bg-waves.svg) center/cover no-repeat fixed}
+html body{background:transparent}
+html:has(body.cv){background-image:none}
 </style>
 </head>
 <body>
