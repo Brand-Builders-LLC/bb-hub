@@ -888,6 +888,9 @@ header #role{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,2
 .phnone{grid-column:1/-1;grid-row:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#f4f6f5;color:var(--mut);text-align:center;padding:16px}.phnone svg{width:26px;height:26px;opacity:.5;margin-bottom:4px}.phnone b{color:#3d4a42;font-size:14px}.phnone em{font-style:normal;font-size:12.5px}
 .phcb{min-height:150px}.phtg .sgs button{width:30px;height:30px;padding:0;font-size:15px}.phtg{flex-wrap:nowrap}.phtg>span{overflow:hidden;text-overflow:ellipsis}
 .gpmos{height:230px}.wsgm{height:auto}
+.lmg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px}@media(max-width:900px){.lmg{grid-template-columns:1fr}}
+.lmfr{width:100%;height:560px;border:1px solid var(--line);border-radius:14px;background:#eef1ef}.lmsubj{font-weight:700;font-size:14px;margin:2px 0 8px;padding:8px 12px;background:#f6f8f7;border-radius:10px}
+.sheet:has(.lmg){max-width:1100px!important;width:min(1100px,94vw)!important}
 </style>
 </head>
 <body>
@@ -1420,23 +1423,27 @@ function ldCard(l){const src=(l.src&&l.src[0])||"Not tagged";
  <div class="ldact"><button onclick="${tel}" title="Call">${svgI("phone")}</button><button onclick="${txt}" title="Text">${svgI("text")}</button>${l.email?`<button onclick="event.stopPropagation();location.href='mailto:${esc(l.email)}'" title="Email">${svgI("mail")}</button>`:""}<button onclick="event.stopPropagation();copyBook('${l.code}')" title="Copy booking link">${svgI("cal")}</button></div></div>`}
 
 // ---- Email a batch of leads (sent from alex@gobrandbuilders.com) ----
-const LM={subj:"Quick follow-up, {first}",body:"Hi {first},\n\nYou reached out to Brand Builders a while back about getting more calls for {biz}. I wanted to follow up personally.\n\nWe build websites and run Google for contractors. On a quick 15-minute call I'll pull up how your business shows up on Google right now and show you exactly what we'd change.\n\nIf that sounds good, {book}.\n\nTalk soon,",sel:null,busy:0};
+const LM={head:"{first}, let's get you seen.",subj:"Quick follow-up, {first}",body:"Hi {first},\n\nYou reached out to Brand Builders a while back about getting more calls for {biz}. I wanted to follow up personally.\n\nWe build websites and run Google for contractors. On a quick 15-minute call I'll pull up how your business shows up on Google right now and show you exactly what we'd change.\n\nWant to see it? Grab a time that works for you below.",sel:null,busy:0};
 function lmPool(){return (S.leads||[]).filter(l=>l.email&&!["Won","Lost"].includes(l.step)&&!l.noemail)}
-function lmOpen(){const P=lmPool();if(!LM.sel){const cut=Date.now()-3*864e5;LM.sel=new Set(P.filter(l=>!l.em||new Date(l.em)<cut).map(l=>l.id))}lmDraw()}
-function lmDraw(){const P=lmPool().sort((a,b)=>a.days-b.days),n=P.filter(l=>LM.sel.has(l.id)).length,ex=P.find(l=>LM.sel.has(l.id))||P[0]||{n:"Sam Smith",biz:"",code:""};
+function lmOpen(){lmOpenX()}
+function lmOpenX(){const P=lmPool();if(!LM.sel){const cut=Date.now()-3*864e5;LM.sel=new Set(P.filter(l=>!l.em||new Date(l.em)<cut).map(l=>l.id))}lmDraw()}
+function lmDraw(){lmDrawX();setTimeout(lmPv,30)}
+function lmDrawX(){const P=lmPool().sort((a,b)=>a.days-b.days),n=P.filter(l=>LM.sel.has(l.id)).length,ex=P.find(l=>LM.sel.has(l.id))||P[0]||{n:"Sam Smith",biz:"",code:""};
  const fill=t=>esc(t.replace(/\{first\}/g,(ex.n||"").split(" ")[0]||"there").replace(/\{biz\}/g,ex.biz||"your business")).replace(/\{book\}/g,'<u style="color:var(--grn)">pick a time here</u>').replace(/\n/g,"<br>");
  openSheet(`<h1>Email leads</h1><div class="s" style="white-space:normal;margin-bottom:12px">Goes out from alex@gobrandbuilders.com, one personal email each. Replies land in your inbox. Use <b>{first}</b>, <b>{biz}</b> and <b>{book}</b> (their booking link).</div>
- <div class="fl">Subject</div><input class="fi" value="${esc(LM.subj)}" oninput="LM.subj=this.value;lmPv()">
- <div class="fl" style="margin-top:10px">Message</div><textarea class="fi" style="min-height:210px" oninput="LM.body=this.value;lmPv()">${esc(LM.body)}</textarea>
- <div class="lmpv"><div class="s">How ${esc((ex.n||"").split(" ")[0]||"they")} sees it</div><b id="lmps">${fill(LM.subj)}</b><div id="lmpv">${fill(LM.body)}<br><br>Alex Harris<br>Brand Builders</div></div>
+ <div class="lmg"><div><div class="fl">Subject line</div><input class="fi" value="${esc(LM.subj)}" oninput="LM.subj=this.value;lmPv()">
+ <div class="fl" style="margin-top:10px">Big headline</div><input class="fi" value="${esc(LM.head)}" oninput="LM.head=this.value;lmPv()">
+ <div class="fl" style="margin-top:10px">Message</div><textarea class="fi" style="min-height:230px" oninput="LM.body=this.value;lmPv()">${esc(LM.body)}</textarea>
+ <div class="s" style="white-space:normal;margin-top:6px">The logo, the big green button, "On the call" and your signature are added automatically.</div></div>
+ <div><div class="fl">How <span id="lmwho">${esc((ex.n||"").split(" ")[0]||"they")}</span> sees it</div><div class="lmsubj" id="lmps">${fill(LM.subj)}</div><iframe id="lmfr" class="lmfr" title="Email preview"></iframe></div></div>
  <div class="row" style="justify-content:space-between;margin:14px 0 6px"><b>Send to (${n} of ${P.length})</b><span><button class="lnk" onclick="LM.sel=new Set(lmPool().map(l=>l.id));lmDraw()">All</button> · <button class="lnk" onclick="LM.sel=new Set();lmDraw()">None</button></span></div>
  <div class="lmlist">${P.map(l=>`<label><input type="checkbox" ${LM.sel.has(l.id)?"checked":""} onchange="LM.sel[this.checked?'add':'delete']('${l.id}');lmDraw()"><span><b>${esc(l.n)}</b><em>${esc(l.email)}</em></span><i>${l.em?"Emailed "+fmtS(new Date(l.em)):l.welcomedAt?"Welcome email "+fmtS(new Date(l.welcomedAt)):"Never emailed"}</i></label>`).join("")||'<div class="s">No open leads with an email address.</div>'}</div>
  <div class="row" style="gap:8px;margin-top:14px"><button class="btn" style="flex:1" ${LM.busy?"disabled":""} onclick="lmSend(1)">Send me a test</button><button class="btn p" style="flex:2" ${LM.busy||!n?"disabled":""} onclick="lmSend(0)">${LM.busy?"Sending…":`Send to ${n} lead${n===1?"":"s"}`}</button></div>`)}
 function lmEx(){const P=lmPool();return P.find(l=>LM.sel&&LM.sel.has(l.id))||P[0]||{n:"Sam Smith",biz:"",code:""}}
 function lmFill(t){const ex=lmEx();return esc(t.replace(/\{first\}/g,(ex.n||"").split(" ")[0]||"there").replace(/\{biz\}/g,ex.biz||"your business")).replace(/\{book\}/g,'<u style="color:var(--grn)">pick a time here</u>').replace(/\n/g,"<br>")}
-function lmPv(){const a=document.getElementById("lmps"),b=document.getElementById("lmpv");if(a)a.innerHTML=lmFill(LM.subj);if(b)b.innerHTML=lmFill(LM.body)+"<br><br>Alex Harris<br>Brand Builders"}
+let lmT;function lmPv(){const a=document.getElementById("lmps");if(a)a.innerHTML=lmFill(LM.subj);clearTimeout(lmT);lmT=setTimeout(async()=>{const fr=document.getElementById("lmfr");if(!fr)return;try{const {data:{session}}=await sb.auth.getSession();const ex=lmEx();const r=await fetch(SB_URL+"/functions/v1/leadmail",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify({preview:1,ids:ex.id?[ex.id]:[],subject:LM.subj,head:LM.head,body:LM.body})});const j=await r.json();if(j.html)fr.srcdoc=j.html}catch(e){}},450)}
 async function lmSend(test){const ids=[...LM.sel];if(!test&&!confirm(`Send this email to ${ids.length} lead${ids.length===1?"":"s"} now?`))return;LM.busy=1;lmDraw();
- try{const {data:{session}}=await sb.auth.getSession();const r=await fetch(SB_URL+"/functions/v1/leadmail",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify({ids:ids.length?ids:[(lmPool()[0]||{}).id].filter(Boolean),subject:LM.subj,body:LM.body,test:!!test})});const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw new Error(j.error||"Didn't send");
+ try{const {data:{session}}=await sb.auth.getSession();const r=await fetch(SB_URL+"/functions/v1/leadmail",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify({ids:ids.length?ids:[(lmPool()[0]||{}).id].filter(Boolean),subject:LM.subj,head:LM.head,body:LM.body,test:!!test})});const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw new Error(j.error||"Didn't send");
   if(test)toast("Test sent to "+j.test);else{const now=new Date().toISOString();(j.results||[]).forEach(x=>{if(x.sent){const l=(S.leads||[]).find(y=>y.id===x.id);if(l){l.em=now;l.emails=[...(l.emails||[]),{at:now,subj:LM.subj}]}}});const bad=(j.results||[]).filter(x=>x.error).length;toast(`Sent ${j.sent}${bad?` · ${bad} didn't go`:""}.`);LM.sel=null;LM.busy=0;closeSheet();return}}catch(e){toast(e.message)}
  LM.busy=0;lmDraw()}
 function ldBody(L,STG){if(!L.length)return `<div class="empty">No leads match.</div>`;
