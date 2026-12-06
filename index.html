@@ -1176,6 +1176,29 @@ nav button{font-size:10.5px!important}
 .ots{font-size:12.5px;color:#b5cabf}.ots strong{color:#ff9a86}
 @media(max-width:1200px){.ohg{grid-template-columns:1fr}.oht{height:auto}.otg{grid-template-columns:repeat(2,minmax(0,1fr))}.oht{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:900px){.oxs{grid-template-columns:repeat(2,minmax(0,1fr))}.oht{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+@media(max-width:700px){
+.ptop{margin:4px 2px 6px!important;min-height:44px}
+.ptop h1{font-size:30px!important;letter-spacing:-.03em}
+.pacts{display:flex;gap:8px}
+.pib{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;padding:0}
+.pib svg{width:20px;height:20px}.pib.dk{background:var(--ink);border-color:var(--ink);color:#fff}
+/* filters: quiet underline tabs, not pills */
+.pseg,#app .seg,.ttf{display:flex!important;gap:22px!important;overflow-x:auto;scrollbar-width:none;background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:0 2px!important;margin:0 0 12px!important;box-shadow:none!important}
+.pseg::-webkit-scrollbar,#app .seg::-webkit-scrollbar,.ttf::-webkit-scrollbar{display:none}
+.pseg button,#app .seg button,.ttf button{flex:none!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:10px 0 11px!important;margin:0!important;font-size:15px!important;font-weight:650!important;color:var(--mut)!important;position:relative;display:flex;align-items:center;gap:6px}
+.pseg button.on,#app .seg button.on,.ttf button.on{color:var(--ink)!important}
+.pseg button.on::after,#app .seg button.on::after,.ttf button.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2.5px;border-radius:2px;background:var(--acc)}
+.pseg button b,#app .seg button span{background:none!important;padding:0!important;font-size:13px!important;font-weight:700;color:var(--mut)!important}
+.pseg button.on b{color:var(--grn)!important}
+/* team talk list sits flat */
+.ttl{background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+.ttf{padding:0 2px!important}
+.ttfind{padding:0 0 12px!important;border:0!important}
+.ttlist{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.psearch{margin-bottom:12px}
+}
+@media(max-width:700px){.pcr .cllogo{display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important}.pcr .cllogo b{margin:0!important;line-height:1}}
 </style>
 </head>
 <body>
@@ -1690,7 +1713,7 @@ function home(){if(role==="masuum"&&!ISPH())return masumHome();if(role==="masuum
 }
 const HIC={blog:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>',msg:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',phone:'<path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',leads:'<path d="M12 3v18M3 12h18"/>',onb:'<path d="M4 12l5 5L20 6"/>',clients:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.3-5 6.5-5s5.7 1.5 6.5 5M16 4.5a3.5 3.5 0 0 1 0 7"/>',work:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9l2 2 4-4M8 16h8"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',report:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',money:'<path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>'};
 const AIC={bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',phone:'<path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/>',text:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',report:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',check:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',key:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L21 2M17 6l3 3"/>',note:'<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',money:'<path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',doc:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',star:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'};
-Object.assign(AIC,{grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'});
+Object.assign(AIC,{search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'});
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${AIC[k]||""}</svg>`;
 function headCard(o){return `<div class="hc"><div class="hcl">${o.kick?`<div class="kick">${o.kick}</div>`:""}<h1>${o.title}</h1>${o.sub?`<div class="hsub">${o.sub}</div>`:""}
   ${o.acts?`<div class="acts">${o.acts.map(a=>`<button class="act ${a[3]?"p":""}" onclick="${a[2]}"><i>${svgI(a[1])}</i>${a[0]}</button>`).join("")}</div>`:""}${o.extra||""}</div>
@@ -1733,6 +1756,9 @@ function leads(){
   if(innerWidth<=700)return phLeads(L.filter(fit));
   return top+bar+`<div id="ldbody">${ldBody(L.filter(fit),STG)}</div>`}
 function ldRefresh(){if(innerWidth<=700){const pl=document.getElementById("plist");if(pl){pl.innerHTML=phLeadRows((S.leads||[]).filter(l=>!LD.q.trim()||[l.n,l.biz,l.phone,l.email,l.city].join(" ").toLowerCase().includes(LD.q.trim().toLowerCase())));return}}const b=document.getElementById("ldbody");if(!b)return;const L=S.leads||[],q=LD.q.trim().toLowerCase();b.innerHTML=ldBody(L.filter(l=>(!q||[l.n,l.biz,l.phone,l.email,l.city].join(" ").toLowerCase().includes(q))&&(!LD.src||((l.src&&l.src[0])||"Not tagged")===LD.src)),["New","Contacted","Discovery","Proposal","Won"])}
+let PHQ=false;
+function phQ(){PHQ=!PHQ;render();if(PHQ)setTimeout(()=>{const e=document.querySelector(".psearch,.ttfind input");if(e)e.focus()},30)}
+const phIcon=(ic,on,lbl,dark)=>`<button class="pib ${dark?"dk":""}" onclick="${on}" aria-label="${lbl}">${svgI(ic)}</button>`;
 function phLeadSets(L){const open=L.filter(l=>!["Won","Lost"].includes(l.step)),notR=open.filter(l=>!l.call&&!l.em&&!l.welcomedAt&&!l.tx);
  return [["todo","To reach",notR],["work","Working",open.filter(l=>!notR.includes(l))],["calls","Calls",open.filter(l=>l.call)],["all","All",L]]}
 function phLeadRows(L,raw){const T=phLeadSets(L),f=LD.pf||"todo",A=(raw?L:(T.find(t=>t[0]===f)||T[0])[2]).slice().sort((a,b)=>(a.days||0)-(b.days||0));
@@ -1742,9 +1768,9 @@ function phLeadRows(L,raw){const T=phLeadSets(L),f=LD.pf||"todo",A=(raw?L:(T.fin
   return `<div class="plr" onclick="go('lead',{id:'${l.id}'})"><span class="ldav" style="background:${ldCol(l.n)}">${esc(ini(l.n))}</span><div class="grow"><b>${esc(l.n)}</b><span>${esc([l.biz||l.city,src==="Facebook lead ad"?"Facebook":src,ago(l.days)].filter(Boolean).join(" · "))}</span>${st}</div>
   <div class="plact">${l.phone?`<a href="tel:${esc(l.phone)}" onclick="event.stopPropagation()" aria-label="Call">${svgI("phone")}</a><button onclick="event.stopPropagation();textLead('${l.id}')" aria-label="Text">${svgI("text")}</button>`:""}</div></div>`}).join("")}
 function phLeads(L){const T=phLeadSets(L),f=LD.pf||"todo";
- return `<div class="ptop"><h1>Leads</h1><button class="pbtn" onclick="lmOpen()">${svgI("mail")}Email</button></div>
+ return `<div class="ptop"><h1>Leads</h1><div class="pacts">${phIcon("search","phQ()","Search")}${phIcon("mail","lmOpen()","Email leads",1)}</div></div>
  <div class="pseg">${T.map(([k,n,a])=>`<button class="${f===k?"on":""}" onclick="LD.pf='${k}';render()">${n}<b>${a.length}</b></button>`).join("")}</div>
- <input class="psearch" placeholder="Search leads" value="${esc(LD.q)}" oninput="LD.q=this.value;ldRefresh()">
+ ${PHQ||LD.q?`<input class="psearch" placeholder="Search leads" value="${esc(LD.q)}" oninput="LD.q=this.value;ldRefresh()">`:""}
  <div class="plist" id="plist">${phLeadRows(L)}</div>`}
 function ldCol(n){const P=["#3d6b55","#4d6577","#5f6b4a","#6a5f73","#4f6f6a","#6e6250"];let h=0;for(const ch of String(n))h=(h*31+ch.charCodeAt(0))>>>0;return P[h%P.length]}
 function ldTouch(l){const e=l.em||l.welcomedAt,t=l.tx;const last=[e&&[new Date(e),"Emailed"],t&&[new Date(t),"Texted"]].filter(Boolean).sort((a,b)=>b[0]-a[0])[0];
@@ -1841,7 +1867,7 @@ function msgs(){seedMsgs();const allK=Object.keys(S.msgs).filter(k=>S.msgs[k].it
   const keys=allK.filter(k=>mf==="all"||(mf==="unread"?S.msgs[k].unread||S.msgs[k].handoff:msgName(k)[1].toLowerCase().startsWith(mf)));
   keys.sort((a,b)=>((S.msgs[b].handoff?2:0)+(S.msgs[b].unread?1:0))-((S.msgs[a].handoff?2:0)+(S.msgs[a].unread?1:0)));
   const ur=allK.filter(k=>S.msgs[k].unread||S.msgs[k].handoff).length;
-  return `<h1>Messages</h1>
+  return `${innerWidth<=700?`<div class="ptop"><h1>Messages</h1></div>`:"<h1>Messages</h1>"}
   ${seg(mf,[["all","All"],["unread","Unread",ur],["lead","Leads"],["client","Clients"],["new","Callers"]],"mf")}
   <div class="lwrap"><div class="lgroup">${keys.map(k=>{const T=S.msgs[k],m=T.items[T.items.length-1],[n,ty]=msgName(k),un=T.unread||T.handoff;
     const prev=m.type==="vm"?"🎙 Voicemail · "+esc(m.t):(m.dir==="out"?(m.by==="Dave"?"Dave: ":"You: "):"")+esc(m.t);
@@ -1903,9 +1929,9 @@ function phClSets(){const all=S.clients.filter(c=>c.kind!=="parked");
  L=L.slice().sort((a,b)=>att(b)-att(a)||ov(b)-ov(a)||a.n.localeCompare(b.n));return {all,sets,L}}
 function phClSearch(v){CL.q=v;const e=document.getElementById("pclist");if(e){const {L}=phClSets();e.innerHTML=L.length?phClRows(L):'<div class="pempty">No clients here.</div>'}}
 function phClients(){const {all,sets,L}=phClSets(),f=CL.pf||"all";
- return `<div class="ptop"><h1>Clients</h1><span class="pcount">${all.filter(c=>c.kind==="live").length} live</span></div>
+ return `<div class="ptop"><h1>Clients</h1><div class="pacts">${phIcon("search","phQ()","Search")}</div></div>
  <div class="pseg">${sets.map(([k,n,a])=>`<button class="${f===k?"on":""}" onclick="CL.pf='${k}';render()">${n}<b>${a.length}</b></button>`).join("")}</div>
- <input class="psearch" placeholder="Search clients" value="${esc(CL.q||"")}" oninput="phClSearch(this.value)">
+ ${PHQ||CL.q?`<input class="psearch" placeholder="Search clients" value="${esc(CL.q||"")}" oninput="phClSearch(this.value)">`:""}
  <div class="plist" id="pclist">${L.length?phClRows(L):'<div class="pempty">No clients here.</div>'}</div>`}
 function clients(){if(innerWidth<=700){clEnsureH();if(filt!=="all"){CL.pf=filt==="onboarding"?"onb":"all";filt="all"}return phClients()}clEnsureH();if(filt!=="all"){CL.f=filt;filt="all"}
  const all=S.clients,att=c=>{if(c.kind==="parked")return 0;const h=HOF(c.id);return (h&&h.status==="red"?3:h&&h.status==="yellow"?2:0)+(clWatch(c).filter(w=>w[0]==="red").length?1:0)};
@@ -2340,6 +2366,8 @@ function chat(){if(!TT.loaded)ttLoad();TT.mob=innerWidth<860;const k=ttCounts();
   <div class="ttlist" id="ttlist">${TT.loaded?ttList():`<div class="ttempty">Loading…</div>`}</div></div>`;
  const sel=TT.sel||(TT.mob?null:"general");
  const right=`<div class="ttr" id="ttr">${sel&&TT.loaded?ttConv(sel):`<div class="ttempty">Pick a conversation.</div>`}</div>`;
+ if(TT.mob)return `<div class="ptop"><h1>Team talk</h1><div class="pacts">${phIcon("search","phQ()","Search")}${phIcon("plus","ttNew()","New topic",1)}</div></div>
+ <div class="ttwrap ${sel?"showr":"showl"}">${left.replace('<div class="ttfind">',PHQ||TT.q?'<div class="ttfind">':'<div class="ttfind" style="display:none">')}${right}</div>`;
  return `<div class="tttop"><div class="row" style="gap:10px;align-items:center"><div><h1 style="margin:0">Team talk</h1><div class="s">Talk about any client, blog, city page or deliverable. Tag people with @. Set who it's waiting on. Mark it done.</div></div></div><button class="btn p" onclick="ttNew()">New topic</button></div>
  <div class="ttwrap ${TT.mob?(sel?"showr":"showl"):""}">${left}${right}</div>`}
 function ttPage(){if(stack[stack.length-1].v==="chat")render();else tab("chat")}
