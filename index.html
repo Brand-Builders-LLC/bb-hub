@@ -708,6 +708,8 @@ button.wsk{cursor:pointer}button.wsk:hover:not(:disabled){border-color:#a9bdb1}b
 .clfoot{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px;color:var(--mut)}.clfoot b{display:block;font-size:14px;color:var(--ink)}
 .clmixc{gap:8px}.clmb{display:grid;grid-template-columns:110px 1fr 36px;gap:8px;align-items:center;font-size:13px;cursor:pointer}.clmb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#3d4a42}.clmb div{height:8px;background:#f1f4f2;border-radius:6px;overflow:hidden}.clmb i{display:block;height:100%;border-radius:6px;background:#00cc66}.clmb i.red{background:#e85a40}.clmb i.yellow{background:#ffb84d}.clmb b{text-align:right;font-variant-numeric:tabular-nums}
 .cllogo{width:64px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;overflow:visible;background:none;border:0;padding:0}.cllogo b{width:44px;height:44px;border-radius:12px;background:var(--grns);display:flex;align-items:center;justify-content:center}.cllogo img{max-width:100%;max-height:100%;object-fit:contain}.cllogo b{font-size:15px;color:var(--grn)}.cllogo.big{width:auto;min-width:56px;max-width:200px;height:64px;padding:0}.cllogo.big img{max-height:64px}.cllogo.big b{width:64px;height:64px;border-radius:16px;background:var(--grns);color:var(--grn)}.cllogo.big b{font-size:24px}.clhn{display:flex;align-items:center;gap:16px;margin:10px 0 12px}.clhn h1{margin:0!important}.clh .hd{margin-top:0}
+.pgbackrow{margin:-4px 0 10px}.pgback{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;font:inherit;font-size:13.5px;font-weight:650;color:var(--ink);padding:5px 13px 5px 10px;cursor:pointer}.pgback:hover{background:#f1f5f2}.pgback b{font-size:18px;line-height:12px;font-weight:600}.clhl .pgback{margin-bottom:12px}
+.cltop{background:linear-gradient(135deg,#ffffff 0%,#f3faf6 60%,#e6f6ed 100%);border:1px solid var(--line);border-radius:22px;padding:18px 18px 8px;margin-bottom:14px;box-shadow:0 8px 26px rgba(10,30,20,.06)}.cltoph{display:flex;align-items:center;gap:14px;padding:0 6px 6px}.cltoph h1{margin:0}.cltop .clsum{background:none;border:0;box-shadow:none;margin:0;padding:0}.cltop .clsum>div{padding:10px 12px}
 .rphero{display:flex;justify-content:space-between;align-items:stretch;gap:24px;flex-wrap:wrap;background:#0f1a14;border-radius:22px;padding:26px 28px;margin-bottom:14px;color:#e8f3ec;position:relative;overflow:hidden;box-shadow:0 14px 40px rgba(10,30,20,.2)}
 .rphero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 220px at 12% 0%,rgba(0,204,102,.22),transparent 70%),linear-gradient(rgba(0,204,102,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,204,102,.06) 1px,transparent 1px);background-size:auto,24px 24px,24px 24px;pointer-events:none}
 .rphero>*{position:relative}.rph-l{display:flex;flex-direction:column;justify-content:center;min-width:260px}
@@ -1358,8 +1360,8 @@ function clients(){clEnsureH();if(filt!=="all"){CL.f=filt;filt="all"}
  const live=all.filter(c=>c.kind==="live"),onb=all.filter(c=>c.kind==="onboarding"),natt=all.filter(c=>att(c)>0).length;
  const mrr=live.reduce((s,c)=>s+(+(S.costs[c.id]||{}).fee||0),0);
  const L=(RPT.health||[]).reduce((s,h)=>s+((h.data&&h.data.leads&&h.data.leads.now)||0),0);
- return `<h1>Clients</h1>
- <div class="clsum"><div><b>${live.length}</b><span>Live</span></div><div><b>${onb.length}</b><span>Onboarding</span></div><div class="${natt?"w":""}"><b>${natt}</b><span>Need attention</span></div><div><b>${L.toLocaleString()}</b><span>Real leads, last 28 days</span></div>${role==="owner"?`<div><b>${money(mrr)}</b><span>Monthly fees</span></div>`:""}</div>
+ return `<div class="cltop"><div class="cltoph"><!--BACK--><h1>Clients</h1></div>
+ <div class="clsum"><div><b>${live.length}</b><span>Live</span></div><div><b>${onb.length}</b><span>Onboarding</span></div><div class="${natt?"w":""}"><b>${natt}</b><span>Need attention</span></div><div><b>${L.toLocaleString()}</b><span>Real leads, last 28 days</span></div>${role==="owner"?`<div><b>${money(mrr)}</b><span>Monthly fees</span></div>`:""}</div></div>
  <div class="clbar"><input class="clq" placeholder="Search clients" value="${esc(CL.q)}" oninput="CL.q=this.value;clRefresh()"><div class="clf">${F.map(([k,l])=>`<button class="${CL.f===k?"on":""}" onclick="CL.f='${k}';render()">${l}</button>`).join("")}</div></div>
  <div class="clgrid" id="clgrid">${list.map(clCard).join("")||'<div class="empty">No clients match.</div>'}${!q&&CL.f==="all"?clMixCard():""}</div>`}
 function clRefresh(){const g=document.getElementById("clgrid");if(!g)return;const html=clients();const t=document.createElement("div");t.innerHTML=html;const n=t.querySelector("#clgrid");if(n)g.innerHTML=n.innerHTML}
@@ -1381,7 +1383,7 @@ function client(p){clEnsureH();const c=C(p.id);if(!c)return `<div class="empty">
  const L=d.leads||{},Cp=d.cpl||{},Sp=d.spend||{},W=clWatch(c);
  const kind=c.kind==="sponsored"?"Sponsored":c.kind==="siteonly"?"Site only":((PK[c.pkg]||{}).n||c.plan||"Client");
  const tel=n=>n?`tel:${n.replace(/[^\d+]/g,"")}`:"";
- const hero=`<div class="clhero"><div class="clhl"><div class="clkick"><span class="clst ${clDot(h&&h.status)}"><i class="hd ${clDot(h&&h.status)}"></i>${st}</span><span>${esc(kind)}${c.live?" · live since "+esc(c.live):""}${loc?" · "+esc(loc):""}</span></div>
+ const hero=`<div class="clhero"><div class="clhl"><!--BACK--><div class="clkick"><span class="clst ${clDot(h&&h.status)}"><i class="hd ${clDot(h&&h.status)}"></i>${st}</span><span>${esc(kind)}${c.live?" · live since "+esc(c.live):""}${loc?" · "+esc(loc):""}</span></div>
   <div class="clhn">${clLogo(c,"big")}<h1>${esc(c.n)}</h1></div>
   <div class="clct">${ct.name?`<span>${svgI("star")}${esc(ct.name)}</span>`:""}${ct.phone||ct.ophone?`<a href="${tel(ct.phone||ct.ophone)}">${svgI("phone")}${esc(ct.phone||ct.ophone)}</a>`:""}${ct.email?`<a href="mailto:${esc(ct.email)}">${svgI("mail")}${esc(ct.email)}</a>`:""}${dom?`<a href="${esc(c.url.startsWith("http")?c.url:"https://"+c.url)}" target="_blank" rel="noopener">${svgI("globe")}${esc(dom)}</a>`:""}</div>
   <div class="clacts"><button onclick="go('convo',{k:'${c.id}'})">${svgI("text")}Text</button><button onclick="${ct.email?`location.href='mailto:${esc(ct.email)}'`:"toast('No email on file')"}">${svgI("mail")}Email</button><button onclick="go('dlv',{id:'${c.id}'})">${svgI("check")}Deliverables</button><button onclick="CL.tab='content';render()">${svgI("pen")}Content plan</button></div></div>
@@ -1950,8 +1952,11 @@ let lastView='';
 function render(){
   const cur=stack[stack.length-1];
   const V={reports,writer,studio,dlv,daverules,msgs,convo,phone,auto,packet,pkg,cedit,calls,book,home,leads,lead,clients,client,work,chat,costs,settings,more}[cur.v];
-  $("#app").innerHTML=V(cur);
-  $("#back").style.display=stack.length>1?"inline-flex":"none";
+  let H=V(cur);
+  if(stack.length>1){const pv2=stack[stack.length-2],NM={home:"Home",clients:"Clients",client:"Client",leads:"Leads",lead:"Lead",work:"Deliverables",reports:"Reports",msgs:"Messages",studio:"Planner",settings:"Settings",more:"More",costs:"Costs"};const lbl=pv2.v==="client"&&C(pv2.id)?C(pv2.id).n:(NM[pv2.v]||"Back");
+   const btn=`<button class="pgback" onclick="back()"><b>‹</b>${esc(lbl)}</button>`;H=H.includes("<!--BACK-->")?H.replace("<!--BACK-->",btn):`<div class="pgbackrow">${btn}</div>`+H}
+  $("#app").innerHTML=H;
+  $("#back").style.display="none";
   $("#gear").style.display=can.costs()?"grid":"none";
   const vk=[stack.length,cur.v,cur.id||'',cur.k||'',cur.sec||'',pv.step,pv.acc||'',JSON.stringify(fs),bk.step].join('|');
   if(vk!==lastView){lastView=vk;toTop();requestAnimationFrame(toTop)}
