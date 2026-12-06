@@ -2261,6 +2261,7 @@ function clWatch(c){const W=[],h=HOF(c.id),d=(h&&h.data)||{};
  if(RPT.biz&&typeof rptAR==="function"){try{const r=rptAR().find(x=>x.n.toLowerCase().replace(/[^a-z]/g,"").startsWith(c.n.toLowerCase().replace(/[^a-z]/g,"").slice(0,8)));if(r&&r.late>0)W.push([r.late>30?"red":"yellow",`${money(r.t)} past due (${r.late} days)`,"Alex",`CL.tab='bill';render()`])}catch(e){}}
  const rank={red:0,yellow:1,blue:2};return W.sort((a,b)=>rank[a[0]]-rank[b[0]])}
 // ---------- list ----------
+const clLast=c=>/charleston/i.test(c.n||"")?1:0;
 function phClRows(L){const st={red:["Needs help","r"],yellow:["Keep an eye on","a"],green:["Winning","g"]};
  return L.map(c=>{const h=HOF(c.id),items=S.work.filter(w=>w.cid===c.id),dn=items.filter(w=>w.done).length,ov=items.filter(isOver).length,s=st[(h&&h.status)||""],pct=items.length?dn/items.length*100:0;
   return `<div class="pcr" onclick="CL.tab='ov';go('client',{id:'${c.id}'})">${clLogo(c)}<div class="grow"><b>${esc(c.n)}</b><span>${items.length?`${dn}/${items.length} this month${ov?` · <i class="r">${ov} late</i>`:` · <i class="g">On track</i>`}`:esc(c.kind==="siteonly"?"Website build":"No deliverables yet")}</span>${items.length?`<div class="pcb"><i style="width:${pct}%"></i></div>`:""}</div><span class="pst ${s?s[1]:""}"><i></i>${s?s[0]:"No data"}</span></div>`}).join("")}
@@ -2268,7 +2269,7 @@ function phClSets(){const all=S.clients.filter(c=>c.kind!=="parked");
  const att=c=>{const h=HOF(c.id);return h&&h.status==="red"?2:h&&h.status==="yellow"?1:0},ov=c=>S.work.filter(w=>w.cid===c.id&&isOver(w)).length;
  const sets=[["all","All",all],["att","Needs attention",all.filter(c=>att(c)||ov(c))],["onb","Onboarding",all.filter(c=>c.kind==="onboarding")]];
  const q=(CL.q||"").trim().toLowerCase();let L=(sets.find(x=>x[0]===(CL.pf||"all"))||sets[0])[2];if(q)L=L.filter(c=>(c.n+" "+(c.contact||"")).toLowerCase().includes(q));
- L=L.slice().sort((a,b)=>att(b)-att(a)||ov(b)-ov(a)||a.n.localeCompare(b.n));return {all,sets,L}}
+ L=L.slice().sort((a,b)=>clLast(a)-clLast(b)||att(b)-att(a)||ov(b)-ov(a)||a.n.localeCompare(b.n));return {all,sets,L}}
 function phClSearch(v){CL.q=v;const e=document.getElementById("pclist");if(e){const {L}=phClSets();e.innerHTML=L.length?phClRows(L):'<div class="pempty">No clients here.</div>'}}
 function phClients(){const {all,sets,L}=phClSets(),f=CL.pf||"all";
  const win=all.filter(c=>{const h=HOF(c.id);return h&&h.status==="green"}).length;
@@ -2280,7 +2281,7 @@ function clients(){if(innerWidth<=700){clEnsureH();if(filt!=="all"){CL.pf=filt==
  const F=[["all","All"],["att","Needs attention"],["live","Live"],["onboarding","Onboarding"],["other","Sponsored & site only"]].concat(all.some(c=>c.kind==="parked")?[["parked","On hold"]]:[]);
  const fit=c=>CL.f==="all"?c.kind!=="parked":(CL.f==="att"?att(c)>0:CL.f==="other"?(c.kind==="sponsored"||c.kind==="siteonly"):c.kind===CL.f);
  const q=CL.q.trim().toLowerCase();
- const list=all.filter(c=>fit(c)&&(!q||(c.n+" "+(c.contact||"")+" "+clLoc(c)).toLowerCase().includes(q))).sort((a,b)=>att(b)-att(a)||a.n.localeCompare(b.n));
+ const list=all.filter(c=>fit(c)&&(!q||(c.n+" "+(c.contact||"")+" "+clLoc(c)).toLowerCase().includes(q))).sort((a,b)=>clLast(a)-clLast(b)||att(b)-att(a)||a.n.localeCompare(b.n));
  const live=all.filter(c=>c.kind==="live"),onb=all.filter(c=>c.kind==="onboarding"),natt=all.filter(c=>att(c)>0).length;
  const mrr=live.reduce((s,c)=>s+(+(S.costs[c.id]||{}).fee||0),0);
  const L=(RPT.health||[]).reduce((s,h)=>s+((h.data&&h.data.leads&&h.data.leads.now)||0),0);
