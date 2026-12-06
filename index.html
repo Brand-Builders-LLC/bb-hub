@@ -1463,6 +1463,17 @@ body{background:url(/bg-topo-light.svg?v=4) center top/cover no-repeat fixed,#f5
 .wsph h3{color:inherit}
 .stcw>.wsph{background:#fff;border-radius:14px;padding:8px 12px;margin-bottom:8px}
 }
+.nuc{background:#121212;color:#fff;border-radius:18px;padding:16px 18px;margin:0 0 14px;border:1px solid #121212}
+.nuh{display:flex;align-items:center;gap:12px}.nuh b{display:block;font-size:16px}.nuh .grow span{display:block;font-size:13px;color:#a8a8a8;margin-top:2px;line-height:1.4}
+.nud{width:12px;height:12px;border-radius:50%;background:#555;flex:none}.nuc.on .nud{background:#1DB954;box-shadow:0 0 0 4px rgba(29,185,84,.25)}
+.nub{flex:none;border:0;border-radius:999px;background:#1DB954;color:#121212;font:inherit;font-weight:800;font-size:14px;padding:10px 16px;cursor:pointer}
+.nus{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.nus>div{background:#1e1e1e;border-radius:12px;padding:10px 12px}.nus b{display:block;font-size:22px}.nus span{font-size:12px;color:#a8a8a8}.nus .g b{color:#1DB954}
+.nusteps{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px}.nusteps button{flex:none;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font:inherit;font-weight:700;font-size:13px;text-align:left;cursor:pointer}.nusteps button span{display:block;font-weight:500;font-size:12px;color:var(--mut)}.nusteps button.on{background:#121212;color:#fff;border-color:#121212}.nusteps button.on span{color:#1DB954}
+.nuwarn{background:#fff4e0;color:#8a5200;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-bottom:10px}
+.nufr{width:100%;height:520px;border:1px solid var(--line);border-radius:14px;background:#eef1ef}
+.nufoot{position:sticky;bottom:0;background:#fff;padding:12px 0 2px;display:flex;justify-content:flex-end}
+@media(max-width:700px){.nus{grid-template-columns:repeat(2,1fr)}.nub{padding:9px 12px;font-size:13px}}
+@media(min-width:701px){.nuc{background:#181818;border:1px solid #2c2c2c;border-left:4px solid #1DB954}.nus>div{background:#232323}}
 </style>
 </head>
 <body>
@@ -2018,7 +2029,7 @@ function leads(){
   <div class="ldsrc"><b>Where they came from</b><span class="s">last 30 days</span>${SB.map(([k,n])=>`<div class="clmb" onclick="LD.src=LD.src==='${esc(k)}'?'':'${esc(k)}';render()"><span>${esc(srcName(k))}</span><div><i style="width:${n/smx*100}%"></i></div><b>${n}</b></div>`).join("")||'<div class="s">No leads in the last 30 days.</div>'}</div></div></div>`;
   const bar=`<div class="clbar"><input class="clq" placeholder="Search leads by name, business, phone or email" value="${esc(LD.q)}" oninput="LD.q=this.value;ldRefresh()">${srcs.length>1?`<select class="ldsel" onchange="LD.src=this.value;render()"><option value="">All sources</option>${srcs.map(s=>`<option value="${esc(s)}" ${LD.src===s?"selected":""}>${esc(srcName(s))}</option>`).join("")}</select>`:""}<button class="btn p ldmail" onclick="lmOpen()">${svgI("mail")} Email leads</button><div class="clf"><button class="${LD.view==="board"?"on":""}" onclick="LD.view='board';render()">Cards</button><button class="${LD.view==="list"?"on":""}" onclick="LD.view='list';render()">List</button></div></div>`;
   if(innerWidth<=700)return phLeads(L.filter(fit));
-  return top+bar+`<div id="ldbody">${ldBody(L.filter(fit),STG)}</div>`}
+  return top+nuCard()+bar+`<div id="ldbody">${ldBody(L.filter(fit),STG)}</div>`}
 function ldRefresh(){if(innerWidth<=700){const pl=document.getElementById("plist");if(pl){pl.innerHTML=phLeadRows((S.leads||[]).filter(l=>!LD.q.trim()||[l.n,l.biz,l.phone,l.email,l.city].join(" ").toLowerCase().includes(LD.q.trim().toLowerCase())));return}}const b=document.getElementById("ldbody");if(!b)return;const L=S.leads||[],q=LD.q.trim().toLowerCase();b.innerHTML=ldBody(L.filter(l=>(!q||[l.n,l.biz,l.phone,l.email,l.city].join(" ").toLowerCase().includes(q))&&(!LD.src||((l.src&&l.src[0])||"Not tagged")===LD.src)),["New","Contacted","Discovery","Proposal","Won"])}
 let PHQ=false;
 function phQ(){PHQ=!PHQ;render();if(PHQ)setTimeout(()=>{const e=document.querySelector(".psearch,.ttfind input");if(e)e.focus()},30)}
@@ -2035,7 +2046,7 @@ function phLeadRows(L,raw){const T=phLeadSets(L),f=LD.pf||"todo",A=(raw?L:(T.fin
   return `<div class="plr" onclick="go('lead',{id:'${l.id}'})"><span class="ldav" style="background:${ldCol(l.n)}">${esc(ini(l.n))}</span><div class="grow"><div class="plt"><b>${esc(l.n)}</b><time>${age}</time></div><span>${esc([l.biz||l.city,src==="Facebook lead ad"?"Facebook":src].filter(Boolean).join(" · "))}</span>${st}</div>
   <div class="plact">${l.phone?`<a href="tel:${esc(l.phone)}" onclick="event.stopPropagation()" aria-label="Call">${svgI("phone")}</a><button onclick="event.stopPropagation();textLead('${l.id}')" aria-label="Text">${svgI("text")}</button>`:""}</div></div>`}).join("")}
 function phLeads(L){const T=phLeadSets(L),f=LD.pf||"todo";
- return phHero("Leads",`${T[0][2].length} waiting on a first touch`,phIcon("search","phQ()","Search")+phIcon("mail","lmOpen()","Email leads",1),T.map(([k,n,a])=>[a.length,n,`LD.pf='${k}';render()`,f===k,k==="todo"&&a.length?"r":""]))+`
+ return phHero("Leads",`${T[0][2].length} waiting on a first touch`,phIcon("search","phQ()","Search")+phIcon("mail","lmOpen()","Email leads",1),T.map(([k,n,a])=>[a.length,n,`LD.pf='${k}';render()`,f===k,k==="todo"&&a.length?"r":""]))+nuCard()+`
  ${PHQ||LD.q?`<input class="psearch" placeholder="Search leads" value="${esc(LD.q)}" oninput="LD.q=this.value;ldRefresh()">`:""}
  <div class="plist" id="plist">${phLeadRows(L)}</div>`}
 function ldCol(n){const P=["#3d6b55","#4d6577","#5f6b4a","#6a5f73","#4f6f6a","#6e6250"];let h=0;for(const ch of String(n))h=(h*31+ch.charCodeAt(0))>>>0;return P[h%P.length]}
@@ -3194,6 +3205,32 @@ async function billRun(cid){const v=parseFloat((document.getElementById("billSpe
  const b=(BILL[cid]||{}).billing||{};const tot=Number(b.plan||0)+v+v*Number(b.pct||0)/100;
  if(!confirm(`${b.method?"Charge":"Bill"} ${C(cid).n} ${money(tot)} now?`))return;
  const r=await billcall({action:"bill",cid,spend:v});toast(r.ok?(r.run.status==="charged"?"Charged and receipt sent":"Bill emailed with a pay link"):(r.err||r.error||"Couldn't bill"));billLoad(cid)}
+
+// ===== Dave outreach (automatic follow-up emails to leads) =====
+let NU={};
+async function nucall(body){const {data:{session}}=await sb.auth.getSession();const r=await fetch(SB_URL+"/functions/v1/nurture",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify(body)});return r.json()}
+async function nuLoad(){if(NU.busy||role!=="owner")return;let ok=false;try{ok=!!sb}catch(e){}if(!ok)return;NU.busy=1;try{const [g,st]=await Promise.all([nucall({action:"get"}),nucall({action:"status"})]);NU={at:new Date(),S:g.settings,D:g.defaults,L:st.leads||[]}}catch(e){NU={at:new Date(),err:String(e)}}NU.busy=0;if(["leads","home"].includes(stack[stack.length-1].v))render()}
+function nuStats(){const L=NU.L||[];return {inSeq:L.filter(x=>x.email&&!x.stop&&x.step>0).length,replied:L.filter(x=>x.stop==="replied").length,booked:L.filter(x=>x.stop==="call booked").length,queued:L.filter(x=>x.email&&!x.stop&&x.step===0).length}}
+function nuCard(){if(role!=="owner")return "";if(!NU.at&&!NU.busy)setTimeout(nuLoad,0);const on=NU.S&&NU.S.on,k=nuStats();
+ return `<div class="nuc ${on?"on":""}"><div class="nuh"><span class="nud"></span><div class="grow"><b>Dave's follow-up</b><span>${on?"On. Emails go out from alex@ 8am–6pm, Mon–Sat. Stops the moment someone replies or books.":"Off. Review the 5 emails, then turn it on."}</span></div>
+ <button class="nub" onclick="nuOpen()">${on?"Manage":"Review & turn on"}</button></div>
+ <div class="nus"><div><b>${k.queued}</b><span>Up next</span></div><div><b>${k.inSeq}</b><span>In follow-up</span></div><div class="g"><b>${k.replied}</b><span>Replied</span></div><div class="g"><b>${k.booked}</b><span>Booked a call</span></div></div></div>`}
+function nuOpen(i){const S=NU.S;if(!S){toast("Loading…");nuLoad();return}i=i||0;const st=S.steps[i];
+ openSheet(`<h1 style="margin-top:0">Dave's follow-up emails</h1><div class="s" style="margin-bottom:10px;white-space:normal">Every lead gets these from <b>alex@gobrandbuilders.com</b>, one at a time. It stops for good the moment they reply, book a call, or you move them along. Replies show up in Messages.</div>
+ <div class="nusteps">${S.steps.map((x,j)=>`<button class="${j===i?"on":""}" onclick="nuOpen(${j})">Day ${x.day}<span>${j===0?"Hello":x.checkup?"Google check-up":j===2?"Results":j===S.steps.length-1?"Last one":"Check in"}</span></button>`).join("")}</div>
+ ${/\[RESULT/.test(st.body)?`<div class="nuwarn">Fill in a real result from one of your clients where it says [RESULT]. Dave can't turn on until you do.</div>`:""}
+ <label class="ttlab">Subject<input id="nus-s" value="${esc(st.subject)}"></label>
+ <label class="ttlab">Big headline<input id="nus-h" value="${esc(st.head||"")}"></label>
+ <label class="ttlab">Message <span class="s">({first} = their first name, {biz} = their business, {book} = your booking link)</span><textarea id="nus-b" rows="8">${esc(st.body)}</textarea></label>
+ <div class="row" style="gap:8px;flex-wrap:wrap;margin:6px 0 12px"><button class="btn" onclick="nuSave(${i})">Save</button><button class="btn" onclick="nuSave(${i},1)">Preview</button><button class="btn" onclick="nuTest(${i})">Email me a test</button></div>
+ <iframe id="nufr" class="nufr"></iframe>
+ <div class="nufoot">${S.on?`<button class="btn" onclick="nuToggle(false)">Turn off</button>`:`<button class="btn p" onclick="nuToggle(true)">Turn on Dave's follow-up</button>`}</div>`);nuPv(i)}
+async function nuPv(i){const fr=document.getElementById("nufr");if(!fr)return;const r=await nucall({action:"preview",step:i});if(r.html)fr.srcdoc=r.html}
+async function nuSave(i,pv){const S=NU.S;S.steps[i]={...S.steps[i],subject:$("#nus-s").value,head:$("#nus-h").value,body:$("#nus-b").value};const r=await nucall({action:"save",settings:{steps:S.steps}});if(r.settings)NU.S=r.settings;toast("Saved");if(pv)nuPv(i)}
+async function nuTest(i){await nuSave(i);toast("Sending you a test…");const r=await nucall({action:"test",step:i});toast(r.ok?"Test sent to alex@gobrandbuilders.com":(r.error||"Couldn't send"))}
+async function nuToggle(on){if(on&&NU.S.steps.some(x=>/\[RESULT/.test(x.body))){toast("Fill in the [RESULT] email first");return}
+ if(on&&!confirm("Turn on Dave's follow-up? Leads will start getting these emails from alex@gobrandbuilders.com during business hours."))return;
+ const r=await nucall({action:"save",settings:{on,onAt:new Date().toISOString()}});if(r.settings)NU.S=r.settings;closeSheet();toast(on?"Dave's follow-up is on":"Dave's follow-up is off")}
 
 // Open invoices from QuickBooks (owner)
 let INV={};
