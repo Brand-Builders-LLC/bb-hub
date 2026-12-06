@@ -325,7 +325,7 @@ a.btn{color:var(--ink);text-decoration:none;display:inline-flex;align-items:cent
 /* ===== STUDIO CSS START ===== */
 /* ===== Content studio ===== */
 .stw{display:grid;grid-template-columns:248px minmax(0,1fr);gap:28px;align-items:start}
-.str{position:sticky;top:84px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.str{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow-y:auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px}
 .strh{padding:6px 8px 12px;border-bottom:1px solid var(--line);margin-bottom:8px}.strk{font-weight:750;font-size:18px;letter-spacing:-.01em}.strs{font-size:13px;color:var(--mut);margin-top:2px}
 .sr{display:flex;align-items:center;gap:10px;padding:11px 10px;border-radius:12px;border:0;background:none;font:inherit;color:var(--ink);cursor:pointer;text-align:left}
 .sr:hover{background:#f3f6f4}.sr.on{background:var(--ink);color:#fff}.sr.on .sri{background:rgba(255,255,255,.14);color:#fff}
@@ -647,6 +647,7 @@ button.wsk{cursor:pointer}button.wsk:hover:not(:disabled){border-color:#a9bdb1}b
 .rpb .rpbp[style*="--grn"]{color:#2ee887!important}.rpb .rpbp[style*="--red"]{color:#ff7a62!important}
 .rpch .lgd.c{background:#3c4d43}
 .rpper{background:#0f1a14}.rpper button,.rpper select{color:#8fb39c}.rpper button.on,.rpper select.on{background:#00cc66;color:#05130b;box-shadow:0 0 14px rgba(0,204,102,.35)}.rpper select option{color:#000}
+.wspvb{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 8px;padding:11px 12px;border-radius:12px;border:0;background:var(--acc);color:#05130b;font:inherit;font-weight:700;font-size:14px;cursor:pointer}.wspvb svg{width:18px;height:18px}.wspvb:hover{filter:brightness(1.05)}
 </style>
 </head>
 <body>
@@ -2178,8 +2179,8 @@ function studio0(){stEnsure();const M=stM(),its=ST.t in COLS?stItems():[];
  if(isWS()){const L2=invLines(),t2=L2.reduce((s,x)=>s+x[2],0);
   const mn=`<div class="stm"><button onclick="ST.m=Math.max(-3,ST.m-1);render()" aria-label="Previous month">‹</button><b>${mLbl(M)}</b><button onclick="ST.m=Math.min(11,ST.m+1);render()" aria-label="Next month">›</button>${ST.m!==0?`<button class="stmt" onclick="ST.m=0;render()">This month</button>`:""}</div>`;
   const hd=ST.t==="co"?"":`<div class="sth"><div><h1>${({ov:isW()?"Hi Masum":"Overview",cl:"Clients",cal:"Calendar",ap:"Approvals",plans:"12-month plans"})[ST.t]}</h1><div class="s">${({ov:"Where every client's plan stands, and what needs you this month.",cl:"Every client in one list. Click a client to open their workspace.",cal:"Everything due, by day. Click anything to open it.",ap:isW()?"Plans you sent to Alex, and anything he sent back.":"Masum's plans waiting for your OK. Check single topics or approve the whole plan.",plans:"Every client's next 12 months at a glance. Click a client to open their plan."})[ST.t]}</div></div><div class="sthr">${mn}</div></div>`;
-  return `<div class="stw"><div class="str"><div class="strh"><div class="strk">${isW()?"Masum's":"Content"} studio</div><div class="strs">Everything we write and publish for clients</div></div>${rail}
-  <button class="srinv" onclick="wInv()"><span>${MN[NOWM%12]} invoice</span><b>$${t2}</b></button>${isW()?`<button class="srinv" onclick="tab('chat')"><span>Team chat</span><b>›</b></button>`:""}<button class="srinv" onclick="stGuide()"><span>How this works</span><b>?</b></button>${role==="owner"&&!ST.pv?`<button class="srinv" onclick="ST.pv=true;ST.t='ov';render()"><span>Preview as Masum</span><b>›</b></button>`:""}</div>
+  return `<div class="stw"><div class="str"><div class="strh"><div class="strk">${isW()?"Masum's":"Content"} studio</div><div class="strs">Everything we write and publish for clients</div></div>${role==="owner"&&!ST.pv?`<button class="wspvb" onclick="ST.pv=true;ST.t='ov';render();window.scrollTo(0,0)">${svgI("users")} See what Masum sees</button>`:""}${rail}
+  <button class="srinv" onclick="wInv()"><span>${MN[NOWM%12]} invoice</span><b>$${t2}</b></button>${isW()?`<button class="srinv" onclick="tab('chat')"><span>Team chat</span><b>›</b></button>`:""}<button class="srinv" onclick="stGuide()"><span>How this works</span><b>?</b></button></div>
   <section class="stc">${hd}<div id="stbody">${ST.t==="ov"?stOverview(M):ST.t==="cl"?stDir(M):ST.t==="cal"?stCal(M):ST.t==="ap"?stApprovals():ST.t==="plans"?stPlans():stClient(M)}</div></section></div>`}
  const nm=STT.find(x=>x[0]===ST.t)[1];
  const addLbl={blogs:"New blog",cities:"Add cities",lps:"New landing page",cits:"Log a citation",gbp:"Log a post",photos:"Log photos"}[ST.t];
@@ -2188,8 +2189,8 @@ function studio0(){stEnsure();const M=stM(),its=ST.t in COLS?stItems():[];
  const sg=ST.t in COLS?stStage(its):"";
  const stats=ST.t in COLS?`<div class="stst">${COLS[ST.t].map(([s,l,h])=>{const n=its.filter(i=>i.st===s).length;const on=ST.view!=="table"&&sg===s;return `<button class="sts1 hubb ${on?"on":""}" onclick="ST.sg[ST.t]='${s}';ST.view='list';render()" aria-pressed="${on}"><span>${l}</span><b>${n}</b><em>${h}</em></button>`}).join("")}<div class="sts1 prog"><span>${mLbl(M)} progress</span><b>${its.length?Math.round(its.filter(i=>["live","done"].includes(i.st)).length/its.length*100):0}%</b><i style="width:${its.length?its.filter(i=>["live","done"].includes(i.st)).length/its.length*100:0}%"></i></div></div>`:"";
  const body=ST.t in COLS?(ST.view==="table"?stTable(its):stList(its,sg)):(ST.t==="gbp"?stGbp():stPhotos());
- return `<div class="stw"><div class="str"><div class="strh"><div class="strk">${isW()?"Masum's":"Content"} studio</div><div class="strs">Everything we write and publish for clients</div></div>${rail}
-  <button class="srinv" onclick="wInv()"><span>${MN[NOWM%12]} invoice</span><b>$${tot}</b></button>${isW()?`<button class="srinv" onclick="tab('chat')"><span>Team chat</span><b>›</b></button>`:""}<button class="srinv" onclick="stGuide()"><span>How this works</span><b>?</b></button>${role==="owner"&&!ST.pv?`<button class="srinv" onclick="ST.pv=true;ST.t='ov';render()"><span>Preview as Masum</span><b>›</b></button>`:""}</div>
+ return `<div class="stw"><div class="str"><div class="strh"><div class="strk">${isW()?"Masum's":"Content"} studio</div><div class="strs">Everything we write and publish for clients</div></div>${role==="owner"&&!ST.pv?`<button class="wspvb" onclick="ST.pv=true;ST.t='ov';render();window.scrollTo(0,0)">${svgI("users")} See what Masum sees</button>`:""}${rail}
+  <button class="srinv" onclick="wInv()"><span>${MN[NOWM%12]} invoice</span><b>$${tot}</b></button>${isW()?`<button class="srinv" onclick="tab('chat')"><span>Team chat</span><b>›</b></button>`:""}<button class="srinv" onclick="stGuide()"><span>How this works</span><b>?</b></button></div>
   <section class="stc"><div class="sth"><div><h1>${nm}</h1><div class="s">${{blogs:"Every client's blogs, from topic to live on their site.",cities:"City pages, built in the order each client wants.",lps:"Special pages that aren't city pages: services, products, promos.",cits:"One citation a month for every client we write blogs for.",gbp:"Google Business posts for each client this month.",photos:"Photos added to each client's library this month."}[ST.t]}</div></div><div class="sthr">${months}<button class="btn p" onclick="stNew()">+ ${addLbl}</button></div></div>
   ${filt}${stats}<div id="stbody">${body}</div></section></div>`}
 function stRefresh(){if(isWS())return render();const b=$("#stbody");if(!b)return render();const its=ST.t in COLS?stItems():[];b.innerHTML=ST.t in COLS?(ST.view==="table"?stTable(its):stList(its,stStage(its))):(ST.t==="gbp"?stGbp():stPhotos())}
