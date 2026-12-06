@@ -1009,7 +1009,7 @@ nav .nb.g{background:var(--acc)}
 .clacts{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-top:10px!important;padding-bottom:2px}.clacts::-webkit-scrollbar{display:none}
 .clacts button{flex:none;padding:10px 14px!important}
 .clct{flex-wrap:wrap}
-.cltabs{scrollbar-width:none;position:sticky;top:56px;background:#f4f6f4;z-index:5;margin:0 -14px 12px!important;padding:0 8px}.cltabs::-webkit-scrollbar{display:none}
+.cltabs{scrollbar-width:none}.cltabs::-webkit-scrollbar{display:none}
 .clg{display:block!important}.clg>div+div{margin-top:12px}
 .clcard{border-radius:18px!important}
 /* lists and cards breathe */
@@ -1300,6 +1300,34 @@ html{-webkit-text-size-adjust:100%}
 .tti b{font-size:17px!important}.ttsn{font-size:15px!important}
 nav button{font-size:11px!important}nav button svg{width:26px!important;height:26px!important}
 .pib{width:40px!important;height:40px!important}.pib svg{width:20px!important;height:20px!important}
+}
+
+@media(max-width:700px){
+.pchd{display:flex;justify-content:space-between;margin:0 0 4px}
+.pcid{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;margin:0 0 16px}
+.pcid .cllogo{height:76px!important;max-width:220px;margin-bottom:6px}.pcid .cllogo img{max-height:76px}
+.pcid .cllogo b{width:76px!important;height:76px!important;font-size:26px!important;border-radius:20px!important}
+.pcid h1{margin:0!important;font-size:28px!important}
+.pcid>span{font-size:15px;color:#7b867f}
+.pcid .pst{margin-top:4px}
+.pcacts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.pca{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:0;border-radius:14px;padding:12px 4px;font:inherit;font-size:13px;font-weight:600;color:#00994d;text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.pca span{width:36px;height:36px;border-radius:50%;background:#00b35a;color:#fff;display:grid;place-items:center}.pca svg{width:18px;height:18px}
+.pccard{display:flex;align-items:center;gap:14px;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.04);margin-bottom:12px;cursor:pointer}
+.pcring{position:relative;width:60px;height:60px;flex:none;display:grid;place-items:center}
+.pcring svg{position:absolute;inset:0;transform:rotate(-90deg)}.pcring circle{fill:none;stroke-width:6}.pcring .bg{stroke:#e8ece9}.pcring .fg{stroke:#00b35a;stroke-linecap:round}
+.pcring b{font-size:18px;font-weight:800}.pcring small{font-size:12px;color:#8a948e;font-weight:700}
+.pccard .grow{min-width:0}.pccard .grow>b{display:block;font-size:18px;font-weight:700}
+.pccard .grow>span{display:block;font-size:14.5px;color:#7b867f;margin-top:2px;line-height:1.35}.pccard i.r{font-style:normal;color:#c8402b;font-weight:700}
+.pccard .chev{font-style:normal;font-size:22px;color:#c4cbc7}
+.pcstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
+.pcstats>div{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.pcstats span{display:block;font-size:13px;color:#7b867f}.pcstats b{display:block;font-size:22px;font-weight:700;margin-top:2px}
+.pcw{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;font-size:15.5px;line-height:1.35;position:relative}
+.pcw+.pcw::before{content:"";position:absolute;top:0;left:38px;right:0;height:.5px;background:#dfe3e0}
+.pcw i{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:none;background:#f0a020}.pcw i.r{background:#e2533b}
+.mval{font-style:normal;font-size:15px;color:#8a948e;margin-right:4px}
+.pcsub{display:flex;align-items:center;gap:12px;margin:0 0 14px}.pcsub span{display:block;font-size:13px;color:#7b867f;font-weight:600}.pcsub h1{margin:0!important;font-size:26px!important}
 }
 </style>
 </head>
@@ -2069,8 +2097,9 @@ function clCard(c){const h=HOF(c.id),d=(h&&h.data)||{},items=S.work.filter(w=>w.
  ${c.kind==="live"?(()=>{const M=clMonth(c);return M?`<div class="clfoot"><div><b>${M.blive}</b>blogs live</div><div><b>${M.cl}/${M.ct}</b>city pages</div><div><b>${esc(c.live||"–")}</b>client since</div></div>`:""})():c.kind==="onboarding"||c.kind==="siteonly"?`<div class="clfoot"><div><b>${esc(clContact(c).name||"–")}</b>contact</div><div><b>${esc(clContact(c).phone||"–")}</b>phone</div><div><b>${esc(c.src||"–")}</b>came from</div></div>`:""}
  <div class="clw">${red?`<span class="r">${red} urgent</span>`:""}${yel?`<span class="y">${yel} to watch</span>`:""}${!red&&!yel?`<span class="g">All good</span>`:""}</div></button>`}
 // ---------- client page ----------
-function client(p){clEnsureH();const c=C(p.id);if(!c)return `<div class="empty">Client not found.</div>`;if(CL.cid!==c.id){CL.cid=c.id;CL.tab="ov"}
+function client(p){clEnsureH();const c=C(p.id);if(!c)return `<div class="empty">Client not found.</div>`;if(CL.cid!==c.id){CL.cid=c.id;CL.tab="ov";CL.ph=null}
  if(c.kind==="onboarding")return clientOnb(p);
+ if(innerWidth<=700)return phClient(c);
  const h=HOF(c.id),d=(h&&h.data)||{},ct=clContact(c),dom=c.url?c.url.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""):"",loc=clLoc(c),cost=S.costs[c.id]||{fee:0,wl:0,ads:0};
  const st={red:"Needs attention",yellow:"Watch",green:"Healthy",none:"No dashboard data yet"}[(h&&h.status)||"none"];
  const L=d.leads||{},Cp=d.cpl||{},Sp=d.spend||{},W=clWatch(c);
@@ -2088,6 +2117,36 @@ function client(p){clEnsureH();const c=C(p.id);if(!c)return `<div class="empty">
  const att=(bad||stc==="yellow")&&CL.tab!=="ov"?`<div class="clatt ${bad?"r":"y"}" onclick="CL.tab='ov';render()"><i class="hd ${bad?"red":"yellow"}"></i><b>${bad?"Needs attention":"Keep an eye on"}</b><span>${esc((stc==="red"||stc==="yellow")&&h.summary?h.summary:(W[0]&&W[0][1])||"")}</span><em>${W.length} to watch ›</em></div>`:"";
  return hero+tabs+att+body}
 function clientOnb(p){return clientOld(p)}
+// ---- Phone client page: the short version ----
+function phClient(c){const h=HOF(c.id),d=(h&&h.data)||{},ct=clContact(c),loc=clLoc(c),cost=S.costs[c.id]||{};
+ const dom=c.url?c.url.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""):"",url=c.url?(c.url.startsWith("http")?c.url:"https://"+c.url):"";
+ const tel=(ct.phone||ct.ophone||"").replace(/[^\d+]/g,"");
+ const kind=c.kind==="parked"?"On hold":c.kind==="sponsored"?"Sponsored":c.kind==="siteonly"?"Site only":((PK[c.pkg]||{}).n||c.plan||"Client");
+ const sm={red:["Needs help","r"],yellow:["Keep an eye on","a"],green:["Winning","g"]}[(h&&h.status)||""];
+ // sub-page
+ if(CL.ph){const T={work:["This month",clWork],photos:["Photos",x=>phGal(x.id)],notes:["Team notes",x=>thread(x.id)],msgs:["Messages",clMsgs],co:["Company info",clCompany],content:["Content",clContent],ov:["Full details",clOv]}[CL.ph];
+  if(T)return `<div class="pcsub"><button class="pib" onclick="CL.ph=null;render()" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div><span>${esc(c.n)}</span><h1>${T[0]}</h1></div></div>${T[1](c,{h,d,W:clWatch(c)})}`}
+ const items=S.work.filter(w=>w.cid===c.id),dn=items.filter(w=>w.done).length,ov=items.filter(isOver).length,pct=items.length?dn/items.length:0,Cc=2*Math.PI*26;
+ const D=clDeliv(c);
+ const L=d.leads||{},Cp=d.cpl||{};
+ const act=(ic,l,href,on)=>`<${href?`a href="${href}"`:"button"} class="pca" ${on?`onclick="${on}"`:""}${href&&href.startsWith("http")?' target="_blank" rel="noopener"':""}><span>${svgI(ic)}</span>${l}</${href?"a":"button"}>`;
+ const W=clWatch(c).slice(0,3);
+ const row=(ic,l,v,on)=>`<button class="mrow" onclick="${on}"><span class="mic">${svgI(ic)}</span><span class="grow"><b>${l}</b></span>${v?`<em class="mval">${v}</em>`:""}<i>›</i></button>`;
+ return `<div class="pchd"><button class="pib" onclick="back()" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button></div>
+ <div class="pcid">${clLogo(c,"big")}<h1>${esc(c.n)}</h1><span>${esc([kind,loc].filter(Boolean).join(" · "))}</span>${sm?`<span class="pst ${sm[1]}"><i></i>${sm[0]}</span>`:""}</div>
+ <div class="pcacts">${act("phone","Call",tel?"tel:"+tel:"",tel?"":"toast('No phone on file')")}${act("text","Text","",`go('convo',{k:'${c.id}'})`)}${act("mail","Email",ct.email?"mailto:"+ct.email:"",ct.email?"":"toast('No email on file')")}${act("globe","Website",url,url?"":"toast('No website on file')")}</div>
+ <div class="pccard" onclick="go('dlv',{id:'${c.id}'})"><div class="pcring"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" class="bg"/><circle cx="30" cy="30" r="26" class="fg" stroke-dasharray="${(pct*Cc).toFixed(1)} ${Cc.toFixed(1)}"/></svg><b>${dn}<small>/${items.length}</small></b></div>
+  <div class="grow"><b>${MN[NOWM%12]} work</b><span>${items.length?(ov?`<i class="r">${ov} late</i> · `:"")+D.map(x=>`${x.l} ${x.d}/${x.t}`).slice(0,3).join(" · "):"Nothing scheduled"}</span></div><i class="chev">›</i></div>
+ ${c.kind!=="siteonly"?`<div class="pcstats"><div><span>Real leads</span><b>${L.now!=null?L.now:"–"}</b></div><div><span>Cost / lead</span><b>${Cp.now!=null?money(Cp.now):"–"}</b></div>${role==="owner"&&cost.fee?`<div><span>Monthly</span><b>${money(cost.fee)}</b></div>`:`<div><span>Rating</span><b>${d.rating?d.rating+"★":"–"}</b></div>`}</div>`:""}
+ ${W.length?`<div class="phsec"><b>Needs attention</b></div><div class="plist">${W.map(w=>`<div class="pcw"><i class="${w[0]==="red"?"r":"a"}"></i><span>${esc(String(w[1]).replace(/\s*·.*$/,"").slice(0,90))}</span></div>`).join("")}</div>`:""}
+ <div class="phsec"><b>More</b></div><div class="mlist">
+  ${row("check","This month's work",items.length?`${dn}/${items.length}`:"","CL.ph='work';render()")}
+  ${row("star","Photos","","CL.ph='photos';render()")}
+  ${row("text","Team notes","","CL.ph='notes';render()")}
+  ${row("phone","Messages","","CL.ph='msgs';render()")}
+  ${row("doc","Company info","","CL.ph='co';render()")}
+  ${row("report","Full details","","CL.ph='ov';render()")}
+ </div>`}
 function clOv(c,{h,d,W}){
  const stx=h&&h.status,stl={red:"Needs attention",yellow:"Keep an eye on",green:"Healthy",none:"No dashboard data yet"}[stx||"none"];const watch=`<div class="clcard"><div class="clch"><h3>Things to watch</h3><span class="clst ${clDot(stx)}"><i class="hd ${clDot(stx)}"></i>${stl}</span></div>${h&&h.summary?`<div class="clhsum">${esc(h.summary)}</div>`:""}${W.length?W.map(w=>`<div class="clwr ${w[3]?"lk":""}" ${w[3]?`onclick="${w[3]}"`:""}><i class="hd ${w[0]==="blue"?"blue":w[0]}"></i><div class="grow">${esc(w[1])}</div>${w[2]?`<em class="own">${esc(w[2])}</em>`:""}${w[3]?`<span class="chev">›</span>`:""}</div>`).join(""):`<div class="clok">${svgI("check")}Nothing needs attention right now.</div>`}</div>`;
  const L=d.leads||{},Cp=d.cpl||{},Sp=d.spend||{},G=d.gbp||{},B=d.breakdown||{};
@@ -2781,7 +2840,7 @@ addEventListener("scroll",e=>{if(!(e.target.closest&&e.target.closest(".ddm")))c
 function toTop(){try{window.scrollTo(0,0)}catch(e){};document.documentElement.scrollTop=0;document.body.scrollTop=0;const m=document.querySelector('main');if(m)m.scrollTop=0}
 let lastView='';
 // every page: title area becomes one light block, with the back button inside it
-function pgTop(){const app=$("#app");if(app.querySelector(".clhero,.cltop,.pgtop,.mis"))return;const btn=window.__pgbtn||"";
+function pgTop(){const app=$("#app");if(app.querySelector(".clhero,.cltop,.pgtop,.mis,.pcid,.pcsub,.ptop,.phello"))return;const btn=window.__pgbtn||"";
  const mk=()=>{const d=document.createElement("div");d.className="pgtop";return d};
  const addBack=(blk,h)=>{if(!btn)return;const t=document.createElement("div");t.className="pgtl";t.innerHTML=btn;h.parentNode.insertBefore(t,h);t.appendChild(h)};
  const h=[...app.querySelectorAll("h1")].find(x=>!x.closest(".sheet,.card,.clcard,.cblk,.list"));
