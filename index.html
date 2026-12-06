@@ -821,9 +821,9 @@ header #role{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,2
 .phtools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.phtools .btn{padding:7px 12px;font-size:13px;text-decoration:none}
 .phun{display:flex;align-items:center;gap:6px;font-size:13px;margin-right:6px;cursor:pointer}
 .phgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.pht{position:relative;aspect-ratio:1;border:0;padding:0;border-radius:10px;overflow:hidden;background:#eef1ef;cursor:pointer}
-.pht img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}.pht:hover img{transform:scale(1.04)}
-.pht.sk{animation:phsk 1.2s infinite alternate;cursor:default}@keyframes phsk{to{background:#e1e6e3}}
+.phth{position:relative;aspect-ratio:1;border:0;padding:0;border-radius:10px;overflow:hidden;background:#eef1ef;cursor:pointer}
+.phth img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}.phth:hover img{transform:scale(1.04)}
+.phth.sk{animation:phsk 1.2s infinite alternate;cursor:default}@keyframes phsk{to{background:#e1e6e3}}
 .phv{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:26px;font-style:normal;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 .phu{position:absolute;left:6px;bottom:6px;right:6px;background:rgba(17,17,17,.78);color:#fff;font-size:11px;border-radius:6px;padding:3px 6px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .phe{display:flex;flex-direction:column;align-items:flex-start;gap:6px;border:1px dashed var(--line);border-radius:14px;padding:22px;background:#fafbfa}.phe span{color:var(--mut);font-size:14px;max-width:560px}
@@ -1464,8 +1464,8 @@ function phoneHome(){const all=S.work,done=all.filter(w=>w.done).length,over=all
     can.leads()&&pt("cal","Calls",nc,nx?"Next: "+fmtD(nx.day).split(",")[0]+" "+nx.time:"Nothing booked","go('calls')"),
     pt("check","Deliverables",`${done}<small>/${all.length}</small>`,over?over+" overdue":"Done for "+MONTH.split(" ")[0],"tab('work')",over),
     pt("star","Clients",lv,"Live clients","filt='all';tab('clients')"),
-    pt("doc","Onboarding",ob,"Getting set up","filt='onboarding';tab('clients')"),
-    can.costs()&&pt("money","Costs & profit",money(t.p),"Profit per month","go('costs')",0,1)
+    (k=>pt("text","Team talk",k.any,k.any?"New for you":"All caught up","tab('chat')"))(ttCounts()),
+    can.costs()&&(()=>{if(!HQ.at&&!HQ.busy)setTimeout(hqLoad,0);return pt("money",`${HQ.m!=null?MN[HQ.m]:"Last month"} profit`,HQ.err?"–":HQ.at?money(HQ.prof):"…","From QuickBooks","go('costs')",HQ.prof<0,1)})()
   ].filter(Boolean).join("")}</div>`}
 function home(){if(role==="masuum"&&!ISPH())return masumHome();if(role==="masuum")return studio();if(ISPH())return phoneHome();if(["lead","dom","web"].includes(role))return teamHome();
   const all=S.work, done=all.filter(w=>w.done).length;
@@ -3221,7 +3221,7 @@ function stLogGp(k){GPP={pid:"",img:""};stDrawer(`<div class="dh"><div><div clas
  <div class="fl">Photo used</div><div class="s" style="margin:-2px 0 8px;white-space:normal">Pick it so the card shows what the post looked like. It also gets marked as used.</div><div id="gppick"></div></div>
  <div class="dfoot"><button class="btn" onclick="stAddGp(1)">Save and log another</button><button class="btn p" onclick="stAddGp()">Save</button></div>`);gpPick()}
 function gpPick(){const el=$("#gppick");if(!el)return;const co=BCO($("#g_co").value),cid=co.cid,o=PL.c[cid];
- if(!o||(!o.files&&!o.err)){el.innerHTML='<div class="gppg">'+Array.from({length:8},()=>'<span class="pht sk"></span>').join("")+"</div>";if(o&&o.loading)setTimeout(gpPick,400);else phLoad(cid).then(()=>gpPick());return}
+ if(!o||(!o.files&&!o.err)){el.innerHTML='<div class="gppg">'+Array.from({length:8},()=>'<span class="phth sk"></span>').join("")+"</div>";if(o&&o.loading)setTimeout(gpPick,400);else phLoad(cid).then(()=>gpPick());return}
  if(o.err){el.innerHTML=`<div class="s">${esc(o.err)}</div>`;return}const used=o.used||{};
  const F=(o.files||[]).filter(f=>/^image/.test(f.mime)).sort((a,b)=>((used[a.id]||[]).includes("gbp")?1:0)-((used[b.id]||[]).includes("gbp")?1:0)).slice(0,40);
  el.innerHTML=F.length?`<div class="gppg">${F.map(f=>`<button class="gpp ${GPP.pid===f.id?"on":""}" onclick="GPP={pid:'${f.id}',img:'${esc(f.thumb)}'};gpPick()">${(used[f.id]||[]).includes("gbp")?'<i>Used</i>':""}<img src="${esc(f.thumb)}" loading="lazy" alt=""></button>`).join("")}</div>`:'<div class="s">No photos for this client yet.</div>'}
@@ -3243,7 +3243,7 @@ function phDraw(cid){const el=document.getElementById("phg-"+cid);if(el)el.inner
 function phGal(cid){setTimeout(()=>phLoad(cid),0);return `<div class="phg" id="phg-${cid}">${phInner(cid)}</div>`}
 function phInner(cid){const o=PL.c[cid]||{loading:1},c=C(cid)||{};
  if(o.err){const dr=/connect|Settings/i.test(o.err);return `<div class="phe"><b>${dr?"Photos aren't hooked up yet":"Photos didn't load"}</b><span>${dr?(role==="owner"?"Connect Google Drive in Settings → Client photos and every client's photos show up here.":"Alex is finishing the photo setup. They'll show up here soon."):esc(o.err)}</span>${dr&&role==="owner"?`<button class="btn p" onclick="go('settings',{sec:'Connections'})">Open Settings</button>`:`<button class="btn" onclick="phLoad('${cid}',1)">Try again</button>`}</div>`}
- if(o.loading&&!o.files)return `<div class="phgrid">${Array.from({length:8},()=>'<div class="pht sk"></div>').join("")}</div>`;
+ if(o.loading&&!o.files)return `<div class="phgrid">${Array.from({length:8},()=>'<div class="phth sk"></div>').join("")}</div>`;
  const F=o.files||[],used=o.used||{},cnt={};F.forEach(f=>{const t=phType(f);cnt[t]=(cnt[t]||0)+1});
  const types=(cnt["Earlier photos"]?["Earlier photos"]:[]).concat(PHT);let L=phList(cid);
  const tg=F.filter(f=>f.tag).length,mc={},sc={};F.forEach(f=>{if(f.tag){mc[f.tag.m]=(mc[f.tag.m]||0)+1;sc[f.tag.s]=(sc[f.tag.s]||0)+1}});const fd={};F.forEach(f=>{const k=f.folder||"Main folder";fd[k]=(fd[k]||0)+1});
@@ -3260,7 +3260,7 @@ function phInner(cid){const o=PL.c[cid]||{loading:1},c=C(cid)||{};
  const sum=`<div class="phsum"><span><b>${F.length}</b> photo${F.length===1?"":"s"}</span><span><b>${nU}</b> not used yet</span><span>Last added <b>${last?fmtS(last):"never"}</b></span>${(c.pq||{}).sent?`<span>Last asked <b>${fmtS(new Date(c.pq.sent))}</b></span>`:""}</div>`;
  if(!F.length)return sum+bar+`<div class="phe"><b>No photos yet</b><span>${esc(c.n||"This client")} adds photos from the link in their Thursday photo email. They land here, sorted by type.</span></div>`;
  if(!L.length)return sum+bar+`<div class="phe"><b>Nothing here</b><span>No ${PL.unused?"unused ":""}photos in ${PL.type==="all"?"this library":esc(PL.type)} yet.</span></div>`;
- const more=L.length-PL.lim;L=L.slice(0,PL.lim);return sum+bar+`<div class="phgrid">${L.map(f=>{const u=used[f.id]||[],v=/^video/.test(f.mime);return `<button class="pht" onclick="phOpen('${cid}','${f.id}')" aria-label="Open ${esc(f.name)}"><img src="${esc(f.thumb)}" loading="lazy" alt="${esc((f.tag||{}).d||"")}">${v?'<i class="phv">▶</i>':""}${f.tag&&f.tag.m&&f.tag.m!=="other"?`<span class="phtag">${esc((PHM.find(x=>x[0]===f.tag.m)||[0,f.tag.m])[1])}</span>`:""}${u.length?`<span class="phu">${u.map(k=>(PHU.find(x=>x[0]===k)||[k,k])[1]).join(" · ")}</span>`:""}</button>`}).join("")}</div>${more>0?`<button class="btn phmore" onclick="PL.lim+=120;phDraw('${cid}')">Show ${Math.min(more,120)} more of ${more}</button>`:""}`}
+ const more=L.length-PL.lim;L=L.slice(0,PL.lim);return sum+bar+`<div class="phgrid">${L.map(f=>{const u=used[f.id]||[],v=/^video/.test(f.mime);return `<button class="phth" onclick="phOpen('${cid}','${f.id}')" aria-label="Open ${esc(f.name)}"><img src="${esc(f.thumb)}" loading="lazy" alt="${esc((f.tag||{}).d||"")}">${v?'<i class="phv">▶</i>':""}${f.tag&&f.tag.m&&f.tag.m!=="other"?`<span class="phtag">${esc((PHM.find(x=>x[0]===f.tag.m)||[0,f.tag.m])[1])}</span>`:""}${u.length?`<span class="phu">${u.map(k=>(PHU.find(x=>x[0]===k)||[k,k])[1]).join(" · ")}</span>`:""}</button>`}).join("")}</div>${more>0?`<button class="btn phmore" onclick="PL.lim+=120;phDraw('${cid}')">Show ${Math.min(more,120)} more of ${more}</button>`:""}`}
 function phList(cid){const o=PL.c[cid]||{},F=o.files||[],used=o.used||{};let L=PL.type==="all"?F:F.filter(f=>(f.folder||"Main folder")===PL.type);
  if(PL.mat)L=L.filter(f=>f.tag&&f.tag.m===PL.mat);if(PL.scn)L=L.filter(f=>f.tag&&f.tag.s===PL.scn);if(PL.unused)L=L.filter(f=>!(used[f.id]||[]).length);
  if(PL.best){L=L.filter(f=>!f.tag||f.tag.q>1);L=L.slice().sort((a,b)=>((b.tag||{}).q||2.5)-((a.tag||{}).q||2.5))}return L}
