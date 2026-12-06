@@ -1275,6 +1275,32 @@ nav .nb{top:1px!important;margin-left:4px!important;min-width:17px!important;hei
 /* page backs */
 .pgtl .pgback{background:#e9ecea!important;border:0!important}
 }
+
+/* phone: bigger, easier to read */
+@media(max-width:700px){
+html{-webkit-text-size-adjust:100%}
+.plr,.pcr{padding:14px 16px!important;gap:14px!important}
+.plr+.plr::before,.pcr+.pcr::before{left:76px!important}
+.plr .ldav,.pcr .cllogo{width:46px!important;height:46px!important}
+.plr .ldav{font-size:16px!important}
+.plr b,.pcr b{font-size:18px!important}
+.plt time{font-size:14px!important}
+.plr .grow>span,.pcr .grow>span{font-size:15px!important}
+.plr em{font-size:13px!important;padding:2px 9px!important}
+.pst{font-size:14px!important}.pst i{width:9px!important;height:9px!important}
+.plact a,.plact button{width:40px!important;height:40px!important}.plact svg{width:18px!important;height:18px!important}
+.phub b{font-size:18px!important}.phub .psub{font-size:15px!important}.phub .pnum{font-size:34px!important}.phub .pnum.sm{font-size:28px!important}
+.phub .pic{width:38px!important;height:38px!important}.phub .pic svg{width:20px!important;height:20px!important}
+.phello>span{font-size:15px!important}.phello .ptitle{font-size:32px!important}
+.phsec b{font-size:22px!important}.phsec button{font-size:16px!important}
+.pseg button,#app .seg button,.ttf button{font-size:15px!important;padding:8px 10px!important}
+.pseg button b,#app .seg button span{font-size:13px!important}
+.mrow{padding:14px 16px!important}.mrow b{font-size:17px!important}.mrow .mic{width:34px!important;height:34px!important}
+.mrow+.mrow::before{left:64px!important}
+.tti b{font-size:17px!important}.ttsn{font-size:15px!important}
+nav button{font-size:11px!important}nav button svg{width:26px!important;height:26px!important}
+.pib{width:40px!important;height:40px!important}.pib svg{width:20px!important;height:20px!important}
+}
 </style>
 </head>
 <body>
@@ -1718,7 +1744,7 @@ function phoneHome(){const all=S.work,done=all.filter(w=>w.done).length,over=all
    const nxt=S.leads.filter(l=>!["Won","Lost"].includes(l.step)&&!l.call&&!l.em&&!l.welcomedAt&&!l.tx).sort((a,b)=>(a.days||0)-(b.days||0)).slice(0,3);
    return `<div class="phtopbar"><span class="phmark">${LOGO}</span><div class="pacts">${phIcon("search","gsOpen()","Search")}${phIcon("user","meSheet()","Account")}</div></div><div class="phello"><span>${new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})}</span><h1 class="ptitle">${(h=>h<12?"Good morning":h<17?"Good afternoon":"Good evening")(new Date().getHours())}, <span class="hname">Alex</span></h1></div>
    <div class="phubs">${[
-    pt("flag","Leads",newL,newL?`${newL} not contacted yet${u?` · ${u} unread`:""}`:(u?`${u} unread messages`:"All caught up"),"tab('leads')",newL||u,1),
+    (()=>{const nr=S.leads.filter(l=>!["Won","Lost"].includes(l.step)&&!l.call&&!l.em&&!l.welcomedAt&&!l.tx).length;return pt("flag","Leads",nr,nr?`${nr} not contacted yet${u?` · ${u} unread`:""}`:(u?`${u} unread messages`:"All caught up"),"tab('leads')",nr||u,1)})(),
     pt("doc","Invoices",INV.err?"–":INV.at?money(INV.owed):"…",INV.at&&!INV.err?(INV.late?`${INV.late} past due`:INV.n?`${INV.n} open`:"All paid"):"From QuickBooks","go('invoices')",INV.late),
     pt("check","Deliverables",over,over?"Overdue":"On track","tab('work')",over),
     nxc&&pt("cal","Calls",nc,nxc,"go('calls')"),
