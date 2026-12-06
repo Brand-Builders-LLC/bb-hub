@@ -912,6 +912,8 @@ header #role{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,2
 .tmact{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.tmem{width:250px;padding:8px 12px!important;font-size:13.5px!important}
 .ohm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}.ohm div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px}.ohm span{display:block;font-size:12px;color:var(--mut)}.ohm b{font-size:22px;letter-spacing:-.01em}
 .hsub b{color:var(--grn)}
+.mhp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:16px}.mhp button{text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;cursor:pointer}.mhp span{display:block;font-size:12px;color:var(--mut)}.mhp b{font-size:20px}.mhp b em{font-style:normal;font-size:12.5px;color:var(--mut);font-weight:600}
+.hubn{font-size:26px}
 </style>
 </head>
 <body>
@@ -1361,7 +1363,7 @@ function phoneHome(){const all=S.work,done=all.filter(w=>w.done).length,over=all
     pt("doc","Onboarding",ob,"Getting set up","filt='onboarding';tab('clients')"),
     can.costs()&&pt("money","Costs & profit",money(t.p),"Profit per month","go('costs')",0,1)
   ].filter(Boolean).join("")}</div>`}
-function home(){if(role==="masuum")return studio();if(ISPH())return phoneHome();if(["lead","dom","web"].includes(role))return teamHome();
+function home(){if(role==="masuum"&&!ISPH())return masumHome();if(role==="masuum")return studio();if(ISPH())return phoneHome();if(["lead","dom","web"].includes(role))return teamHome();
   const all=S.work, done=all.filter(w=>w.done).length;
   const newL=S.leads.filter(l=>l.step==="New");
   const over=all.filter(isOver), mine=all.filter(mineW);
@@ -2708,6 +2710,22 @@ async function kcOpen(cid){const c=C(cid)||{};openSheet(`<h1>Check-in email</h1>
  <div class="fl">Send to</div><input class="fi" id="kcTo" value="${esc(j.to||"")}"><div class="lmsubj" style="margin-top:10px">${esc(j.subject)}</div><iframe class="lmfr" id="kcFr" title="Preview"></iframe>
  <div class="row" style="gap:8px;margin-top:12px"><button class="btn" style="flex:1" onclick="closeSheet()">Cancel</button><button class="btn p" style="flex:2" onclick="kcSend('${cid}')">Send it</button></div>`);setTimeout(()=>{const f=document.getElementById("kcFr");if(f)f.srcdoc=j.html},0)}
 async function kcSend(cid){const to=(document.getElementById("kcTo")||{}).value||"";if(!confirm("Send the check-in to "+to+"?"))return;const j=await kcCall({cid,send:true,to});if(j.error)return toast(j.error);const c=C(cid);if(c)c.kick={at:new Date().toISOString(),to:j.sent};toast("Sent to "+j.sent);closeSheet()}
+
+function masumHome(){stEnsure();const M=stM(),R=wCos().map(co=>stSum(co,M)),S2=k=>R.reduce((a,r)=>a+(r[k]||0),0);
+ const g=(h=>h<12?"Good morning":h<17?"Good afternoon":"Good evening")(new Date().getHours());
+ const T=[["blogs","Blogs","pen",S2("bD"),S2("bT")],["cities","City pages","pin",R.reduce((a,r)=>a+Math.min(r.cD,r.cT),0),S2("cT")],["cits","Citations","check",S2("tD"),S2("tT")],["gbp","Google posts","flag",S2("gD"),S2("gT")],["photos","Client photos","star",S2("pD"),S2("pT")]];
+ const done=T.reduce((a,t)=>a+t[3],0),tot=T.reduce((a,t)=>a+t[4],0),late=S2("late"),wait=S2("wait"),behind=R.filter(r=>r.st==="behind").length,lps=S2("lOpen");
+ const go2=(t)=>`go('studio');ST.t='${t}';render()`;
+ const prog=`<div class="mhp">${T.map(([k,l,ic,d,t])=>`<button onclick="${go2(k)}"><span>${l}</span><b>${d}<em> of ${t}</em></b><div class="wstb"><i style="width:${t?Math.round(d/t*100):100}%"></i></div></button>`).join("")}</div>`;
+ const head=headCard({kick:"Content studio",title:`${g}, Masum`,sub:`${MN[M%12]}: ${done} of ${tot} pieces done across ${wCos().length} clients.${late?` ${late} from earlier months still open.`:""}`,
+  acts:[["Open planner","grid",go2("ov"),1],["Due dates","cal",go2("cal")],["Client photos","star",go2("photos")],["Team chat","text","tab('chat')"]],extra:prog,
+  tiles:[["check","Behind",behind?`${behind} client${behind>1?"s":""} behind`:"Nobody behind","go('studio');ST.t='cl';ST.f='behind';render()",behind?"r":""],["cal","Due this week","See what's due next",go2("cal")],["users","Clients",`${wCos().length} clients`,go2("cl")],
+   ["globe","With Cody",wait?`${wait} waiting to go live`:"Nothing waiting",go2("cl")],["star","Approvals","Topics waiting on Alex",go2("ap")],["note","How it works","Your guide to the planner","go('studio');setTimeout(()=>stGuide&&stGuide(),60)"]]});
+ const H=(k,ic,n,sub,cnt,ex)=>`<button class="hub" onclick="${go2(k)}"><div class="row" style="justify-content:space-between;width:100%"><div class="ic">${svgI(ic)}</div>${cnt!=null?`<b class="hubn">${cnt}</b>`:""}</div><div class="t" style="margin-top:10px">${n}</div><div class="s" style="white-space:normal">${sub}</div>${ex?`<div class="s" style="margin-top:auto;padding-top:10px">${ex}</div>`:""}</button>`;
+ const hubs=[H("blogs","pen","Blogs","Topics, writing and what's live",S2("bT")-S2("bD"),`<b>${S2("bD")}</b> of ${S2("bT")} done this month`),H("cities","pin","City pages","Built in each client's order",S2("cT")-R.reduce((a,r)=>a+Math.min(r.cD,r.cT),0),`${S2("cLeft")} cities waiting in lists`),H("lps","globe","Landing pages","Services, products and promos",lps,""),
+  H("cits","check","Citations","One a month per blog client",S2("tT")-S2("tD"),""),H("gbp","flag","Google posts","Log each post with its link and photo",S2("gT")-S2("gD"),""),H("photos","star","Client photos","Every client's job photos",null,"Download what you need"),
+  H("cal","cal","Due dates","What's due and when",late||null,late?`<b>${late}</b> overdue`:"Nothing overdue"),H("cl","users","Clients","Each client's workspace and 12-month plan",wCos().length,""),H("ap","check","Approvals","Topics sent to Alex",null,"")].join("");
+ return head+`<h2 style="margin-top:22px">Everything</h2><div class="hubs wide">${hubs}</div>`}
 // ===== STUDIO START =====
 // ===================== CONTENT STUDIO =====================
 // Masum's workspace (and anyone's): blogs, city pages, landing pages, citations, Google posts, photos.
