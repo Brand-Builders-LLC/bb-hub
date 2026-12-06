@@ -855,6 +855,16 @@ header #role{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,2
 .phtg{display:flex;align-items:center;justify-content:space-between;gap:8px;white-space:nowrap;margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}.phtg .sgs{margin:0}.phtg .sgs b{font-size:13px;color:#111;min-width:44px;text-align:center}
 .phback{margin-bottom:10px;font-size:14px}.phoh{display:flex;align-items:center;gap:12px;margin-bottom:12px}.phoh h2{margin:0}
 .phmore{display:block;margin:14px auto 0}
+.gpmos{cursor:default;background:#e6eae8}.gpt{position:relative;border:0;padding:0;background:#fff;cursor:pointer;display:flex;flex-direction:column;overflow:hidden;text-align:left;font:inherit;min-width:0;min-height:0}
+.gpt img{width:100%;flex:1;min-height:0;object-fit:cover;display:block}.gpt.nt{background:#f6f8f7}
+.gpg{flex:1;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#4285f4;opacity:.55}
+.gpc{display:block;padding:5px 7px 6px;background:#fff;border-top:1px solid var(--line)}.gpc em{display:block;font-style:normal;font-size:11.5px;line-height:1.3;color:#1f2b24;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gpc i{font-style:normal;font-size:10.5px;color:var(--mut)}
+.gpt:hover .gpc em{color:var(--grn)}
+.gpbar{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--mut)}.gpbar .sgd{flex:1;margin:0}
+.gplog{padding:7px 14px;font-size:13px}
+.gpv img{width:100%;border-radius:14px;display:block;margin-bottom:12px;max-height:60vh;object-fit:cover}.gpv p{font-size:16px;white-space:pre-wrap}
+.gpgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gpli{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;aspect-ratio:1}.gpli .gpt{width:100%;height:100%}.gpli .sgx{position:absolute;top:6px;right:6px;background:#fff;border-radius:50%;width:26px;height:26px}
+.gppg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-height:300px;overflow:auto}.gpp{position:relative;aspect-ratio:1;border:2px solid transparent;border-radius:10px;overflow:hidden;padding:0;background:#eef1ef;cursor:pointer}.gpp img{width:100%;height:100%;object-fit:cover;display:block}.gpp.on{border-color:var(--grn);box-shadow:0 0 0 2px var(--grns)}.gpp i{position:absolute;left:4px;top:4px;background:rgba(17,17,17,.75);color:#fff;font-style:normal;font-size:10px;border-radius:5px;padding:1px 5px}
 </style>
 </head>
 <body>
@@ -2673,7 +2683,7 @@ function studio0(){stEnsure();const M=stM(),its=ST.t in COLS?stItems():[];
  const body=ST.t in COLS?(ST.view==="table"?stTable(its):stList(its,sg)):(ST.t==="gbp"?stGbp():stPhotos());
  return `<div class="stw"><div class="str"><div class="strh"><div class="strk">${isW()?"Masum's":"Content"} studio</div><div class="strs">Everything we write and publish for clients</div></div>${role==="owner"&&!ST.pv?`<button class="wspvb" onclick="ST.pv=true;ST.t='ov';render();window.scrollTo(0,0)">${svgI("users")} See what Masum sees</button>`:""}${rail}
   <button class="srinv" onclick="wInv()"><span>${MN[NOWM%12]} invoice</span><b>$${tot}</b></button>${isW()?`<button class="srinv" onclick="tab('chat')"><span>Team chat</span><b>›</b></button>`:""}<button class="srinv" onclick="stGuide()"><span>How this works</span><b>?</b></button><button class="srinv fb" onclick="stFeedback()"><span>Send feedback</span><b>✎</b></button></div>
-  <section class="stc"><div class="sth"><div><h1>${nm}</h1><div class="s">${{blogs:"Every client's blogs, from topic to live on their site.",cities:"City pages, built in the order each client wants.",lps:"Special pages that aren't city pages: services, products, promos.",cits:"One citation a month for every client we write blogs for.",gbp:"Google Business posts for each client this month.",photos:"Every client's job photos, plus what got added to their websites this month."}[ST.t]}</div></div><div class="sthr">${months}<button class="btn p" onclick="stNew()">+ ${addLbl}</button></div></div>
+  <section class="stc"><div class="sth"><div><h1>${nm}</h1><div class="s">${{blogs:"Every client's blogs, from topic to live on their site.",cities:"City pages, built in the order each client wants.",lps:"Special pages that aren't city pages: services, products, promos.",cits:"One citation a month for every client we write blogs for.",gbp:"Every client's newest Google posts. Log each one with its link and photo.",photos:"Every client's job photos, plus what got added to their websites this month."}[ST.t]}</div></div><div class="sthr">${months}<button class="btn p" onclick="stNew()">+ ${addLbl}</button></div></div>
   ${filt}${stats}<div id="stbody">${body}</div></section></div>`}
 function stRefresh(){if(isWS())return render();const b=$("#stbody");if(!b)return render();const its=ST.t in COLS?stItems():[];b.innerHTML=ST.t in COLS?(ST.view==="table"?stTable(its):stList(its,stStage(its))):(ST.t==="gbp"?stGbp():stPhotos())}
 
@@ -2825,15 +2835,30 @@ function stAddL(){const co=BCO($("#n_co").value),t=$("#n_t").value.trim();if(!t)
 function stAddT(){const co=BCO($("#n_co").value),t=$("#n_t").value.trim(),u=stLink($("#n_u").value);if(!t)return toast("Type the site.");if(u===null)return toast("That link doesn't look right.");const M=stM();co.cits=co.cits||[];const open=co.cits.find(c=>c.M===M&&c.st==="todo");const c=open||{id:uid("T"),M};Object.assign(c,{site:t,url:u||"",st:"done",at:new Date().toISOString()});if(!open)co.cits.push(c);stClose();toast("Citation logged.");render()}
 
 // ---------- Google posts ----------
-function stGbp(){const M=stM(),cs=stCos().filter(co=>co.cid);return `<div class="sg">${cs.map(co=>{const tg=pkN(co,/google business/i,4),a=(co.gp[M]||[]),d=Math.min(a.length,tg);
- return `<div class="sgc ${d>=tg?"dn":""}"><div class="scbar" style="background:${coCol(co.k)}"></div><div class="sgh"><b>${esc(co.n)}</b><span>${d} of ${tg}</span></div>
-  <div class="sgd">${Array.from({length:tg},(_,i)=>`<i class="${i<a.length?"on":""}"></i>`).join("")}</div>
-  <div class="sgl">${a.map((p,i)=>`<div class="sgi"><span>${esc(p.t||"Post")}</span><span class="s">${new Date(p.at).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</span>${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${sIc("live")}</a>`:""}<button class="sgx" onclick="stRmGp('${co.k}',${M},${i})" aria-label="Remove">×</button></div>`).join("")}</div>
-  ${a.length<tg?`<button class="scx" onclick="stLogGp('${co.k}')">Log a post →</button>`:`<div class="scw" style="color:var(--grn)">All ${tg} posted for ${MN[M%12]}</div>`}</div>`}).join("")}</div>`}
-function stLogGp(k){stDrawer(`<div class="dh"><div><div class="dk">${mLbl(stM())}</div><h2>Log a Google post</h2></div><button class="dx" onclick="stClose()">×</button></div><div class="db">
- ${fld("Client",stCoSel("g_co",k,co=>co.cid))}${fld("What the post was about",dIn("g_t","","e.g. New aluminum fence in Pooler",1))}${fld("Link to the post",dIn("g_u","","Optional"))}</div>
- <div class="dfoot"><button class="btn" onclick="stAddGp(1)">Save and log another</button><button class="btn p" onclick="stAddGp()">Save</button></div>`)}
-function stAddGp(again){const co=BCO($("#g_co").value),M=stM(),u=stLink($("#g_u").value);if(u===null)return toast("That link doesn't look right.");co.gp=co.gp||{};(co.gp[M]=co.gp[M]||[]).push({t:$("#g_t").value.trim(),url:u||"",at:new Date().toISOString()});stGpSync(co,M);toast("Post logged.");if(again){$("#g_t").value="";$("#g_u").value="";$("#g_t").focus();stRefresh()}else{stClose();render()}}
+function gpAll(co){const o=[];Object.entries(co.gp||{}).forEach(([M,a])=>(a||[]).forEach((p,i)=>o.push({...p,M:+M,i})));return o.sort((x,y)=>String(y.at).localeCompare(String(x.at)))}
+function gpTile(co,p){const d=new Date(p.at).toLocaleDateString("en-US",{month:"short",day:"numeric"});const go=p.url?`window.open('${esc(p.url)}','_blank','noopener')`:`gpView('${co.k}',${p.M},${p.i})`;
+ return `<button class="gpt ${p.img?"":"nt"}" onclick="${go}" title="${esc(p.t||"Google post")}">${p.img?`<img src="${esc(p.img)}" loading="lazy" alt="">`:`<span class="gpg">G</span>`}<span class="gpc"><em>${esc(p.t||"Google post")}</em><i>${d}${p.url?" · open":""}</i></span></button>`}
+function stGbp(){const M=stM(),cs=stCos().filter(co=>co.cid);return `<div class="phcards">${cs.map(co=>{const c=C(co.cid)||{n:co.n},tg=pkN(co,/google business/i,4),a=(co.gp[M]||[]),d=Math.min(a.length,tg),all=gpAll(co),top=all.slice(0,4);
+ return `<div class="phcard"><div class="phmos gpmos">${Array.from({length:4},(_,i)=>top[i]?gpTile(co,top[i]):`<span class="phmt e">${i===0&&!all.length?"No posts logged yet":""}</span>`).join("")}</div>
+ <div class="phcb"><div class="phct">${clLogo(c,"gsl")}<div class="grow"><b>${esc(c.n)}</b><span>${all.length} post${all.length===1?"":"s"} logged${all[0]?` · last ${new Date(all[0].at).toLocaleDateString("en-US",{month:"short",day:"numeric"})}`:""}</span></div></div>
+ <div class="gpbar"><div class="sgd">${Array.from({length:tg},(_,i)=>`<i class="${i<a.length?"on":""}"></i>`).join("")}</div><span>${d} of ${tg} in ${MN[M%12]}</span></div>
+ <div class="phtg">${all.length?`<button class="lnk" onclick="gpList('${co.k}')">See all ${all.length}</button>`:"<span></span>"}${a.length<tg?`<button class="btn p gplog" onclick="stLogGp('${co.k}')">Log a post</button>`:`<span style="color:var(--grn);font-weight:700">All ${tg} posted</span>`}</div></div></div>`}).join("")}</div>`}
+function gpView(k,M,i){const co=BCO(k),p=(co.gp[M]||[])[i];if(!p)return;openSheet(`<div class="gpv">${p.img?`<img src="${esc(p.img.replace(/s=\d+$/,"s=1200"))}" alt="">`:""}<div class="gpvb"><div class="s">${esc(co.n)} · ${new Date(p.at).toLocaleDateString("en-US",{month:"long",day:"numeric"})}</div><p>${esc(p.t||"Google post")}</p>${p.url?`<a class="btn p" href="${esc(p.url)}" target="_blank" rel="noopener">Open the live post</a>`:`<div class="s">No link saved for this one.</div>`}</div></div>`)}
+function gpList(k){const co=BCO(k),all=gpAll(co);stDrawer(`<div class="dh"><div><div class="dk">${esc(co.n)}</div><h2>Google posts</h2></div><button class="dx" onclick="stClose()">×</button></div><div class="db"><div class="gpgrid">${all.map(p=>`<div class="gpli">${gpTile(co,p)}<button class="sgx" onclick="stRmGp('${co.k}',${p.M},${p.i});gpList('${co.k}')" aria-label="Remove">×</button></div>`).join("")}</div></div>`)}
+let GPP={pid:"",img:""};
+function stLogGp(k){GPP={pid:"",img:""};stDrawer(`<div class="dh"><div><div class="dk">${mLbl(stM())}</div><h2>Log a Google post</h2></div><button class="dx" onclick="stClose()">×</button></div><div class="db">
+ ${fld("Client",stCoSel("g_co",k,co=>co.cid).replace("<select ",`<select onchange="gpPick()" `))}
+ ${fld("Link to the post",dIn("g_u","","Paste the Share link from Google (posts.gle/…)"))}
+ ${fld("What the post said",`<textarea id="g_t" class="fi" rows="4" placeholder="Paste the post text, or a short summary"></textarea>`)}
+ <div class="fl">Photo used</div><div class="s" style="margin:-2px 0 8px;white-space:normal">Pick it so the card shows what the post looked like. It also gets marked as used.</div><div id="gppick"></div></div>
+ <div class="dfoot"><button class="btn" onclick="stAddGp(1)">Save and log another</button><button class="btn p" onclick="stAddGp()">Save</button></div>`);gpPick()}
+function gpPick(){const el=$("#gppick");if(!el)return;const co=BCO($("#g_co").value),cid=co.cid,o=PL.c[cid];
+ if(!o||(!o.files&&!o.err)){el.innerHTML='<div class="gppg">'+Array.from({length:8},()=>'<span class="pht sk"></span>').join("")+"</div>";if(o&&o.loading)setTimeout(gpPick,400);else phLoad(cid).then(()=>gpPick());return}
+ if(o.err){el.innerHTML=`<div class="s">${esc(o.err)}</div>`;return}const used=o.used||{};
+ const F=(o.files||[]).filter(f=>/^image/.test(f.mime)).sort((a,b)=>((used[a.id]||[]).includes("gbp")?1:0)-((used[b.id]||[]).includes("gbp")?1:0)).slice(0,40);
+ el.innerHTML=F.length?`<div class="gppg">${F.map(f=>`<button class="gpp ${GPP.pid===f.id?"on":""}" onclick="GPP={pid:'${f.id}',img:'${esc(f.thumb)}'};gpPick()">${(used[f.id]||[]).includes("gbp")?'<i>Used</i>':""}<img src="${esc(f.thumb)}" loading="lazy" alt=""></button>`).join("")}</div>`:'<div class="s">No photos for this client yet.</div>'}
+function stAddGp(again){const co=BCO($("#g_co").value),M=stM(),u=stLink($("#g_u").value);if(u===null)return toast("That link doesn't look right.");co.gp=co.gp||{};(co.gp[M]=co.gp[M]||[]).push({t:$("#g_t").value.trim(),url:u||"",img:GPP.img||"",pid:GPP.pid||"",at:new Date().toISOString()});
+ if(GPP.pid&&PL.c[co.cid])phUse(co.cid,GPP.pid,"gbp",1);stGpSync(co,M);toast("Post logged.");if(again){$("#g_t").value="";$("#g_u").value="";GPP={pid:"",img:""};gpPick();$("#g_u").focus();stRefresh()}else{stClose();render()}}
 function stRmGp(k,M,i){const co=BCO(k);co.gp[M].splice(i,1);stGpSync(co,M);render()}
 function stGpSync(co,M){if(M!==NOWM)return;const w=S.work.find(x=>x.cid===co.cid&&x.m===NOWM&&/google business/i.test(x.t));if(w)w.done=(co.gp[M]||[]).length>=pkN(co,/google business/i,4)}
 
