@@ -62,11 +62,13 @@ function draw(){const it=D.items,n=it.filter(x=>x.ok||x.mark).length,all=n===it.
  ${all?`<div class="card done"><div class="ck">✓</div><h1 style="font-size:24px">You're all set</h1><p>Thanks! We'll confirm everything is flowing in the next day, and your dashboard will start filling in.</p></div>`:""}
  <div class="card step0"><b style="font-size:17px">First: log in to your dashboard</b>
  <ol style="margin-top:8px"><li>Look for an email from <b>AgencyAnalytics</b> and set your password. That's our reporting dashboard.</li><li>Then come back here and connect each account below.</li></ol>
- <a class="lbtn" href="${AA}" target="_blank" rel="noopener">Open my dashboard</a></div>
+ <a class="lbtn" href="${AA}" target="_blank" rel="noopener">Open my dashboard</a>
+ <div style="margin-top:12px;font-size:14.5px">${D.login==="help"?`<span style="color:#08804a;font-weight:700">Got it. We'll resend your login email shortly.</span>`:`Didn't get the login email? <a href="#" onclick="event.preventDefault();noLogin()" style="color:#08804a;font-weight:700">Let us know</a> and we'll resend it.`}</div></div>
  ${it.map(x=>{const f=INFO[x.k],ok=x.ok,mk=x.mark;return `<div class="card src ${ok?"ok":""}"><div class="shd"><div class="ico">${ok?"✓":f.i}</div><h2>${esc(x.n)}<em>${f.sub}</em></h2><span class="tag ${!ok&&mk==="help"?"h":""}">${ok?"Connected":mk==="done"?"Checking":mk==="help"?"We'll help":mk==="none"?"Not used":"Needed"}</span></div>
  ${ok?"":`<p class="why">${f.why}</p>${mk?"":`<ol class="how">${f.steps.map(s=>`<li>${s}</li>`).join("")}</ol>`}
  <div class="acts">${mk!=="done"?`<button class="b p" onclick="mark('${x.k}','done')">I connected it</button>`:`<button class="b s" onclick="mark('${x.k}','')">Undo</button>`}${mk!=="help"&&mk!=="none"?`<button class="b s" onclick="tog('${x.k}')">Someone else manages this</button>`:""}${(x.k==="fb"||x.k==="ig")&&!mk?`<button class="b s" onclick="mark('${x.k}','none')">We don't have one</button>`:""}${mk==="none"||mk==="help"?`<button class="b s" onclick="mark('${x.k}','')">Undo</button>`:""}</div>
  <div class="helpbox" id="hb_${x.k}"><input id="who_${x.k}" placeholder="Who manages it? Name, company or email (optional)"><button class="b p" onclick="mark('${x.k}','help')">Let Brand Builders know</button></div>`}</div>`}).join("")}`}
+async function noLogin(){try{await api({action:"mark",k:"login",v:"help"});D.login="help";draw()}catch(e){alert(e.message)}}
 function tog(k){document.getElementById("hb_"+k).classList.toggle("on")}
 async function mark(k,v){const w=document.getElementById("who_"+k);try{await api({action:"mark",k,v,who:w?w.value:""});D.items.find(x=>x.k===k).mark=v;draw()}catch(e){alert(e.message)}}
 (async()=>{try{D=await api({action:"get"});draw()}catch(e){document.getElementById("app").innerHTML=`<div class="card"><p class="err">${esc(e.message)}</p></div>`}})();
