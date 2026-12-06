@@ -767,6 +767,21 @@ header #role{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,2
 .cldv{background:#f7faf8;border-radius:12px;padding:9px 10px}.cldvh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}.cldvh span{font-size:12px;font-weight:700;color:var(--mut)}.cldvh b{font-size:12.5px}
 .cldvg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px}.cldvg>div{display:grid;grid-template-columns:1fr auto;gap:2px 6px;align-items:center;font-size:12.5px}.cldvg span{color:#3d4a42;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cldvg b{font-variant-numeric:tabular-nums;font-size:12.5px}.cldvg i{grid-column:1/-1;height:4px;background:#e3e9e5;border-radius:4px;overflow:hidden;display:block}.cldvg em{display:block;height:100%;background:#00cc66;border-radius:4px}.cldvg .ok b{color:var(--grn)}.cldvg .late b{color:var(--red)}.cldvg .late em{background:#ff8a6b}
 .cllogo.mono img{filter:brightness(0)}.cllogo[style] img{width:100%;height:100%;object-fit:contain;object-position:center}.clid .cllogo.big[style] img{object-position:left center}
+.stt2{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.stt2 td{overflow:hidden;text-align:left}.stt2 table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;font-size:14px}
+.stt2 thead th{background:#f7faf8;text-align:left;font-size:12px;font-weight:700;color:var(--mut);padding:10px 10px;border-bottom:1px solid var(--line)}
+.stt2 td{padding:8px 10px;border-bottom:1px solid #eef2ef;vertical-align:middle}.stt2 tr.dn td{background:#fbfdfc}.stt2 tr.dn .tt{color:var(--mut)}
+.stt2 tr:not(.tgrp):hover td{background:#f7fbf9}
+.stt2 .tgrp td{background:#eef3f0;font-size:12.5px;font-weight:800;color:#3d4a42;padding:7px 12px;border-bottom:1px solid var(--line)}.stt2 .tgrp span{margin-left:8px;font-weight:700;background:#fff;border-radius:999px;padding:1px 8px;color:var(--mut)}
+.stt2 td>.tcl{display:flex;align-items:center;gap:8px;font-weight:600;min-width:0}.stt2 .tcl>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cllogo.tsl{width:40px;height:26px;flex:none}.cllogo.tsl b{width:26px;height:26px;font-size:10.5px;border-radius:8px}
+.stt2 input.tc{text-align:left!important;width:100%!important;max-width:none!important;min-width:0;box-sizing:border-box;border:1px solid transparent;background:transparent;border-radius:8px;padding:6px 8px;font:inherit;color:var(--ink)}.stt2 input.tc:hover{border-color:var(--line);background:#fff}.stt2 input.tc:focus{outline:0;border-color:var(--acc);background:#fff;box-shadow:0 0 0 3px rgba(0,204,102,.15)}
+.stt2 input.tt{font-weight:600}.stt2 .tkw input{font-size:12.5px;color:var(--mut);padding:3px 8px}
+.stt2 select.tc{width:100%;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:9px;padding:6px 8px;background:#fff;cursor:pointer}
+.stt2 select.tst{font-weight:700;border-color:transparent}.stt2 select.st-plan,.stt2 select.st-todo{background:#f1f4f2;color:#3d4a42}.stt2 select.st-topic{background:var(--ambs);color:var(--amb)}.stt2 select.st-appr,.stt2 select.st-written{background:#e6f0fb;color:#2f5fa6}.stt2 select.st-live,.stt2 select.st-done{background:var(--grns);color:var(--grn)}
+.stt2 .tpos{font-weight:700;color:var(--mut)}
+.tlks{white-space:nowrap}.tlk{display:inline-flex;align-items:center;gap:5px;border:1px dashed #c9d5ce;background:#fff;color:var(--mut);border-radius:8px;padding:4px 8px;margin-right:4px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;text-decoration:none}.tlk svg{width:13px;height:13px}.tlk.on{border:1px solid #b8d9c6;background:var(--grns);color:var(--grn)}.tlk:hover{border-color:var(--acc)}
+@media(max-width:900px){.stt2 colgroup col:nth-child(5){width:44px!important}.tlk span{display:none}.tlk{padding:5px}}
 .rphero{display:flex;justify-content:space-between;align-items:stretch;gap:24px;flex-wrap:wrap;background:#0f1a14;border-radius:22px;padding:26px 28px;margin-bottom:14px;color:#e8f3ec;position:relative;overflow:hidden;box-shadow:0 14px 40px rgba(10,30,20,.2)}
 .rphero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 220px at 12% 0%,rgba(0,204,102,.22),transparent 70%),linear-gradient(rgba(0,204,102,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,204,102,.06) 1px,transparent 1px);background-size:auto,24px 24px,24px 24px;pointer-events:none}
 .rphero>*{position:relative}.rph-l{display:flex;flex-direction:column;justify-content:center;min-width:260px}
@@ -2626,18 +2641,23 @@ function stDrop(e,s){e.preventDefault();if(!stDD)return;const d=stDD;stDD=null;s
 
 // ---------- table (spreadsheet view) ----------
 function stTable(its){const k=ST.t,cols=COLS[k];const opt=v=>cols.map(([s,l])=>`<option value="${s}" ${v===s?"selected":""} ${isW()&&s==="live"&&v!=="live"?"disabled":""}>${l}</option>`).join("");
- const mo=v=>{let o="";for(let M=NOWM-3;M<=NOWM+11;M++)o+=`<option value="${M}" ${v===M?"selected":""}>${mLbl(M)}</option>`;return o};
- const rows=its.slice().sort((a,b)=>(a.M||a.x.M||0)-(b.M||b.x.M||0)||a.co.n.localeCompare(b.co.n)||(a.pos||0)-(b.pos||0)).map(i=>{const x=i.x,id=x.id,kk=i.k;
-  const inp=(f,ph,w)=>`<input class="tc" value="${esc(x[f]||"")}" placeholder="${ph}" onchange="stCell('${kk}','${id}','${f}',this.value)">`;
-  const name=kk==="b"?inp("t","Type the topic",260):kk==="c"?inp("n","City",160):kk==="l"?inp("t","Page name",220):inp("site","Site (Yelp, BBB…)",160);
-  return `<tr class="${["live","done"].includes(i.st)?"dn":""}"><td class="tcl" title="${esc(i.co.n)}"><span class="tdot" style="background:${coCol(i.co.k)}"></span>${esc(i.co.n)}</td><td>${name}</td>
-   ${kk==="b"?`<td><select class="tc" onchange="stCell('b','${id}','M',this.value)">${mo(i.M)}</select></td>`:kk==="t"?`<td>${mLbl(x.M)}</td>`:kk==="c"?`<td>#${i.pos}</td>`:""}
-   <td><select class="tc" onchange="stSet('${kk}','${id}',this.value)">${opt(i.st)}</select></td>
-   ${kk!=="t"?`<td>${inp("kw","Keyword",120)}</td><td>${inp("doc","Draft link",150)}</td>`:""}${kk==="b"?`<td>${inp("img","Images folder",150)}</td>`:""}
-   <td>${kk==="t"?inp("url","Listing link",180):inp("live","Live link",180)}</td><td><button class="tcb" onclick="stOpen('${kk}','${id}')" aria-label="Open">›</button></td></tr>`}).join("");
- const hd=k==="blogs"?["Client","Topic","Month","Status","Keyword","Draft","Images","Live link",""]:k==="cities"?["Client","City","Order","Status","Keyword","Draft","Live link",""]:k==="lps"?["Client","Page","Status","Keyword","Draft","Live link",""]:["Client","Site","Month","Status","Listing link",""];
- const W=k==="blogs"?[190,330,120,150,170,190,190,220,48]:k==="cities"?[200,220,80,160,190,210,230,48]:k==="lps"?[200,280,160,190,210,230,48]:[220,240,120,140,280,48];
- return `<div class="stt"><table style="min-width:${W.reduce((a,b)=>a+b,0)}px"><colgroup>${W.map(w=>`<col style="width:${w}px">`).join("")}</colgroup><thead><tr>${hd.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows||`<tr><td colspan="${hd.length}" class="sbe">Nothing for ${mLbl(stM())}</td></tr>`}</tbody></table></div>`}
+ const mo=v=>{let o="";for(let M=NOWM-3;M<=NOWM+11;M++)o+=`<option value="${M}" ${v===M?"selected":""}>${MN[M%12]} ${String(Math.floor(M/12)).slice(2)}</option>`;return o};
+ const mOf=i=>i.M!=null?i.M:(i.x.M!=null?i.x.M:(i.x.m!=null?i.x.m:NOWM));
+ const sorted=its.slice().sort((a,b)=>mOf(a)-mOf(b)||a.co.n.localeCompare(b.co.n)||(a.pos||0)-(b.pos||0));
+ const lk=(x,f,l,ic)=>x[f]?`<a class="tlk on" href="${esc(x[f])}" target="_blank" rel="noopener" title="Open ${l}" onclick="event.stopPropagation()">${svgI(ic)}<span>${l}</span></a>`:`<button class="tlk" title="Add ${l.toLowerCase()} link" onclick="stOpen('${x.__k}','${x.id}')">${svgI(ic)}<span>${l}</span></button>`;
+ const row=i=>{const x=i.x,id=x.id,kk=i.k;x.__k=kk;
+  const inp=(f,ph,cls)=>`<input class="tc ${cls||""}" value="${esc(x[f]||"")}" placeholder="${ph}" onchange="stCell('${kk}','${id}','${f}',this.value)">`;
+  const name=kk==="b"?inp("t","Type the topic","tt"):kk==="c"?inp("n","City","tt"):kk==="l"?inp("t","Page name","tt"):inp("site","Site (Yelp, BBB…)","tt");
+  const c=i.co.cid&&C(i.co.cid);
+  const links=kk==="t"?lk(x,"url","Listing","globe"):`${lk(x,"doc","Draft","doc")}${kk==="b"?lk(x,"img","Images","star"):""}${lk(x,"live","Live","globe")}`;
+  return `<tr class="${["live","done"].includes(i.st)?"dn":""}"><td><div class="tcl">${clLogo(c||i.co,"tsl")}<span title="${esc(i.co.n)}">${esc(i.co.n)}</span></div></td>
+   <td>${name}${kk!=="t"?`<div class="tkw">${inp("kw","+ keyword","tk")}</div>`:""}</td>
+   <td>${kk==="b"?`<select class="tc ts" onchange="stCell('b','${id}','M',this.value)">${mo(i.M)}</select>`:kk==="c"?`<span class="tpos">#${i.pos}</span>`:`<span class="s">${mLbl(mOf(i))}</span>`}</td>
+   <td><select class="tc tst st-${i.st}" onchange="stSet('${kk}','${id}',this.value)">${opt(i.st)}</select></td>
+   <td class="tlks">${links}</td><td><button class="tcb" onclick="stOpen('${kk}','${id}')" aria-label="Open">›</button></td></tr>`};
+ let body="",last=null;sorted.forEach(i=>{const m=mOf(i);if(m!==last){last=m;const n=sorted.filter(x=>mOf(x)===m).length;body+=`<tr class="tgrp"><td colspan="6">${mLbl(m)}<span>${n}</span></td></tr>`}body+=row(i)});
+ const hd=["Client",k==="blogs"?"Topic & keyword":k==="cities"?"City & keyword":k==="lps"?"Page & keyword":"Site",k==="blogs"?"Month":k==="cities"?"Order":"Month","Status","Links",""];
+ return `<div class="stt2"><table><colgroup><col style="width:190px"><col style="width:auto"><col style="width:96px"><col style="width:140px"><col style="width:${k==="blogs"?"250px":k==="cits"?"110px":"170px"}"><col style="width:40px"></colgroup><thead><tr>${hd.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${body||`<tr><td colspan="6" class="sbe">Nothing for ${mLbl(stM())}</td></tr>`}</tbody></table></div>`}
 function stFind(k,id){for(const co of BL){const a=k==="b"?co.b:k==="c"?co.cities:k==="l"?co.lp:co.cits;const x=(a||[]).find(y=>y.id===id);if(x)return [co,x]}return []}
 function stCell(k,id,f,v){const [co,x]=stFind(k,id);if(!x)return;v=String(v).trim();
  if(["doc","img","live","url"].includes(f)){if(v){const l=stLink(v);if(l===null){toast("That doesn't look like a link.");return}v=l}
