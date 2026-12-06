@@ -648,6 +648,7 @@ button.wsk{cursor:pointer}button.wsk:hover:not(:disabled){border-color:#a9bdb1}b
 .rpch .lgd.c{background:#3c4d43}
 .rpper{background:#0f1a14}.rpper button,.rpper select{color:#8fb39c}.rpper button.on,.rpper select.on{background:#00cc66;color:#05130b;box-shadow:0 0 14px rgba(0,204,102,.35)}.rpper select option{color:#000}
 .wspvb{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 8px;padding:11px 12px;border-radius:12px;border:0;background:var(--acc);color:#05130b;font:inherit;font-weight:700;font-size:14px;cursor:pointer}.wspvb svg{width:18px;height:18px}.wspvb:hover{filter:brightness(1.05)}
+.wsdt.dir table{table-layout:fixed;min-width:860px}.wsdt.dir td{padding:12px 10px}.wsdt.dir td.c,.wsdt.dir th.c{text-align:center}.wsdt.dir .wsc{min-width:0}.wsdt.dir .wsc>span:last-child{min-width:0}.wsdt.dir .wsc b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wsdt.dir .wspr{min-width:0}
 </style>
 </head>
 <body>
@@ -2169,7 +2170,6 @@ function studio0(){stEnsure();const M=stM(),its=ST.t in COLS?stItems():[];
  const rail=`<input class="wsj" list="wsjl" placeholder="Jump to a client…" onchange="stJump(this.value);this.value=''" aria-label="Jump to a client"><datalist id="wsjl">${wCos().map(co=>`<option value="${esc(co.n)}">`).join("")}</datalist>
   <div class="srg">Workspace</div><button class="sr ${ST.t==="ov"?"on":""}" onclick="stGo('ov')"><span class="sri">${svgI("grid")}</span><span class="srn">Overview</span></button>
   <button class="sr ${ST.t==="cal"?"on":""}" onclick="stGo('cal')"><span class="sri">${svgI("cal")}</span><span class="srn">Calendar</span></button>
-  <button class="sr ${ST.t==="plans"?"on":""}" onclick="stGo('plans')"><span class="sri">${svgI("doc")}</span><span class="srn">12-month plans</span></button>
   <button class="sr ${ST.t==="ap"?"on":""}" onclick="stGo('ap')"><span class="sri">${svgI("check")}</span><span class="srn">Approvals</span>${(n=>n?`<span class="src">${n}</span>`:"")(wCos().filter(c=>c.ap&&(isW()?c.ap.st==="changes":c.ap.st==="sent")).length)}</button>
   <button class="sr ${ST.t==="cl"||ST.t==="co"?"on":""}" onclick="stGo('cl')"><span class="sri">${svgI("users")}</span><span class="srn">Clients</span><span class="src">${openCl||"✓"}</span></button>
   ${ST.t==="co"&&BCO(ST.ck)?`<button class="sr sub on" onclick="stGo('co','${ST.ck}')"><span class="srn">${esc(BCO(ST.ck).n)}</span></button>`:""}
@@ -2396,11 +2396,11 @@ function stDir(M){const q=(ST.q||"").toLowerCase(),f=ST.f||"",so=ST.so||"att";
  const chip=(k,l)=>`<button class="${f===k?"on":""}" onclick="ST.f='${k}';ST.pg=0;render()">${l} <i>${cnt[k]}</i></button>`;
  const th=(k,l,c)=>`<th class="${c||""}"><button class="${so===k?"on":""}" onclick="ST.so='${k}';render()">${l}</button></th>`;
  return `<div class="stf"><input class="sts" id="wsq" placeholder="Search ${cnt[""]} clients by name or website" value="${esc(ST.q||"")}" oninput="ST.q=this.value;ST.pg=0;stDirRefresh()"><div class="wsch">${chip("","All")}${chip("open","Open work")}${chip("behind","Behind")}${chip("wait","With "+PEOPLE.web.n)}${chip("done","Done")}</div></div>
- <div class="wsdt"><table><thead><tr>${th("name","Client")}<th>Blogs</th>${th("cities","City pages")}<th>Citation</th><th>Posts</th><th>Photos</th><th title="Written, waiting for ${PEOPLE.web.n} to put live">With ${PEOPLE.web.n}</th>${th("open","Open","n")}${th("pct","Progress")}${th("att","Status")}</tr></thead>
+ <div class="wsdt dir"><table><colgroup><col style="width:32%"><col><col><col><col><col><col style="width:15%"><col style="width:13%"></colgroup><thead><tr>${th("name","Client")}<th class="c">Blogs</th>${th("cities","City page","c")}<th class="c">Citation</th><th class="c">Posts</th><th class="c">Photos</th>${th("pct","Progress")}${th("att","Status")}</tr></thead>
  <tbody>${view.map(r=>{const u=((C(r.co.cid)||{}).url||"").replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"");return `<tr tabindex="0" onclick="stGo('co','${r.co.k}')" onkeydown="if(event.key==='Enter')stGo('co','${r.co.k}')">
   <td><div class="wsc"><span class="wsav" style="background:${coCol(r.co.k)}">${esc(r.co.n.replace(/[^A-Za-z0-9 ]/g,"").split(" ").filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase())}</span><span><b>${esc(r.co.n)}</b><em>${esc(u||(r.co.own?"Our own site":"No website saved"))}</em></span></div></td>
-  <td>${stFrac(r.bD,r.bT)}${r.lateB?`<em class="wsx r">+${r.lateB} from last month</em>`:""}</td><td>${stFrac(Math.min(r.cD,r.cT),r.cT)}${r.co.cid?`<em class="wsx">${r.cLeft} in line</em>`:""}</td><td>${r.tT?(r.tD?'<span class="wsok">✓</span>':'<span class="wsf">To do</span>'):'<span class="wsf na">–</span>'}</td>
-  <td>${stFrac(r.gD,r.gT)}</td><td>${stFrac(r.pD,r.pT)}</td><td>${r.wait?`<span class="wsf">${r.wait}</span>`:'<span class="wsf na">–</span>'}</td><td class="n"><b>${r.open}</b></td><td><span class="wspr">${stBar(r.pct)}<span>${r.pct}%</span></span></td><td>${stPill(r.st)}</td></tr>`}).join("")||`<tr><td colspan="10"><div class="sle"><b>No clients match</b><span>Clear the search or pick another filter.</span></div></td></tr>`}</tbody></table></div>
+  <td class="c">${stFrac(r.bD,r.bT)}</td><td class="c">${stFrac(Math.min(r.cD,r.cT),r.cT)}</td><td class="c">${r.tT?(r.tD?'<span class="wsok">✓</span>':'<span class="wsf">To do</span>'):'<span class="wsf na">–</span>'}</td>
+  <td class="c">${stFrac(r.gD,r.gT)}</td><td class="c">${stFrac(r.pD,r.pT)}</td><td><span class="wspr">${stBar(r.pct)}<span>${r.pct}%</span></span></td><td>${r.late?`<span class="wsp r">${r.late} behind</span>`:stPill(r.st)}</td></tr>`}).join("")||`<tr><td colspan="8"><div class="sle"><b>No clients match</b><span>Clear the search or pick another filter.</span></div></td></tr>`}</tbody></table></div>
  ${pages>1?`<div class="wspg"><span>${ST.pg*per+1}–${Math.min(R.length,ST.pg*per+per)} of ${R.length}</span><button class="btn" ${ST.pg?"":"disabled"} onclick="ST.pg--;render()">Previous</button><button class="btn" ${ST.pg<pages-1?"":"disabled"} onclick="ST.pg++;render()">Next</button></div>`:`<div class="wspg"><span>${R.length} client${R.length===1?"":"s"}</span></div>`}`}
 function stDirRefresh(){const el=$("#stbody");if(!el)return render();const p=$("#wsq")?$("#wsq").selectionStart:0;el.innerHTML=stDir(stM());const i=$("#wsq");if(i){i.focus();try{i.setSelectionRange(p,p)}catch(_){}}}
 
@@ -2479,11 +2479,11 @@ function stOverview(M){const cos=wCos(),P=cos.map(co=>({co,p:planStats(co),r:stS
  const rows=P.filter(x=>x.co.per||x.co.cid).sort((a,b)=>(a.p.thru-b.p.thru)||a.co.n.localeCompare(b.co.n));
  return `<div class="wskr">
   <div class="wsk dark"><span>${mLbl(M)} progress</span><b>${pct}%</b><em>${done} of ${tot} deliverables done</em><i style="width:${pct}%"></i></div>
-  ${kpi("Planned 12 months",`${full} / ${blog.length}`,"Clients with every blog topic set","stGo('plans')")}
+  ${kpi("Planned 12 months",`${full} / ${blog.length}`,"Clients with every blog topic set","")}
   ${kpi(isW()?"Waiting on Alex":"Plans to approve",waitAp,isW()?"Plans you sent for approval":"Masum sent these for your OK","stGo('ap')",waitAp&&!isW()?"r":"")}
   ${kpi("Changes asked",chg,"Plans sent back with notes",chg?"stGo('ap')":"",chg?"r":"")}
   ${kpi("Behind",sum("late"),"Not written from earlier months",sum("late")?"ST.f='behind';stGo('cl')":"",sum("late")?"r":"")}</div>
- <div class="wsg2"><div class="wsp1"><div class="wsph"><h3>How far ahead each client is planned</h3><button class="lnk" onclick="stGo('plans')">All plans</button></div>
+ <div class="wsg2"><div class="wsp1"><div class="wsph"><h3>How far ahead each client is planned</h3><button class="lnk" onclick="stGo('cl')">All clients</button></div>
   <div class="wstb">${rows.slice(0,12).map(x=>{const n=x.p.thru<NOWM?0:x.p.thru-NOWM+1,ap=x.p.ap;return `<button class="wsar pl" onclick="stGo('co','${x.co.k}');ST.tab='plan';render()"><span class="tdot" style="background:${coCol(x.co.k)}"></span><span class="wsan"><b>${esc(x.co.n)}</b><em>${x.co.per?(x.p.thru<NOWM?"Not planned yet":`Planned through ${mo(x)}`)+` · ${x.p.topics} of ${x.p.slots} topics`:"City pages only"}${x.co.cid?` · ${x.p.citiesLeft} cit${x.p.citiesLeft===1?"y":"ies"} in line`:""}</em></span><span class="plm">${Array.from({length:PLAN_N},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</span>${ap&&ap.st==="sent"?'<span class="wsp w">With Alex</span>':ap&&ap.st==="changes"?'<span class="wsp r">Changes</span>':ap&&ap.st==="ok"?'<span class="wsp g">Approved</span>':'<span class="wsp n">Not sent</span>'}</button>`}).join("")}</div></div>
  <div class="wsp1"><div class="wsph"><h3>Needs you this month</h3><button class="lnk" onclick="stGo('cal')">Calendar</button></div>
   ${P.filter(x=>x.r.st!=="done").sort((a,b)=>b.r.late-a.r.late||a.r.pct-b.r.pct).slice(0,8).map(x=>`<button class="wsty" onclick="stGo('co','${x.co.k}')"><span>${esc(x.co.n)}</span><b>${x.r.done} / ${x.r.tot}</b>${stBar(x.r.pct)}</button>`).join("")||'<div class="wse">Everything is done for this month.</div>'}
