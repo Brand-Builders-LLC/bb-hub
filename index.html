@@ -1416,6 +1416,21 @@ header{background:#000!important;box-shadow:0 1px 0 rgba(255,255,255,.06)!import
 .stcw>.wsph h3,.wsph h3{color:inherit}
 }
 @media(min-width:701px){.ttf button.on{background:#121212!important;border-color:#121212!important;color:#fff!important}.tti.on{background:#e8f8ee!important}.tttop .btn.p{background:#1DB954!important;border-color:#1DB954!important;color:#121212!important}}
+
+/* a little more Brand Builders green */
+.ox.pos b{color:#1DB954!important}
+@media(min-width:701px){
+#app>h2,#app h2:not(.card h2):not(.clcard h2){display:flex;align-items:center;gap:10px}
+#app>h2::before{content:"";width:4px;height:18px;border-radius:3px;background:#1DB954;flex:none}
+.hubs>*:hover,.clc:hover,.stcc:hover,.ldc:hover,.rc:hover{border-color:#1DB954!important;box-shadow:0 0 0 1px #1DB954,0 10px 24px rgba(0,0,0,.25)!important}
+.pgtop h1::after,.cltop h1::after,.sth h1::after{content:"";display:block;width:36px;height:4px;border-radius:3px;background:#1DB954;margin-top:6px}
+.oh{border-top:4px solid #1DB954!important}
+}
+.otr b{color:#121212}.otm:hover .otr b{color:#1DB954}
+.phero{border-top:3px solid #1DB954}
+.phsec b::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#1DB954;margin-left:6px;vertical-align:4px}
+.phub .pnum:not(.red){color:#121212}
+.phello .ptitle .hname{color:#1DB954!important}
 </style>
 </head>
 <body>
@@ -1915,7 +1930,7 @@ function home(){if(role==="masuum"&&!ISPH())return masumHome();if(role==="masuum
    <div class="ohl"><div class="ohk">${new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})} · Brand Builders</div>
     <h1>${g}, <span>Alex</span></h1>
     ${top?`<div class="ohd"><span class="ohdv">Dave</span>${esc(top)}</div>`:""}
-    <div class="oxs">${stat(`${qm} revenue`,qv(HQ.rev),"QuickBooks")}${stat(`${qm} profit`,qv(HQ.prof),"QuickBooks",pf!=null&&pf<0?"neg":"")}${stat("Paying clients",paying.length)}${stat("Leads this week",wk)}</div></div>
+    <div class="oxs">${stat(`${qm} revenue`,qv(HQ.rev),"QuickBooks","pos")}${stat(`${qm} profit`,qv(HQ.prof),"QuickBooks",pf!=null&&pf<0?"neg":"")}${stat("Paying clients",paying.length)}${stat("Leads this week",wk)}</div></div>
    <div class="oht">${T6.map(([ic,l,on,n,c])=>`<button onclick="${on}"><span class="oti">${svgI(ic)}</span><b>${l}</b>${n?`<i class="${c}">${n>99?"99+":n}</i>`:""}</button>`).join("")}</div></div>
    <div class="ohteam"><div class="ohth">Team this month</div><div class="otg">${team}</div></div></section>`;
   if(innerWidth>700)return hero+`<h2 style="margin-top:26px">Everything</h2>
