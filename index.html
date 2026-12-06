@@ -782,6 +782,8 @@ header #role{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,2
 .stt2 .tpos{font-weight:700;color:var(--mut)}
 .tlks{white-space:nowrap}.tlk{display:inline-flex;align-items:center;gap:5px;border:1px dashed #c9d5ce;background:#fff;color:var(--mut);border-radius:8px;padding:4px 8px;margin-right:4px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;text-decoration:none}.tlk svg{width:13px;height:13px}.tlk.on{border:1px solid #b8d9c6;background:var(--grns);color:var(--grn)}.tlk:hover{border-color:var(--acc)}
 @media(max-width:900px){.stt2 colgroup col:nth-child(5){width:44px!important}.tlk span{display:none}.tlk{padding:5px}}
+.clh{min-height:46px;align-items:center}.clh .grow b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}.clh .grow{min-width:0}.clc .cldv{flex:1}.clc{min-height:100%}.clstats>div{height:74px;box-sizing:border-box}.cldvg .na span,.cldvg .na b{color:#b3bdb7}.cldvg .na i{background:#eef1ef}
+.stch{min-height:46px}.stch .grow b{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}.stcc .cldv{flex:1}.stcc{height:100%}
 .rphero{display:flex;justify-content:space-between;align-items:stretch;gap:24px;flex-wrap:wrap;background:#0f1a14;border-radius:22px;padding:26px 28px;margin-bottom:14px;color:#e8f3ec;position:relative;overflow:hidden;box-shadow:0 14px 40px rgba(10,30,20,.2)}
 .rphero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 220px at 12% 0%,rgba(0,204,102,.22),transparent 70%),linear-gradient(rgba(0,204,102,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,204,102,.06) 1px,transparent 1px);background-size:auto,24px 24px,24px 24px;pointer-events:none}
 .rphero>*{position:relative}.rph-l{display:flex;flex-direction:column;justify-content:center;min-width:260px}
@@ -1463,8 +1465,8 @@ function clDeliv(c){const items=S.work.filter(w=>w.cid===c.id),co=blogOf(c.id),G
  items.forEach(w=>{const k=kind(w.t),q=+((w.t.match(/\((\d+)\)/)||[])[1]||1);G[k]=G[k]||{d:0,t:0,late:0};G[k].t+=q;if(w.done)G[k].d+=q;else if(isOver(w))G[k].late++});
  if(co){const gd=((co.gp||{})[NOWM]||[]).length,pd=(((co.ph||{})[NOWM])||{}).n||0;if(G["Google posts"])G["Google posts"].d=Math.max(G["Google posts"].d,Math.min(gd,G["Google posts"].t));if(G["Photos"])G["Photos"].d=Math.max(G["Photos"].d,Math.min(pd,G["Photos"].t))}
  return order.filter(k=>G[k]).map(k=>({l:k,...G[k]}))}
-function clDelivHtml(c){const D=clDeliv(c);if(!D.length)return "";const T=D.reduce((s,x)=>s+x.t,0),Dn=D.reduce((s,x)=>s+x.d,0);
- return `<div class="cldv"><div class="cldvh"><span>${MN[CURM]} deliverables</span><b>${Dn} of ${T} done</b></div><div class="cldvg">${D.map(x=>`<div class="${x.d>=x.t?"ok":x.late?"late":""}"><span>${x.l}</span><b>${x.d}/${x.t}</b><i><em style="width:${x.t?x.d/x.t*100:0}%"></em></i></div>`).join("")}</div></div>`}
+function clDelivHtml(c){const D0=clDeliv(c);if(!D0.length)return "";const ALL=[];S.clients.filter(x=>x.kind==="live").forEach(x=>clDeliv(x).forEach(d=>{if(!ALL.includes(d.l))ALL.push(d.l)}));const ord=["Blogs","City pages","Google posts","Photos","Citations","Backlinks","Ads check","Report","Site check","Other"];ALL.sort((a,b)=>ord.indexOf(a)-ord.indexOf(b));const D=ALL.map(l=>D0.find(x=>x.l===l)||{l,d:0,t:0,na:1});const T=D.reduce((s,x)=>s+x.t,0),Dn=D.reduce((s,x)=>s+x.d,0);
+ return `<div class="cldv"><div class="cldvh"><span>${MN[CURM]} deliverables</span><b>${Dn} of ${T} done</b></div><div class="cldvg">${D.map(x=>x.na?`<div class="na"><span>${x.l}</span><b>–</b><i></i></div>`:`<div class="${x.d>=x.t?"ok":x.late?"late":""}"><span>${x.l}</span><b>${x.d}/${x.t}</b><i><em style="width:${x.t?x.d/x.t*100:0}%"></em></i></div>`).join("")}</div></div>`}
 function clCard(c){const h=HOF(c.id),d=(h&&h.data)||{},items=S.work.filter(w=>w.cid===c.id),dn=items.filter(w=>w.done).length,W=clWatch(c),red=W.filter(w=>w[0]==="red").length,yel=W.filter(w=>w[0]!=="red").length;
  const kind=c.kind==="onboarding"?"Onboarding":c.kind==="sponsored"?"Sponsored":c.kind==="siteonly"?"Site only":((PK[c.pkg]||{}).n||c.plan||"Live");
  const ct=clContact(c),loc=clLoc(c);
@@ -2902,7 +2904,7 @@ function itemDue(k,x,M,i){if(x.due)return x.due;const d=dueDay(k,i||0),y=Math.fl
 function stDeliv(co,M){const R=[],b=(co.b||[]).filter(x=>x.yr!=null&&bWhen(x)===M);
  if(b.length)R.push(["Blogs",b.filter(x=>x.st==="appr"||x.st==="live").length,b.length]);
  const cp=(typeof cityPlan==="function"?cityPlan(co)[M]:null)||[];if(cp.length)R.push(["City pages",cp.filter(x=>x.st==="written"||x.st==="live").length,cp.length]);
- if(co.cid){const g=pkN(co,/google business/i,4),p=pkN(co,/photos/i,4),gd=((co.gp||{})[M]||[]).length,pd=(((co.ph||{})[M])||{}).n||0;if(g)R.push(["Google posts",Math.min(gd,g),g]);if(p)R.push(["Photos",Math.min(pd,p),p])}
+ if(co.cid){const g=pkN(co,/google business/i,0),p=pkN(co,/photos/i,0),gd=((co.gp||{})[M]||[]).length,pd=(((co.ph||{})[M])||{}).n||0;if(g)R.push(["Google posts",Math.min(gd,g),g]);if(p)R.push(["Photos",Math.min(pd,p),p])}
  const ct=(co.cits||[]).filter(x=>x.M===M);if(ct.length)R.push(["Citations",ct.filter(x=>x.st==="done").length,ct.length]);
  const lp=(co.lp||[]).filter(x=>x.m===M);if(lp.length)R.push(["Landing pages",lp.filter(x=>x.st==="written"||x.st==="live").length,lp.length]);
  return R}
@@ -2964,9 +2966,9 @@ function calItems(M,k){const out=[];(k?[BCO(k)]:wCos()).forEach(co=>{if(!co)retu
  (cityPlan(co)[M]||[]).forEach(c=>out.push({co,k:"c",x:c,d:itemDue("c",c,M),t:"City page: "+c.n,s:c.st==="live"?["Live","g"]:c.st==="written"?["Written","n"]:["To write","a"]}));
  (co.lp||[]).filter(x=>x.m===M||(x.st==="todo"&&M===NOWM)).forEach(x=>out.push({co,k:"l",x,d:itemDue("l",x,M),t:"Landing page: "+(x.t||""),s:x.st==="live"?["Live","g"]:x.st==="written"?["Written","n"]:["To write","a"]}));
  (co.cits||[]).filter(x=>x.M===M).forEach(x=>out.push({co,k:"t",x,d:itemDue("t",x,M),t:"Citation"+(x.site?": "+x.site:""),s:x.st==="done"?["Done","g"]:["To do","a"]}));
- if(co.cid){const g=pkN(co,/google business/i,4),p=pkN(co,/photos/i,4),gd=((co.gp||{})[M]||[]).length,pd=(((co.ph||{})[M])||{}).n||0;
-  out.push({co,k:"g",x:{},d:itemDue("g",{},M),t:`Google posts ${Math.min(gd,g)}/${g}`,s:gd>=g?["Done","g"]:["To do","a"]});
-  out.push({co,k:"p",x:{},d:itemDue("p",{},M),t:`Library photos ${Math.min(pd,p)}/${p}`,s:pd>=p?["Done","g"]:["To do","a"]})}});return out}
+ if(co.cid){const g=C(co.cid)?pkN(co,/google business/i,C(co.cid).over&&C(co.cid).over.gbp===0?0:4):0,p=C(co.cid)?pkN(co,/photos/i,C(co.cid).over&&C(co.cid).over.photos===0?0:4):0,gd=((co.gp||{})[M]||[]).length,pd=(((co.ph||{})[M])||{}).n||0;
+  if(g)out.push({co,k:"g",x:{},d:itemDue("g",{},M),t:`Google posts ${Math.min(gd,g)}/${g}`,s:gd>=g?["Done","g"]:["To do","a"]});
+  if(p)out.push({co,k:"p",x:{},d:itemDue("p",{},M),t:`Library photos ${Math.min(pd,p)}/${p}`,s:pd>=p?["Done","g"]:["To do","a"]})}});return out}
 function stCal(M){const today=new Date();today.setHours(12,0,0,0);const tISO=isoD(today);
  const K=ST.calk||"",TY=ST.calt||"all";
  const typ={b:"Blog",c:"City page",l:"Landing page",t:"Citation",g:"Google posts",p:"Photos"};
