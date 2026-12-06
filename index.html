@@ -1538,6 +1538,20 @@ header{padding-left:max(24px,calc((100vw - 1880px)/2 + 24px))!important;padding-
 .lxempty{padding:40px 20px;text-align:center;color:#888}
 @media(min-width:701px){.nuc{background:#fff!important;color:#121212!important;border:0!important;border-left:5px solid #1DB954!important}.nuc .nuh .grow span{color:#666!important}.nus>div{background:#f4f4f4!important}.nus span{color:#666!important}.nus .g b{color:#14833b!important}}
 @media(max-width:1400px){.lxgrid{grid-template-columns:1fr}.lxside{position:static}.lxhead,.lxrow{grid-template-columns:40px minmax(0,2fr) minmax(0,1fr) 90px minmax(0,1.2fr) 110px}.lxa,.lxhead span:nth-child(5){display:none}}
+/* clients: one top block */
+.clqw{display:flex;align-items:center;gap:8px;flex:1;min-width:220px;position:relative}
+.clqw svg{position:absolute;left:13px;width:18px;height:18px;stroke:#121212;pointer-events:none}
+@media(min-width:701px){
+.cltop .clbar{flex:1 0 100%;margin:4px 0 4px!important;padding-top:12px;border-top:1px solid #ececec;gap:12px}
+.cltop .clq{width:100%;background:#fff!important;border:1.5px solid #cfcfcf!important;color:#121212!important;font-size:15px!important;padding:11px 14px 11px 40px!important;border-radius:12px}
+.cltop .clq::placeholder{color:#555}
+.cltop .clq:focus{outline:none;border-color:#1DB954!important;box-shadow:0 0 0 3px rgba(29,185,84,.2)}
+.cltop .clbar .clf{background:#f1f1f1!important;border-radius:12px;padding:4px}
+.cltop .clf button{color:#121212!important;font-weight:700!important;font-size:14px!important;padding:8px 14px!important}
+.cltop .clf button:hover{background:#e4e4e4}
+.cltop .clf button.on{background:#121212!important;color:#fff!important;box-shadow:inset 0 -3px 0 #1DB954}
+.cltop .clsum span{color:#444!important;font-weight:600}
+}
 </style>
 </head>
 <body>
@@ -2286,8 +2300,8 @@ function clients(){if(innerWidth<=700){clEnsureH();if(filt!=="all"){CL.pf=filt==
  const mrr=live.reduce((s,c)=>s+(+(S.costs[c.id]||{}).fee||0),0);
  const L=(RPT.health||[]).reduce((s,h)=>s+((h.data&&h.data.leads&&h.data.leads.now)||0),0);
  return `<div class="cltop"><div class="cltoph"><!--BACK--><h1>Clients</h1></div>
- <div class="clsum"><div><b>${live.length}</b><span>Live</span></div><div><b>${onb.length}</b><span>Onboarding</span></div><div class="${natt?"w":""}"><b>${natt}</b><span>Need attention</span></div><div><b>${L.toLocaleString()}</b><span>Real leads, last 28 days</span></div>${role==="owner"?`<div><b>${money(mrr)}</b><span>Monthly fees</span></div>`:""}</div></div>
- <div class="clbar"><input class="clq" placeholder="Search clients" value="${esc(CL.q)}" oninput="CL.q=this.value;clRefresh()"><div class="clf">${F.map(([k,l])=>`<button class="${CL.f===k?"on":""}" onclick="CL.f='${k}';render()">${l}</button>`).join("")}</div></div>
+ <div class="clsum"><div><b>${live.length}</b><span>Live</span></div><div><b>${onb.length}</b><span>Onboarding</span></div><div class="${natt?"w":""}"><b>${natt}</b><span>Need attention</span></div><div><b>${L.toLocaleString()}</b><span>Real leads, last 28 days</span></div>${role==="owner"?`<div><b>${money(mrr)}</b><span>Monthly fees</span></div>`:""}</div>
+ <div class="clbar"><label class="clqw">${svgI("search")}<input class="clq" placeholder="Search clients by name, contact or city" value="${esc(CL.q)}" oninput="CL.q=this.value;clRefresh()"></label><div class="clf">${F.map(([k,l])=>`<button class="${CL.f===k?"on":""}" onclick="CL.f='${k}';render()">${l}</button>`).join("")}</div></div></div>
  <div class="clgrid" id="clgrid">${list.map(clCard).join("")||'<div class="empty">No clients match.</div>'}${!q&&CL.f==="all"?clMixCard():""}</div>`}
 function clRefresh(){const g=document.getElementById("clgrid");if(!g)return;const html=clients();const t=document.createElement("div");t.innerHTML=html;const n=t.querySelector("#clgrid");if(n)g.innerHTML=n.innerHTML}
 function clDeliv(c){const items=S.work.filter(w=>w.cid===c.id),co=blogOf(c.id),G={},order=["Blogs","City pages","Google posts","Photos","Citations","Backlinks","Ads check","Report","Site check","Other"];
