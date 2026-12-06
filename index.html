@@ -649,6 +649,7 @@ button.wsk{cursor:pointer}button.wsk:hover:not(:disabled){border-color:#a9bdb1}b
 .rpper{background:#0f1a14}.rpper button,.rpper select{color:#8fb39c}.rpper button.on,.rpper select.on{background:#00cc66;color:#05130b;box-shadow:0 0 14px rgba(0,204,102,.35)}.rpper select option{color:#000}
 .wspvb{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 8px;padding:11px 12px;border-radius:12px;border:0;background:var(--acc);color:#05130b;font:inherit;font-weight:700;font-size:14px;cursor:pointer}.wspvb svg{width:18px;height:18px}.wspvb:hover{filter:brightness(1.05)}
 .wsdt.dir table{table-layout:fixed;min-width:860px}.wsdt.dir td{padding:12px 10px}.wsdt.dir td.c,.wsdt.dir th.c{text-align:center}.wsdt.dir .wsc{min-width:0}.wsdt.dir .wsc>span:last-child{min-width:0}.wsdt.dir .wsc b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wsdt.dir .wspr{min-width:0}
+.brdet summary{cursor:pointer;padding:10px 16px;font-size:14px;color:var(--grn);font-weight:600}.brdet .brsrc div{align-items:flex-start}.brdet .brsrc span{flex:none;max-width:40%}
 </style>
 </head>
 <body>
@@ -2555,6 +2556,9 @@ function plBrief(co){const b=co.brief,c=C(co.cid)||{},A=(c.pk&&c.pk.ans)||{},for
   <div><span>Local blog intake</span><b class="${forms.includes("blog")?"ok":""}">${forms.includes("blog")?"Filled in":"Not filled in yet"}</b></div>
   <div><span>City list</span><b>${(co.cities||[]).length} cities</b></div><div><span>Notes from Alex</span><b>${(co.notes||[]).length}</b></div>
   <div><span>Website</span><b>${c.url?`<a href="${esc(/^http/.test(c.url)?c.url:"https://"+c.url)}" target="_blank" rel="noopener">${esc(c.url.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""))}</a>`:"–"}</b></div></div></div>
+  ${co.intake?(()=>{const A=co.intake.answers||{},nap=["Advertised Company Name","Business Address","Company Phone","Company Email","Office Hours","Current Website URL","Storefront","Locations"],rest=Object.keys(A).filter(k=>!nap.includes(k));const row=k=>`<div><span>${esc(k)}</span><b style="white-space:pre-line;text-align:right;font-weight:500">${esc(A[k]).replace(/(https?:\/\/\S+)/g,'<a href="$1" target="_blank" rel="noopener">link</a>')}</b></div>`;
+   return `<div class="slg"><div class="slh"><b>Business details for citations</b></div><div class="brsrc">${nap.filter(k=>A[k]).map(row).join("")}</div><div class="s" style="padding:0 16px 12px;white-space:normal">Use these exactly the same on every listing.${A.Storefront?" No storefront: list as a service-area business and hide the address.":""}</div></div>
+   <div class="slg"><div class="slh"><b>Onboarding answers</b><span class="sln">${rest.length}</span></div><details class="brdet"><summary>Show all answers</summary><div class="brsrc">${rest.map(row).join("")}</div></details></div>`})():""}
   <div class="slg"><div class="slh"><b>My working notes</b></div><textarea class="wsta" rows="8" placeholder="Brand voice, words to avoid, photos to use…" onchange="BCO('${co.k}').mnote=this.value;toast('Notes saved.')">${esc(co.mnote||"")}</textarea></div></div></div>`}
 
 // ---------- Idea bank: blog ideas, city list, landing pages ----------
