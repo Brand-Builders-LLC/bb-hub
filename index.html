@@ -914,6 +914,9 @@ header #role{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,2
 .hsub b{color:var(--grn)}
 .mhp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:16px}.mhp button{text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;cursor:pointer}.mhp span{display:block;font-size:12px;color:var(--mut)}.mhp b{font-size:20px}.mhp b em{font-style:normal;font-size:12.5px;color:var(--mut);font-weight:600}
 .hubn{font-size:26px}
+.mhw{display:flex;align-items:center;gap:18px;width:100%;margin-top:18px;background:#0f1a14;color:#fff;border:0;border-radius:20px;padding:22px 26px;text-align:left;font:inherit;cursor:pointer;box-shadow:0 10px 30px rgba(10,30,20,.18);transition:transform .15s}.mhw:hover{transform:translateY(-2px)}
+.mhwi{width:56px;height:56px;border-radius:16px;background:#00cc66;color:#05130b;display:flex;align-items:center;justify-content:center;flex:none}.mhwi svg{width:28px;height:28px}
+.mhw b{display:block;font-size:22px}.mhw em{display:block;font-style:normal;color:#b9cdc1;font-size:14.5px;margin-top:4px;max-width:640px}.mhwb{flex:none;background:#00cc66;color:#05130b;font-weight:800;border-radius:999px;padding:12px 24px;font-size:16px}
 </style>
 </head>
 <body>
@@ -2718,14 +2721,15 @@ function masumHome(){stEnsure();const M=stM(),R=wCos().map(co=>stSum(co,M)),S2=k
  const go2=(t)=>`go('studio');ST.t='${t}';render()`;
  const prog=`<div class="mhp">${T.map(([k,l,ic,d,t])=>`<button onclick="${go2(k)}"><span>${l}</span><b>${d}<em> of ${t}</em></b><div class="wstb"><i style="width:${t?Math.round(d/t*100):100}%"></i></div></button>`).join("")}</div>`;
  const head=headCard({kick:"Content studio",title:`${g}, Masum`,sub:`${MN[M%12]}: ${done} of ${tot} pieces done across ${wCos().length} clients.${late?` ${late} from earlier months still open.`:""}`,
-  acts:[["Open planner","grid",go2("ov"),1],["Due dates","cal",go2("cal")],["Client photos","star",go2("photos")],["Team chat","text","tab('chat')"]],extra:prog,
+  acts:[["My workspace","grid",go2("ov"),1],["Due dates","cal",go2("cal")],["Client photos","star",go2("photos")],["Team chat","text","tab('chat')"]],extra:prog,
   tiles:[["check","Behind",behind?`${behind} client${behind>1?"s":""} behind`:"Nobody behind","go('studio');ST.t='cl';ST.f='behind';render()",behind?"r":""],["cal","Due this week","See what's due next",go2("cal")],["users","Clients",`${wCos().length} clients`,go2("cl")],
    ["globe","With Cody",wait?`${wait} waiting to go live`:"Nothing waiting",go2("cl")],["star","Approvals","Topics waiting on Alex",go2("ap")],["note","How it works","Your guide to the planner","go('studio');setTimeout(()=>stGuide&&stGuide(),60)"]]});
  const H=(k,ic,n,sub,cnt,ex)=>`<button class="hub" onclick="${go2(k)}"><div class="row" style="justify-content:space-between;width:100%"><div class="ic">${svgI(ic)}</div>${cnt!=null?`<b class="hubn">${cnt}</b>`:""}</div><div class="t" style="margin-top:10px">${n}</div><div class="s" style="white-space:normal">${sub}</div>${ex?`<div class="s" style="margin-top:auto;padding-top:10px">${ex}</div>`:""}</button>`;
  const hubs=[H("blogs","pen","Blogs","Topics, writing and what's live",S2("bT")-S2("bD"),`<b>${S2("bD")}</b> of ${S2("bT")} done this month`),H("cities","pin","City pages","Built in each client's order",S2("cT")-R.reduce((a,r)=>a+Math.min(r.cD,r.cT),0),`${S2("cLeft")} cities waiting in lists`),H("lps","globe","Landing pages","Services, products and promos",lps,""),
   H("cits","check","Citations","One a month per blog client",S2("tT")-S2("tD"),""),H("gbp","flag","Google posts","Log each post with its link and photo",S2("gT")-S2("gD"),""),H("photos","star","Client photos","Every client's job photos",null,"Download what you need"),
   H("cal","cal","Due dates","What's due and when",late||null,late?`<b>${late}</b> overdue`:"Nothing overdue"),H("cl","users","Clients","Each client's workspace and 12-month plan",wCos().length,""),H("ap","check","Approvals","Topics sent to Alex",null,"")].join("");
- return head+`<h2 style="margin-top:22px">Everything</h2><div class="hubs wide">${hubs}</div>`}
+ const ws=`<button class="mhw" onclick="${go2("ov")}"><span class="mhwi">${svgI("grid")}</span><span class="grow"><b>Open my workspace</b><em>Where the work happens: every client, every blog, city page, citation and post, due dates and approvals, all in one place.</em></span><span class="mhwb">Open →</span></button>`;
+ return head+ws+`<h2 style="margin-top:22px">Jump straight to</h2><div class="hubs wide">${hubs}</div>`}
 // ===== STUDIO START =====
 // ===================== CONTENT STUDIO =====================
 // Masum's workspace (and anyone's): blogs, city pages, landing pages, citations, Google posts, photos.
