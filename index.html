@@ -636,6 +636,17 @@ button.wsk{cursor:pointer}button.wsk:hover:not(:disabled){border-color:#a9bdb1}b
 .yadd{align-self:flex-start;border:1px dashed #c3cfc8;background:none;border-radius:7px;width:28px;height:24px;color:var(--mut);cursor:pointer;font-size:15px;line-height:1}.yna{font-size:13px;color:#b7c2bb}.yct{font-size:13px;color:var(--mut)}
 .dchk{display:flex;gap:8px;align-items:center;font-size:14px;margin:4px 0 10px}
 @media(max-width:1099px){.calw,.brw{grid-template-columns:1fr}.cside{position:static;max-height:none}}
+.rptr{background:#0f1a14;border-radius:18px;padding:12px;gap:8px;box-shadow:0 10px 30px rgba(10,30,20,.18);position:relative;overflow:hidden}
+.rptr::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(0,204,102,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,204,102,.07) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.rpt{background:rgba(255,255,255,.04);border:1px solid rgba(0,204,102,.16);color:#e8f3ec;position:relative}button.rpt:hover{border-color:rgba(0,204,102,.55);background:rgba(0,204,102,.06)}
+.rpt span{color:#8fb39c;font-size:12px;letter-spacing:.02em}.rpt b{color:#fff;font-variant-numeric:tabular-nums;font-size:24px}.rpt em{color:#7f9a89}
+.rpt b[style*="--grn"]{color:#2ee887!important;text-shadow:0 0 18px rgba(46,232,135,.35)}.rpt b[style*="--red"]{color:#ff7a62!important}.rpt b[style*="--amb"]{color:#ffc15c!important}
+.rpch{background:#0f1a14;border-color:#0f1a14;color:#e8f3ec}.rpch h3{color:#fff}.rpch .s{color:#8fb39c}
+.rpch .rpbars{background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:100% 36px}
+.rpb:hover{background:rgba(255,255,255,.05)}.rpbm{color:#8fb39c}.rpbb .a{background:linear-gradient(#3cf29a,#00a855);box-shadow:0 0 12px rgba(0,204,102,.35)}.rpbb .c{background:#3c4d43}
+.rpb .rpbp[style*="--grn"]{color:#2ee887!important}.rpb .rpbp[style*="--red"]{color:#ff7a62!important}
+.rpch .lgd.c{background:#3c4d43}
+.rpper{background:#0f1a14}.rpper button,.rpper select{color:#8fb39c}.rpper button.on,.rpper select.on{background:#00cc66;color:#05130b;box-shadow:0 0 14px rgba(0,204,102,.35)}.rpper select option{color:#000}
 </style>
 </head>
 <body>
@@ -1097,11 +1108,10 @@ function home(){if(role==="masuum")return studio();if(ISPH())return phoneHome();
     can.leads()&&hub("cal","Calls","Discovery calls booked","go('calls')",S.calls.length,0,nextCall?`Next: <b>${fmtD(nextCall.day).split(",")[0]} ${nextCall.time}</b>`:""),
     hub("clients","Clients","Live and sponsored","filt='all';tab('clients')",lv+sp,0,`${lv} paying · ${sp} sponsored`),
     hub("onb","Onboarding","New clients getting set up","filt='onboarding';tab('clients')",ob.length,0,ob[0]?`<b>${esc(ob[0].n)}</b>`:""),
-    hub("report","Reports","Client health & business","stack=[{v:'reports'}];render()",null,0,`Updated by Dave daily`),
+    hub("report","Reports","Client health, business, cost & profit","stack=[{v:'reports'}];render()",null,0,`Updated by Dave daily`),
     can.leads()&&hub("msg","Messages","Texts, calls and voicemails","go('msgs')",null,0,`<b>${unreadTotal()}</b> unread`),
     hub("blog","Content studio","Blogs, city pages, citations and posts","go('studio')",null,0,""),
     hub("chat","Team","Chat and notes","tab('chat')",null,0,(S.chat.length?`Last: <b>${(PEOPLE[S.chat[S.chat.length-1].who]||{n:""}).n}</b>`:"No messages yet")),
-    can.costs()&&hub("money","Costs & profit","Only you see this","go('costs')",null,0,`Profit: <b style="color:var(--grn)">${money(t.p)}</b> / mo`),
     false
   ].filter(Boolean);
   const ord=hubOrder(),kOf=h=>(h.match(/data-k="([^"]+)"/)||[])[1]||"";tiles.sort((a,b)=>{const ia=ord.indexOf(kOf(a)),ib=ord.indexOf(kOf(b));return (ia<0?99:ia)-(ib<0?99:ib)});
@@ -1984,8 +1994,8 @@ function rptMasum(R){const y=RPT.biz.y,ms=[];for(let i=R.a;i<=R.b;i++)ms.push(y*
 
 function reports(){
  const own=role==="owner";if(!own)RPT.tab="health";
- const tabs=own?`<div class="seg" style="display:inline-flex;background:#eef1ef;border-radius:12px;padding:4px;margin:4px 0 16px">${[["health","Client health"],["biz","Business"]].map(([k,l])=>`<button onclick="RPT.tab='${k}';render()" style="border:0;font:inherit;font-weight:700;padding:9px 18px;border-radius:9px;cursor:pointer;background:${RPT.tab===k?"#fff":"transparent"};color:${RPT.tab===k?"var(--ink)":"var(--mut)"};box-shadow:${RPT.tab===k?"0 1px 3px rgba(0,0,0,.08)":"none"}">${l}</button>`).join("")}</div>`:"";
- return `<h1>Reports</h1>${tabs}`+(RPT.tab==="biz"?rptBiz():rptHealth())}
+ const tabs=own?`<div class="seg" style="display:inline-flex;background:#eef1ef;border-radius:12px;padding:4px;margin:4px 0 16px">${[["health","Client health"],["biz","Business"],["cp","Cost & profit"]].map(([k,l])=>`<button onclick="RPT.tab='${k}';render()" style="border:0;font:inherit;font-weight:700;padding:9px 18px;border-radius:9px;cursor:pointer;background:${RPT.tab===k?"#fff":"transparent"};color:${RPT.tab===k?"var(--ink)":"var(--mut)"};box-shadow:${RPT.tab===k?"0 1px 3px rgba(0,0,0,.08)":"none"}">${l}</button>`).join("")}</div>`:"";
+ return `<h1>Reports</h1>${tabs}`+(RPT.tab==="biz"?rptBiz():RPT.tab==="cp"?costs().replace('<h1>Costs & profit</h1>',''):rptHealth())}
 function rptHealth(){if(!RPT.health){rptLoadHealth();return `<div class="card"><div class="s">Loading client health…</div></div>`}
  const H=RPT.health,rank={red:0,yellow:1,green:2,none:3},col={red:"var(--red)",yellow:"var(--amb)",green:"var(--grn)",none:"#9aa59f"},lbl={red:"Needs attention",yellow:"Watch",green:"Healthy",none:"No data yet"};
  const sorted=[...H].sort((a,b)=>(rank[a.status]??3)-(rank[b.status]??3)||String(a.name).localeCompare(b.name));
