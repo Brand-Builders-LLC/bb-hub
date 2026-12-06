@@ -510,6 +510,9 @@ a.btn{color:var(--ink);text-decoration:none;display:inline-flex;align-items:cent
 .cesh h2{margin:0}.cin{display:block;margin-top:14px}.cin span{display:block;font-size:13.5px;font-weight:650;margin-bottom:6px}
 .cin div{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:#fff}.cin em{font-style:normal;color:var(--mut);font-size:17px}
 .cin input{border:0!important;outline:0;font:inherit;font-size:18px;padding:13px 8px!important;width:100%;background:none;box-shadow:none!important}
+
+body{background:var(--bg) url(/bg-waves.svg) no-repeat right top/max(1400px,100vw) auto fixed}
+body.cv{background-image:none}
 </style>
 </head>
 <body>
@@ -971,7 +974,7 @@ function home(){if(role==="masuum")return studio();if(ISPH())return phoneHome();
     can.leads()&&hub("cal","Calls","Discovery calls booked","go('calls')",S.calls.length,0,nextCall?`Next: <b>${fmtD(nextCall.day).split(",")[0]} ${nextCall.time}</b>`:""),
     hub("clients","Clients","Live and sponsored","filt='all';tab('clients')",lv+sp,0,`${lv} paying · ${sp} sponsored`),
     hub("onb","Onboarding","New clients getting set up","filt='onboarding';tab('clients')",ob.length,0,ob[0]?`<b>${esc(ob[0].n)}</b>`:""),
-    hub("report","Reports","Monthly client reports","toast('Reports: AgencyAnalytics numbers + Dave's summary, sent on the 3rd')",null,0,`Next send: <b>Dec 3</b>`),
+    hub("report","Reports","Client health & business","stack=[{v:'reports'}];render()",null,0,`Updated by Dave daily`),
     can.leads()&&hub("msg","Messages","Texts, calls and voicemails","go('msgs')",null,0,`<b>${unreadTotal()}</b> unread`),
     hub("blog","Content studio","Blogs, city pages, citations and posts","go('studio')",null,0,""),
     hub("chat","Team","Chat and notes","tab('chat')",null,0,(S.chat.length?`Last: <b>${(PEOPLE[S.chat[S.chat.length-1].who]||{n:""}).n}</b>`:"No messages yet")),
@@ -1553,7 +1556,7 @@ function toTop(){try{window.scrollTo(0,0)}catch(e){};document.documentElement.sc
 let lastView='';
 function render(){
   const cur=stack[stack.length-1];
-  const V={writer,studio,dlv,daverules,msgs,convo,phone,auto,packet,pkg,cedit,calls,book,home,leads,lead,clients,client,work,chat,costs,settings,more}[cur.v];
+  const V={reports,writer,studio,dlv,daverules,msgs,convo,phone,auto,packet,pkg,cedit,calls,book,home,leads,lead,clients,client,work,chat,costs,settings,more}[cur.v];
   $("#app").innerHTML=V(cur);
   $("#back").style.display=stack.length>1?"inline-flex":"none";
   $("#gear").style.display=can.costs()?"grid":"none";
@@ -1567,7 +1570,7 @@ function render(){
   const cv=cur.v, act=v=>root===v||cv===v;
   const ov=S.work.filter(isOver).length, nl=S.leads.filter(l=>l.step==='New').length;
   const items=[['home','Home','home'],can.leads()&&['leads','Leads','leads',nl],can.leads()&&['calls','Calls','cal',S.calls.length],['clients','Clients','clients'],['work','Monthly deliverables','work',ov,1],can.leads()&&['msgs','Messages','msg',unreadTotal(),1],['chat','Team','chat'],['reports','Reports','report'],can.costs()&&['costs','Costs & profit','money'],can.costs()&&['settings','Settings','gear']].filter(Boolean);
-  $('#side').innerHTML=`<div class="lg">${LOGO}</div>`+items.map(([v,l,ic,b,r])=>`<button class="${act(v)?'on':''}" onclick="${v==='reports'?"toast('Reports: AgencyAnalytics numbers + Dave's summary, sent on the 3rd')":['home','leads','clients','work','chat','msgs','blogs'].includes(v)?(v==='clients'?"filt='all';":'')+`tab('${v}')`:`stack=[{v:'${v}'}];render()`}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${HIC[ic]||ICON[ic]}</svg>${l}${b?`<span class="bd ${r?'r':''}">${b}</span>`:''}</button>`).join('')+`<div class="sp"></div>`;
+  $('#side').innerHTML=`<div class="lg">${LOGO}</div>`+items.map(([v,l,ic,b,r])=>`<button class="${act(v)?'on':''}" onclick="${v==='reports'?"stack=[{v:'reports'}];render()":['home','leads','clients','work','chat','msgs','blogs'].includes(v)?(v==='clients'?"filt='all';":'')+`tab('${v}')`:`stack=[{v:'${v}'}];render()`}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${HIC[ic]||ICON[ic]}</svg>${l}${b?`<span class="bd ${r?'r':''}">${b}</span>`:''}</button>`).join('')+`<div class="sp"></div>`;
   $("#nav").innerHTML=tabs.map(([v,l])=>`<button class="${root===v?"on":""}" onclick="${v==="clients"?"filt='all';":""}tab('${v}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[v]}</svg>${l}${(v==="chat"&&role!=="owner")||(v==="leads"&&nl>0)||(v==="msgs"&&(unreadTotal()+emUnread())>0)?'<span class="rd"></span>':""}</button>`).join("");setBadge();
 }
 $("#back").onclick=back;
@@ -1722,6 +1725,79 @@ async function billRun(cid){const v=parseFloat((document.getElementById("billSpe
  const b=(BILL[cid]||{}).billing||{};const tot=Number(b.plan||0)+v+v*Number(b.pct||0)/100;
  if(!confirm(`${b.method?"Charge":"Bill"} ${C(cid).n} ${money(tot)} now?`))return;
  const r=await billcall({action:"bill",cid,spend:v});toast(r.ok?(r.run.status==="charged"?"Charged and receipt sent":"Bill emailed with a pay link"):(r.err||r.error||"Couldn't bill"));billLoad(cid)}
+
+// ---------------- Reports: Client health (Dave, daily from AgencyAnalytics) + Business (QuickBooks, live)
+let RPT={tab:"health",health:null,biz:null,loading:{}};
+async function rptLoadHealth(){if(RPT.loading.h)return;RPT.loading.h=1;try{const {data}=await sb.from("client_health").select("*");RPT.health=data||[]}catch(e){RPT.health=[]}RPT.loading.h=0;if(stack[stack.length-1].v==="reports")render()}
+async function rptLoadBiz(){if(RPT.loading.b)return;RPT.loading.b=1;try{
+ const now=new Date(),y=now.getFullYear(),pad=n=>String(n).padStart(2,"0"),today=`${y}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+ const [pl,ar,bank]=await Promise.all([
+  qbcall({action:"report",name:"ProfitAndLoss",params:{start_date:`${y}-01-01`,end_date:today,summarize_column_by:"Month"}}),
+  qbcall({action:"report",name:"AgedReceivables",params:{report_date:today}}),
+  qbcall({action:"query",sql:"select Name, CurrentBalance, AccountType from Account where Active = true"})]);
+ RPT.biz={pl,ar,bank,at:new Date()}}catch(e){RPT.biz={err:String(e)}}RPT.loading.b=0;if(stack[stack.length-1].v==="reports")render()}
+function plParse(pl){const cols=(pl?.Columns?.Column||[]).map(c=>c.ColTitle);const out={cols:cols.slice(1),groups:{},cats:[]};
+ const walk=(rows,top)=>{for(const r of rows||[]){const g=r.group||top;
+  if(r.Summary&&r.group&&["Income","COGS","Expenses","OtherIncome","OtherExpenses","GrossProfit","NetIncome","NetOperatingIncome"].includes(r.group))out.groups[r.group]=r.Summary.ColData.slice(1).map(c=>parseFloat(c.value)||0);
+  if(r.Header&&r.Summary&&(top==="Expenses"||top==="COGS"))out.cats.push({n:r.Header.ColData[0].value,v:parseFloat(r.Summary.ColData[r.Summary.ColData.length-1].value)||0,top});
+  else if(!r.Header&&r.ColData&&(top==="Expenses"||top==="COGS"))out.cats.push({n:r.ColData[0].value,v:parseFloat(r.ColData[r.ColData.length-1].value)||0,top});
+  if(r.Rows)walk(r.Rows.Row,top||r.group)}};
+ for(const r of pl?.Rows?.Row||[]){if(r.Rows)walk(r.Rows.Row,r.group);if(r.Summary&&r.group)out.groups[r.group]=r.Summary.ColData.slice(1).map(c=>parseFloat(c.value)||0)}
+ return out}
+function reports(){
+ const own=role==="owner";if(!own)RPT.tab="health";
+ const tabs=own?`<div class="seg" style="display:inline-flex;background:#eef1ef;border-radius:12px;padding:4px;margin:4px 0 16px">${[["health","Client health"],["biz","Business"]].map(([k,l])=>`<button onclick="RPT.tab='${k}';render()" style="border:0;font:inherit;font-weight:700;padding:9px 18px;border-radius:9px;cursor:pointer;background:${RPT.tab===k?"#fff":"transparent"};color:${RPT.tab===k?"var(--ink)":"var(--mut)"};box-shadow:${RPT.tab===k?"0 1px 3px rgba(0,0,0,.08)":"none"}">${l}</button>`).join("")}</div>`:"";
+ return `<h1>Reports</h1>${tabs}`+(RPT.tab==="biz"?rptBiz():rptHealth())}
+function rptHealth(){if(!RPT.health){rptLoadHealth();return `<div class="card"><div class="s">Loading client health…</div></div>`}
+ const H=RPT.health,rank={red:0,yellow:1,green:2,none:3},col={red:"var(--red)",yellow:"var(--amb)",green:"var(--grn)",none:"#9aa59f"},lbl={red:"Needs attention",yellow:"Watch",green:"Healthy",none:"No data yet"};
+ const sorted=[...H].sort((a,b)=>(rank[a.status]??3)-(rank[b.status]??3)||String(a.name).localeCompare(b.name));
+ const cnt=k=>H.filter(h=>h.status===k).length;
+ const last=H.map(h=>h.updated_at).filter(Boolean).sort().pop();
+ const num=(v,f)=>v==null?"–":f==="$"?money(v):Math.round(v).toLocaleString();
+ const chg=(a,b,inv)=>{if(a==null||b==null||!b)return "";const p=Math.round((a-b)/b*100);const good=inv?p<0:p>0;return `<span style="font-size:12px;font-weight:700;color:${p===0?"var(--mut)":good?"var(--grn)":"var(--red)"}">${p>0?"▲":p<0?"▼":""}${Math.abs(p)}%</span>`};
+ return `<div class="row" style="gap:10px;flex-wrap:wrap;margin-bottom:14px">${["red","yellow","green","none"].map(k=>`<div class="card" style="flex:1;min-width:120px;margin:0;padding:14px"><div class="s">${lbl[k]}</div><b style="font-size:26px;color:${col[k]}">${cnt(k)}</b></div>`).join("")}</div>
+ <div class="s" style="margin:-4px 0 12px">${last?`Dave updated this ${new Date(last).toLocaleString("en-US",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})} · last 28 days vs the 28 before`:"Dave fills this in each morning from AgencyAnalytics. First update arrives tomorrow at 6 AM."}</div>
+ <div class="list">${sorted.map(h=>{const d=h.data||{},L=d.leads||{},S2=d.spend||{},C=d.cpl||{};
+  return `<div class="card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between;gap:10px;align-items:flex-start">
+   <div class="grow"><div class="row" style="gap:8px;align-items:center"><span style="width:10px;height:10px;border-radius:50%;background:${col[h.status]||col.none};flex:none"></span><b style="font-size:16px">${esc(h.name)}</b></div>
+   <div class="s" style="white-space:normal;margin-top:4px">${esc(h.summary||(h.status==="none"?"No data sources connected in AgencyAnalytics yet. Jeremy needs to connect Google Ads, Google Business and GA4.":""))}</div></div>
+   <button class="btn" style="flex:none;padding:6px 12px" onclick="go('client',{id:'${h.cid}'})">Open</button></div>
+  ${d.leads?`<div class="row" style="gap:16px;flex-wrap:wrap;margin-top:12px">
+   <div><div class="s">Real leads</div><b style="font-size:20px">${num(L.now)}</b> ${chg(L.now,L.prev)}</div>
+   <div><div class="s">Ad spend</div><b style="font-size:20px">${num(S2.now,"$")}</b></div>
+   <div><div class="s">Cost per lead</div><b style="font-size:20px">${num(C.now,"$")}</b> ${chg(C.now,C.prev,1)}</div>
+   ${d.gbp?`<div><div class="s">Google calls</div><b style="font-size:20px">${num(d.gbp.calls)}</b></div>`:""}
+   ${d.reviews!=null?`<div><div class="s">New reviews</div><b style="font-size:20px">${num(d.reviews)}</b></div>`:""}</div>`:""}
+  ${(d.flags||[]).length?`<div style="margin-top:10px">${d.flags.map(f=>`<div class="row" style="gap:8px;padding:7px 0;border-top:1px solid var(--line);align-items:flex-start"><span style="width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none;background:${col[f.level]||col.yellow}"></span><div class="grow" style="font-size:14px;white-space:normal">${esc(f.text)}${f.owner?` <span class="s">· ${esc(f.owner)}</span>`:""}</div></div>`).join("")}</div>`:""}
+  ${(d.wins||[]).length?`<div style="margin-top:8px;font-size:14px;color:var(--grn);white-space:normal">★ ${d.wins.map(esc).join(" · ")}</div>`:""}
+  ${(d.missing||[]).length?`<div class="s" style="margin-top:8px;white-space:normal">Not connected: ${d.missing.map(esc).join(", ")}</div>`:""}
+  </div>`}).join("")}</div>`}
+function rptBiz(){if(!RPT.biz){rptLoadBiz();return `<div class="card"><div class="s">Loading from QuickBooks…</div></div>`}
+ const B=RPT.biz;if(B.err||B.pl?.error)return `<div class="card"><div class="s">Couldn't reach QuickBooks: ${esc(B.err||B.pl.error)}</div></div>`;
+ const P=plParse(B.pl),cols=P.cols.filter(c=>c!=="Total"),n=cols.length;
+ const inc=P.groups.Income||[],cogs=P.groups.COGS||[],exp=P.groups.Expenses||[],net=P.groups.NetIncome||[];
+ const tot=a=>a[a.length-1]||0,at=(a,i)=>a[i]||0;
+ const cur=n-1,prev=n-2;
+ const max=Math.max(1,...cols.map((_,i)=>Math.max(at(inc,i),at(cogs,i)+at(exp,i))));
+ const accts=(B.bank?.QueryResponse?.Account||[]);
+ const cash=accts.filter(a=>a.AccountType==="Bank").reduce((s,a)=>s+(+a.CurrentBalance||0),0);
+ const card=accts.filter(a=>a.AccountType==="Credit Card").reduce((s,a)=>s+(+a.CurrentBalance||0),0);
+ const arRows=(B.ar?.Rows?.Row||[]).filter(r=>r.ColData&&r.ColData[0]?.value&&r.ColData[0].value!=="TOTAL");
+ const arTot=parseFloat((B.ar?.Rows?.Row||[]).find(r=>r.Summary)?.Summary?.ColData?.slice(-1)[0]?.value)||arRows.reduce((s,r)=>s+(parseFloat(r.ColData.slice(-1)[0].value)||0),0);
+ const cats=P.cats.filter(c=>c.v>0).sort((a,b)=>b.v-a.v).slice(0,8),catMax=Math.max(1,...cats.map(c=>c.v));
+ const tile=(l,v,sub,c)=>`<div class="card" style="flex:1;min-width:150px;margin:0;padding:16px"><div class="s">${l}</div><b style="font-size:24px;${c?`color:${c}`:""}">${v}</b>${sub?`<div class="s" style="margin-top:2px">${sub}</div>`:""}</div>`;
+ return `<div class="row" style="gap:10px;flex-wrap:wrap;margin-bottom:14px">
+  ${tile(`Profit · ${esc(cols[cur]||"")}`,money(at(net,cur)),`${money(at(inc,cur))} in · ${money(at(cogs,cur)+at(exp,cur))} out`,at(net,cur)<0?"var(--red)":"var(--grn)")}
+  ${tile(`Profit · ${esc(cols[prev]||"")}`,money(at(net,prev)),`${money(at(inc,prev))} in`)}
+  ${tile("Profit · year to date",money(tot(net)),`${money(tot(inc))} revenue`,tot(net)<0?"var(--red)":"var(--grn)")}
+  ${tile("Clients owe you",money(arTot),`${arRows.length} client${arRows.length===1?"":"s"} with a balance`,arTot>0?"var(--amb)":"")}
+  ${tile("Cash in bank",money(cash),card?`Amex balance ${money(Math.abs(card))}`:"")}
+ </div>
+ <h2>Month by month</h2><div class="card"><div style="display:flex;gap:10px;align-items:flex-end;height:180px;overflow-x:auto;padding-bottom:4px">${cols.map((c,i)=>{const a=at(inc,i),o=at(cogs,i)+at(exp,i),p=at(net,i);return `<div style="flex:1;min-width:38px;text-align:center"><div style="display:flex;gap:3px;align-items:flex-end;justify-content:center;height:140px"><i title="Revenue ${money(a)}" style="width:12px;border-radius:4px 4px 0 0;background:var(--acc);height:${a/max*100}%"></i><i title="Costs ${money(o)}" style="width:12px;border-radius:4px 4px 0 0;background:#c9d3cd;height:${o/max*100}%"></i></div><div style="font-size:11px;margin-top:4px;color:var(--mut)">${esc(String(c).split(" ")[0].slice(0,3))}</div><div style="font-size:11px;font-weight:700;color:${p<0?"var(--red)":"var(--grn)"}">${p<0?"−":""}${money(Math.abs(p)).replace(/,\d{3}$/,"k").replace("$","$")}</div></div>`}).join("")}</div>
+ <div class="row s" style="gap:14px;margin-top:8px"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--acc)"></i> Revenue</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#c9d3cd"></i> Costs</span><span>Profit under each month</span></div></div>
+ <div class="two"><div><h2>Where the money goes (this year)</h2><div class="card">${cats.map(c=>`<div style="margin:6px 0"><div class="row" style="justify-content:space-between;font-size:14px"><span>${esc(c.n)}</span><b>${money(c.v)}</b></div><div style="height:6px;border-radius:4px;background:#eef1ef;margin-top:4px"><div style="height:6px;border-radius:4px;background:var(--ink);width:${c.v/catMax*100}%"></div></div></div>`).join("")||'<div class="s">No costs recorded yet.</div>'}</div></div>
+ <div><h2>Who owes you</h2><div class="card">${arRows.length?arRows.map(r=>`<div class="row" style="justify-content:space-between;padding:7px 0;border-top:1px solid var(--line);font-size:14px"><span>${esc(r.ColData[0].value)}</span><b>${money(parseFloat(r.ColData.slice(-1)[0].value)||0)}</b></div>`).join(""):'<div class="s">Nobody owes you right now.</div>'}</div></div></div>
+ <div class="s" style="margin-top:6px">Live from QuickBooks · ${B.at.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})} · <a href="#" onclick="RPT.biz=null;render();return false" style="color:var(--grn)">Refresh</a></div>`}
 async function qbcall(body){const {data:{session}}=await sb.auth.getSession();const r=await fetch(SB_URL+"/functions/v1/qbo",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify(body)});return r.json()}
 async function fillQB(){const el=document.getElementById("qbcard");if(!el||el.dataset.done)return;el.dataset.done=1;el.innerHTML='<div class="card s">Checking QuickBooks…</div>';
  const s=await qbcall({action:"status"}).catch(()=>({}));
@@ -1821,7 +1897,7 @@ function teamHome(){const nm=PEOPLE[role].n.split(" ")[0],g=(h=>h<12?"Good morni
   t("onb","Onboarding","New clients getting set up","filt='onboarding';tab('clients')",ob.length,0,ob[0]?`<b>${esc(ob[0].n)}</b>`:""),
   t("cal","Calls","Discovery calls booked","go('calls')",S.calls.length,0,nextCall?`Next: <b>${fmtD(nextCall.day).split(",")[0]} ${nextCall.time}</b>`:""),
   t("msg","Messages","Texts, calls and voicemails","go('msgs')",null,0,`<b>${u}</b> unread`),
-  t("report","Reports","Monthly client reports","toast('Reports: AgencyAnalytics numbers plus Dave\\'s summary, sent on the 3rd')",null,0,"Next send: <b>the 3rd</b>"),
+  t("report","Reports","Client health & business","stack=[{v:'reports'}];render()",null,0,"Updated by Dave daily"),
   t("blog","Content studio","Blogs, city pages, citations and posts","go('studio')",null,0,""),t("chat","Team","Chat and notes","tab('chat')",null,0,"")].join("");
  return head+`<h2>Everything</h2><div class="hubs wide">${hubs}</div>`}
 // ===== STUDIO START =====
