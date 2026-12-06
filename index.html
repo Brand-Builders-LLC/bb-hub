@@ -967,6 +967,7 @@ header #role{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,2
 .htb.g{background:var(--acc);box-shadow:0 2px 6px rgba(0,179,90,.3)}
 @media(min-width:1100px){.hc>.htiles.clean .ht{justify-content:space-between;padding:14px 16px}.hc>.htiles.clean .ht b{font-size:17px;margin-top:0}.hc>.htiles.clean .ht .ic{width:36px!important;height:36px!important}.hc>.htiles.clean .ht .ic svg{width:18px;height:18px}}
 .htiles.clean .ht b{font-size:16px}
+.ohn{display:block;font-style:normal;font-size:11px;color:var(--mut);margin-top:2px}
 /* team talk */
 .tttop{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:16px;flex-wrap:wrap}
 .ttwrap{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}
@@ -1491,7 +1492,9 @@ function home(){if(role==="masuum"&&!ISPH())return masumHome();if(role==="masuum
   const paying=S.clients.filter(c=>c.kind==="live"&&(S.costs[c.id]||{}).fee>0),rev=paying.reduce((a,c)=>a+(+S.costs[c.id].fee||0),0),prof=paying.reduce((a,c)=>a+(+S.costs[c.id].fee||0)-(+S.costs[c.id].wl||0),0);
   const notR=S.leads.filter(l=>!["Won","Lost"].includes(l.step)&&!l.call&&!l.em&&!l.welcomedAt&&!l.tx).length,wk=S.leads.filter(l=>l.at&&(Date.now()-new Date(l.at))<7*864e5).length;
   const top=(AD.b&&(AD.b.this_month||[])[0])||(AD.c&&(AD.c.team_focus||[])[0])||"";
-  const mon=`<div class="ohm">${[["Monthly revenue",money(rev)],["Monthly profit",money(prof)],["Paying clients",paying.length],["Leads this week",wk]].map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join("")}</div>`;
+  if(!HQ.at&&!HQ.busy)setTimeout(hqLoad,0);
+  const qm=HQ.m!=null?MN[HQ.m]:"Last month",qv=v=>HQ.err?"–":HQ.at?money(v):"…";
+  const mon=`<div class="ohm">${[[`${qm} revenue`,qv(HQ.rev),"QuickBooks"],[`${qm} profit`,qv(HQ.prof),HQ.add?`QuickBooks · your pay not counted`:"QuickBooks"],["Paying clients",paying.length],["Leads this week",wk]].map(([l,v,n])=>`<div title="${n||""}"><span>${l}</span><b>${v}</b>${n?`<em class="ohn">${n}</em>`:""}</div>`).join("")}</div>`;
   const head=headCard({kick:"Brand Builders · Owner",title:`${g}, Alex`,sub:top?`<b>Dave says:</b> ${esc(top)}`:"Here's where everything stands.",
    extra:mon+`<div class="s" style="margin:16px 0 6px;font-weight:650;color:var(--ink)">Team this month</div>${teamBar()}`,
    clean:1,tiles:[["flag","New leads","","tab('leads')","",{n:notR,c:"r"}],["check","Deliverables","","tab('work')","",{n:over.length,c:"r"}],["cal","Calls booked","","go('calls')","",{n:(S.calls||[]).length,c:"g"}],
@@ -2643,6 +2646,13 @@ async function billRun(cid){const v=parseFloat((document.getElementById("billSpe
  if(!confirm(`${b.method?"Charge":"Bill"} ${C(cid).n} ${money(tot)} now?`))return;
  const r=await billcall({action:"bill",cid,spend:v});toast(r.ok?(r.run.status==="charged"?"Charged and receipt sent":"Bill emailed with a pay link"):(r.err||r.error||"Couldn't bill"));billLoad(cid)}
 
+// Home money: last full month straight from QuickBooks (Brand Builders LLC). Profit = net income after every bill; owner pay/draws are added back.
+let HQ={};
+async function hqLoad(){if(HQ.busy||role!=="owner")return;HQ.busy=1;try{const n=new Date(),a=new Date(n.getFullYear(),n.getMonth()-1,1),b=new Date(n.getFullYear(),n.getMonth(),0);
+ const pl=await qbcall({action:"report",name:"ProfitAndLoss",params:{start_date:isoD(a),end_date:isoD(b),accounting_method:"Accrual"}});if(pl.error||pl.Fault)throw new Error(pl.error||"QuickBooks error");
+ const P=plParse(pl),g=k=>((P.groups[k]||[])[0])||0;
+ const add=P.cats.filter(c=>/owner|draw|officer|distribution|alex harris/i.test(c.n)).reduce((x,c)=>x+(c.v[0]||0),0);
+ HQ={at:new Date(),m:a.getMonth(),rev:g("Income")+g("OtherIncome"),prof:g("NetIncome")+add,add}}catch(e){HQ={at:new Date(),err:String(e.message||e)}}HQ.busy=0;if(stack[stack.length-1].v==="home")render()}
 // ---------------- Reports: Client health (Dave, daily from AgencyAnalytics) + Business (QuickBooks, live)
 let RPT={tab:"health",health:null,biz:null,loading:{}};
 async function rptLoadHealth(){if(RPT.loading.h)return;RPT.loading.h=1;try{const {data}=await sb.from("client_health").select("*");RPT.health=data||[]}catch(e){RPT.health=[]}RPT.loading.h=0;if(["reports","clients","client"].includes(stack[stack.length-1].v))render()}
