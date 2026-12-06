@@ -1431,6 +1431,28 @@ header{background:#000!important;box-shadow:0 1px 0 rgba(255,255,255,.06)!import
 .phsec b::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#1DB954;margin-left:6px;vertical-align:4px}
 .phub .pnum:not(.red){color:#121212}
 .phello .ptitle .hname{color:#1DB954!important}
+
+/* positive = green, everywhere */
+.cldvg .ok b,.cldvg .prog b{color:#14833b}
+.cldvg .ok span{color:#121212;font-weight:600}
+.cldvg .ok b::after{content:" ✓";color:#1DB954}
+.cldvg .late b{color:#c8402b}
+.clw .g,.stcc .clw .g{background:#1DB954!important;color:#121212!important;font-weight:700}
+.clw .r{background:#fdeceb!important;color:#c8402b!important}
+.cldvh b{color:#14833b}
+.pcr i.g{font-style:normal;color:#14833b;font-weight:700}
+.pst.g{color:#14833b!important}.pst.g i{background:#1DB954!important;box-shadow:0 0 0 3px rgba(29,185,84,.2)}
+.plr em.g{background:#1DB954!important;color:#121212!important}
+.plr em:not(.r):not(.g){background:#e9f8ef!important;color:#14833b!important}
+.ldtouch.on,.ldcall{background:#e9f8ef!important;color:#14833b!important}
+.ttpills em.ok{background:#1DB954!important;color:#121212!important;border-color:#1DB954!important}
+.wsp.g,.clw span.g,.stcc span.g{background:#1DB954!important;color:#121212!important}
+/* clients page top: live + fees in green */
+.cltop .clsum>div:first-child b,.cltop .clsum>div:last-child b{color:#14833b}
+.phst button:not(.on):not(.r) b{color:#121212}
+.phst button.on:not(.r) b{color:#1DB954!important}
+/* deltas */
+.cld.up,.clup,.up{color:#14833b}
 </style>
 </head>
 <body>
@@ -2155,7 +2177,7 @@ function clWatch(c){const W=[],h=HOF(c.id),d=(h&&h.data)||{};
 // ---------- list ----------
 function phClRows(L){const st={red:["Needs help","r"],yellow:["Keep an eye on","a"],green:["Winning","g"]};
  return L.map(c=>{const h=HOF(c.id),items=S.work.filter(w=>w.cid===c.id),dn=items.filter(w=>w.done).length,ov=items.filter(isOver).length,s=st[(h&&h.status)||""],pct=items.length?dn/items.length*100:0;
-  return `<div class="pcr" onclick="CL.tab='ov';go('client',{id:'${c.id}'})">${clLogo(c)}<div class="grow"><b>${esc(c.n)}</b><span>${items.length?`${dn}/${items.length} this month${ov?` · <i class="r">${ov} late</i>`:""}`:esc(c.kind==="siteonly"?"Website build":"No deliverables yet")}</span>${items.length?`<div class="pcb"><i style="width:${pct}%"></i></div>`:""}</div><span class="pst ${s?s[1]:""}"><i></i>${s?s[0]:"No data"}</span></div>`}).join("")}
+  return `<div class="pcr" onclick="CL.tab='ov';go('client',{id:'${c.id}'})">${clLogo(c)}<div class="grow"><b>${esc(c.n)}</b><span>${items.length?`${dn}/${items.length} this month${ov?` · <i class="r">${ov} late</i>`:` · <i class="g">On track</i>`}`:esc(c.kind==="siteonly"?"Website build":"No deliverables yet")}</span>${items.length?`<div class="pcb"><i style="width:${pct}%"></i></div>`:""}</div><span class="pst ${s?s[1]:""}"><i></i>${s?s[0]:"No data"}</span></div>`}).join("")}
 function phClSets(){const all=S.clients.filter(c=>c.kind!=="parked");
  const att=c=>{const h=HOF(c.id);return h&&h.status==="red"?2:h&&h.status==="yellow"?1:0},ov=c=>S.work.filter(w=>w.cid===c.id&&isOver(w)).length;
  const sets=[["all","All",all],["att","Needs attention",all.filter(c=>att(c)||ov(c))],["onb","Onboarding",all.filter(c=>c.kind==="onboarding")]];
@@ -2187,7 +2209,7 @@ function clDeliv(c){const items=S.work.filter(w=>w.cid===c.id),co=blogOf(c.id),G
  if(co){const gd=((co.gp||{})[NOWM]||[]).length,pd=(((co.ph||{})[NOWM])||{}).n||0;if(G["Google posts"])G["Google posts"].d=Math.max(G["Google posts"].d,Math.min(gd,G["Google posts"].t));if(G["Photos"])G["Photos"].d=Math.max(G["Photos"].d,Math.min(pd,G["Photos"].t))}
  return order.filter(k=>G[k]).map(k=>({l:k,...G[k]}))}
 function clDelivHtml(c){const D0=clDeliv(c);if(!D0.length)return "";const ALL=[];S.clients.filter(x=>x.kind==="live").forEach(x=>clDeliv(x).forEach(d=>{if(!ALL.includes(d.l))ALL.push(d.l)}));const ord=["Blogs","City pages","Google posts","Photos","Citations","Backlinks","Ads check","Report","Site check","Other"];ALL.sort((a,b)=>ord.indexOf(a)-ord.indexOf(b));const D=ALL.map(l=>D0.find(x=>x.l===l)||{l,d:0,t:0,na:1});const T=D.reduce((s,x)=>s+x.t,0),Dn=D.reduce((s,x)=>s+x.d,0);
- return `<div class="cldv"><div class="cldvh"><span>${MN[CURM]} deliverables</span><b>${Dn} of ${T} done</b></div><div class="cldvg">${D.map(x=>x.na?`<div class="na"><span>${x.l}</span><b>–</b><i></i></div>`:`<div class="${x.d>=x.t?"ok":x.late?"late":""}"><span>${x.l}</span><b>${x.d}/${x.t}</b><i><em style="width:${x.t?x.d/x.t*100:0}%"></em></i></div>`).join("")}</div></div>`}
+ return `<div class="cldv"><div class="cldvh"><span>${MN[CURM]} deliverables</span><b>${Dn} of ${T} done</b></div><div class="cldvg">${D.map(x=>x.na?`<div class="na"><span>${x.l}</span><b>–</b><i></i></div>`:`<div class="${x.d>=x.t?"ok":x.late?"late":x.d>0?"prog":""}"><span>${x.l}</span><b>${x.d}/${x.t}</b><i><em style="width:${x.t?x.d/x.t*100:0}%"></em></i></div>`).join("")}</div></div>`}
 function clCard(c){const h=HOF(c.id),d=(h&&h.data)||{},items=S.work.filter(w=>w.cid===c.id),dn=items.filter(w=>w.done).length,W=clWatch(c),red=W.filter(w=>w[0]==="red").length,yel=W.filter(w=>w[0]!=="red").length;
  const kind=c.kind==="parked"?"On hold":c.kind==="onboarding"?"Onboarding":c.kind==="sponsored"?"Sponsored":c.kind==="siteonly"?"Site only":((PK[c.pkg]||{}).n||c.plan||"Live");
  const ct=clContact(c),loc=clLoc(c);
