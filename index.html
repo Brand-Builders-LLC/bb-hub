@@ -1474,6 +1474,12 @@ body{background:url(/bg-topo-light.svg?v=5) center top/cover no-repeat fixed,#f5
 .nufoot{position:sticky;bottom:0;background:#fff;padding:12px 0 2px;display:flex;justify-content:flex-end}
 @media(max-width:700px){.nus{grid-template-columns:repeat(2,1fr)}.nub{padding:9px 12px;font-size:13px}}
 @media(min-width:701px){.nuc{background:#181818;border:1px solid #2c2c2c;border-left:4px solid #1DB954}.nus>div{background:#232323}}
+@media(min-width:1100px){
+main{max-width:min(1880px,calc(100vw - 48px))!important;padding:24px 24px 64px!important}
+header{padding-left:max(24px,calc((100vw - 1880px)/2 + 24px))!important;padding-right:max(24px,calc((100vw - 1880px)/2 + 24px))!important}
+.ohg{grid-template-columns:minmax(0,1fr) minmax(0,520px)!important}
+.hubs.wide{grid-template-columns:repeat(auto-fill,minmax(380px,1fr))!important}
+}
 </style>
 </head>
 <body>
