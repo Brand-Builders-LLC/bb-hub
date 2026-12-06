@@ -766,6 +766,7 @@ header #role{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,2
 @media(max-width:760px){.ldlh{display:none}.ldlr{grid-template-columns:1fr auto}.ldlr>span:nth-child(2),.ldlr>span:nth-child(3),.ldlr>span:nth-child(4){display:none}}
 .cldv{background:#f7faf8;border-radius:12px;padding:9px 10px}.cldvh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}.cldvh span{font-size:12px;font-weight:700;color:var(--mut)}.cldvh b{font-size:12.5px}
 .cldvg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px}.cldvg>div{display:grid;grid-template-columns:1fr auto;gap:2px 6px;align-items:center;font-size:12.5px}.cldvg span{color:#3d4a42;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cldvg b{font-variant-numeric:tabular-nums;font-size:12.5px}.cldvg i{grid-column:1/-1;height:4px;background:#e3e9e5;border-radius:4px;overflow:hidden;display:block}.cldvg em{display:block;height:100%;background:#00cc66;border-radius:4px}.cldvg .ok b{color:var(--grn)}.cldvg .late b{color:var(--red)}.cldvg .late em{background:#ff8a6b}
+.cllogo.mono img{filter:brightness(0)}.cllogo[style] img{width:100%;height:100%;object-fit:contain;object-position:center}.clid .cllogo.big[style] img{object-position:left center}
 .rphero{display:flex;justify-content:space-between;align-items:stretch;gap:24px;flex-wrap:wrap;background:#0f1a14;border-radius:22px;padding:26px 28px;margin-bottom:14px;color:#e8f3ec;position:relative;overflow:hidden;box-shadow:0 14px 40px rgba(10,30,20,.2)}
 .rphero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 220px at 12% 0%,rgba(0,204,102,.22),transparent 70%),linear-gradient(rgba(0,204,102,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,204,102,.06) 1px,transparent 1px);background-size:auto,24px 24px,24px 24px;pointer-events:none}
 .rphero>*{position:relative}.rph-l{display:flex;flex-direction:column;justify-content:center;min-width:260px}
@@ -1568,8 +1569,10 @@ function clInv(c){if(!RPT.biz||RPT.biz.err)return `<div class="clcard"><div clas
  const today=new Date(),tot=inv.reduce((s,i)=>s+(+i.Balance||0),0);
  return `<div class="clcard"><div class="clch"><h3>Open invoices</h3><span>${inv.length?money(tot)+" owed":""}</span></div>${inv.length?inv.map(i=>{const late=Math.floor((today-new Date((i.DueDate||i.TxnDate)+"T12:00:00"))/864e5);return `<div class="clkv"><span>#${esc(i.DocNumber||"")} · ${esc(i.TxnDate||"")}</span><b style="${late>0?"color:var(--red)":""}">${money(+i.Balance||0)}${late>0?` · ${late}d late`:""}</b></div>`}).join(""):`<div class="clok">${svgI("check")}Nothing owed right now.</div>`}</div>`}
 function clLogo(c,cls){const dom=(c.url||"").replace(/^https?:\/\//,"").replace(/\/.*$/,"");const ini=esc((c.n||"?").split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase());
- const fav=dom?`https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=128`:"";const src=c.logo||fav;
- return `<span class="cllogo ${cls||""} ${src?"":"ini"} ${src&&c.logoBg==="dark"?"dk":""}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="if(this.dataset.f!=='1'&&'${fav}'&&this.src!=='${fav}'){this.dataset.f='1';this.src='${fav}'}else{this.replaceWith(Object.assign(document.createElement('b'),{textContent:'${ini}'}))}">`:`<b>${ini}</b>`}</span>`}
+ const fav=dom?`https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=128`:"";const src=c.logoData||c.logo||fav;
+ const Z={big:[9200,76,200],wsl:[2300,36,92],gsl:[1156,34,34]}[cls]||[3900,46,118],r=+c.logoAR||0;let st="";
+ if(src&&r>0){let w=Math.sqrt(Z[0]*r),h=w/r;if(h>Z[1]){h=Z[1];w=h*r}if(w>Z[2]){w=Z[2];h=w/r}st=`style="width:${Math.round(w)}px;height:${Math.round(h)}px"`}
+ return `<span class="cllogo ${cls||""} ${src?"":"ini"} ${src&&c.logoBg==="dark"?"dk":""} ${c.logoMono==="black"?"mono":""}" ${st}>${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="if(this.dataset.f!=='1'&&'${fav}'&&this.src!=='${fav}'){this.dataset.f='1';this.src='${fav}'}else{this.replaceWith(Object.assign(document.createElement('b'),{textContent:'${ini}'}))}">`:`<b>${ini}</b>`}</span>`}
 function clientOld(p){
   const c=C(p.id), items=S.work.filter(w=>w.cid===c.id), d=items.filter(w=>w.done).length, ov=items.filter(isOver).length;
   const stageIdx=c.kind==="onboarding"?0:5, onb=c.kind==="onboarding";
@@ -2786,7 +2789,7 @@ function stDir(M){const q=(ST.q||"").toLowerCase(),f=ST.f||"",so=ST.so||"att";
  return `<div class="stf"><input class="sts" id="wsq" placeholder="Search ${cnt[""]} clients by name or website" value="${esc(ST.q||"")}" oninput="ST.q=this.value;ST.pg=0;stDirRefresh()"><div class="wsch">${chip("","All")}${chip("open","Open work")}${chip("behind","Behind")}${chip("wait","With "+PEOPLE.web.n)}${chip("done","Done")}</div></div>
  <div class="wsdt dir"><table><colgroup><col style="width:32%"><col><col><col><col><col><col style="width:15%"><col style="width:13%"></colgroup><thead><tr>${th("name","Client")}<th class="c">Blogs</th>${th("cities","City page","c")}<th class="c">Citation</th><th class="c">Posts</th><th class="c">Photos</th>${th("pct","Progress")}${th("att","Status")}</tr></thead>
  <tbody>${view.map(r=>{const u=((C(r.co.cid)||{}).url||"").replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"");return `<tr tabindex="0" onclick="stGo('co','${r.co.k}')" onkeydown="if(event.key==='Enter')stGo('co','${r.co.k}')">
-  <td><div class="wsc">${clLogo(r.co.cid&&C(r.co.cid)||{n:r.co.n,url:r.co.url||""},"wsl")}<span><b>${esc(r.co.n)}</b><em>${esc(u||(r.co.own?"Our own site":"No website saved"))}</em></span></div></td>
+  <td><div class="wsc">${clLogo(r.co.cid&&C(r.co.cid)||r.co,"wsl")}<span><b>${esc(r.co.n)}</b><em>${esc(u||(r.co.own?"Our own site":"No website saved"))}</em></span></div></td>
   <td class="c">${stFrac(r.bD,r.bT)}</td><td class="c">${stFrac(Math.min(r.cD,r.cT),r.cT)}</td><td class="c">${r.tT?(r.tD?'<span class="wsok">✓</span>':'<span class="wsf">To do</span>'):'<span class="wsf na">–</span>'}</td>
   <td class="c">${stFrac(r.gD,r.gT)}</td><td class="c">${stFrac(r.pD,r.pT)}</td><td><span class="wspr">${stBar(r.pct)}<span>${r.pct}%</span></span></td><td>${r.late?`<span class="wsp r">${r.late} behind</span>`:stPill(r.st)}</td></tr>`}).join("")||`<tr><td colspan="8"><div class="sle"><b>No clients match</b><span>Clear the search or pick another filter.</span></div></td></tr>`}</tbody></table></div>
  ${pages>1?`<div class="wspg"><span>${ST.pg*per+1}–${Math.min(R.length,ST.pg*per+per)} of ${R.length}</span><button class="btn" ${ST.pg?"":"disabled"} onclick="ST.pg--;render()">Previous</button><button class="btn" ${ST.pg<pages-1?"":"disabled"} onclick="ST.pg++;render()">Next</button></div>`:`<div class="wspg"><span>${R.length} client${R.length===1?"":"s"}</span></div>`}`}
@@ -2799,7 +2802,7 @@ function stClient(M){const co=BCO(ST.ck);if(!co){ST.t="cl";return stDir(M)}const
  const ord=ST.dirOrder&&ST.dirOrder.includes(co.k)?ST.dirOrder:wCos().map(c=>c.k).sort((a,b)=>BCO(a).n.localeCompare(BCO(b).n));const ix=ord.indexOf(co.k),pv=ord[ix-1],nx=ord[ix+1];
  const pS=planStats(co);const tc={plan:pS.slots-pS.topics,ideas:(co.ideas||[]).length,month:r.open,blogs:co.b.filter(b=>b.st!=="live").length,cities:r.cLeft,lps:r.lOpen,cits:r.tT-r.tD+r.lateT,gp:(r.gT-r.gD)+(r.pT-r.pD)};
  const head=`<div class="wscr"><button class="lnk" onclick="stGo('cl')">Clients</button><span>/</span><b>${esc(co.n)}</b><span class="wsnav">${mnav()}<button ${pv?`onclick="stGo('co','${pv}')"`:"disabled"} aria-label="Previous client">‹</button><span>${ix+1} of ${ord.length}</span><button ${nx?`onclick="stGo('co','${nx}')"`:"disabled"} aria-label="Next client">›</button></span></div>
- <div class="wshd">${clLogo(co.cid&&C(co.cid)||{n:co.n,url:co.url||""},"big")}<div class="wshm"><h1>${esc(co.n)}</h1><div class="s">${[cl.url?`<a href="${esc(/^http/.test(cl.url)?cl.url:"https://"+cl.url)}" target="_blank" rel="noopener">${esc(cl.url.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""))}</a>`:"",co.per?co.per+" blogs a month":"",r.cT?r.cT+" city page"+(r.cT>1?"s":"")+" a month":"",co.loc?esc(co.loc):""].filter(Boolean).join(" · ")}</div></div>
+ <div class="wshd">${clLogo(co.cid&&C(co.cid)||co,"big")}<div class="wshm"><h1>${esc(co.n)}</h1><div class="s">${[cl.url?`<a href="${esc(/^http/.test(cl.url)?cl.url:"https://"+cl.url)}" target="_blank" rel="noopener">${esc(cl.url.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""))}</a>`:"",co.per?co.per+" blogs a month":"",r.cT?r.cT+" city page"+(r.cT>1?"s":"")+" a month":"",co.loc?esc(co.loc):""].filter(Boolean).join(" · ")}</div></div>
  <div class="wshr">${stPill(r.st)}<div class="wspr big">${stBar(r.pct)}<span>${r.pct}% of ${mLbl(M)}</span></div></div></div>
  <div class="wstabs" role="tablist">${WSTABS.map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" class="${tab===k?"on":""}" onclick="ST.tab='${k}';render()">${l}${tc[k]?`<i>${tc[k]}</i>`:""}</button>`).join("")}</div>`;
  const it=(k,x,extra)=>Object.assign({k,co,x,st:x.st},extra||{});
@@ -2876,13 +2879,20 @@ const dueDay=(k,i)=>({b:[8,22,15,28][i%4],c:12,l:18,t:25,g:20,p:20})[k];
 function itemDue(k,x,M,i){if(x.due)return x.due;const d=dueDay(k,i||0),y=Math.floor(M/12),m=M%12;const last=new Date(y,m+1,0).getDate();return `${y}-${String(m+1).padStart(2,"0")}-${String(Math.min(d,last)).padStart(2,"0")}`}
 
 // ---------- Overview: planning + this month ----------
-function stCard(x,M){const co=x.co,c=co.cid&&C(co.cid),L=c||{n:co.n,url:co.url||""},n=x.p.thru<NOWM?0:x.p.thru-NOWM+1,ap=x.p.ap,r=x.r;
+function stDeliv(co,M){const R=[],b=(co.b||[]).filter(x=>x.yr!=null&&bWhen(x)===M);
+ if(b.length)R.push(["Blogs",b.filter(x=>x.st==="appr"||x.st==="live").length,b.length]);
+ const cp=(typeof cityPlan==="function"?cityPlan(co)[M]:null)||[];if(cp.length)R.push(["City pages",cp.filter(x=>x.st==="written"||x.st==="live").length,cp.length]);
+ if(co.cid){const g=pkN(co,/google business/i,4),p=pkN(co,/photos/i,4),gd=((co.gp||{})[M]||[]).length,pd=(((co.ph||{})[M])||{}).n||0;if(g)R.push(["Google posts",Math.min(gd,g),g]);if(p)R.push(["Photos",Math.min(pd,p),p])}
+ const ct=(co.cits||[]).filter(x=>x.M===M);if(ct.length)R.push(["Citations",ct.filter(x=>x.st==="done").length,ct.length]);
+ const lp=(co.lp||[]).filter(x=>x.m===M);if(lp.length)R.push(["Landing pages",lp.filter(x=>x.st==="written"||x.st==="live").length,lp.length]);
+ return R}
+function stDelivHtml(co,M){const R=stDeliv(co,M);if(!R.length)return `<div class="cldv"><div class="clempty" style="font-size:13px">Nothing planned for ${MN[((M%12)+12)%12]}.</div></div>`;const T=R.reduce((s,x)=>s+x[2],0),D=R.reduce((s,x)=>s+x[1],0);
+ return `<div class="cldv"><div class="cldvh"><span>${MN[((M%12)+12)%12]}</span><b>${D} of ${T} done</b></div><div class="cldvg">${R.map(x=>`<div class="${x[1]>=x[2]?"ok":""}"><span>${x[0]}</span><b>${x[1]} of ${x[2]}</b><i><em style="width:${x[2]?x[1]/x[2]*100:0}%"></em></i></div>`).join("")}</div></div>`}
+function stCard(x,M){const co=x.co,c=co.cid&&C(co.cid),L=c||co,n=x.p.thru<NOWM?0:x.p.thru-NOWM+1,ap=x.p.ap,r=x.r;
  const pill=ap&&ap.st==="sent"?'<span class="wsp w">With Alex</span>':ap&&ap.st==="changes"?'<span class="wsp r">Changes asked</span>':ap&&ap.st==="ok"?'<span class="wsp g">Plan approved</span>':'<span class="wsp n">Plan not sent</span>';
  const pct=r.tot?Math.round(r.done/r.tot*100):0,need=co.per?x.p.slots-x.p.topics:0;
  return `<button class="stcc" onclick="stGo('co','${co.k}');ST.tab='month';render()"><div class="stch">${clLogo(L)}<div class="grow"><b>${esc(co.n)}</b><span>${esc(co.loc||"")||"&nbsp;"}</span></div></div>
- <div class="stcs"><div><span>${MN[((M%12)+12)%12]} work</span><b>${r.done} / ${r.tot}</b></div><div><span>Planned through</span><b>${co.per?(x.p.thru<NOWM?"Not yet":MN[x.p.thru%12]+" ’"+String(Math.floor(x.p.thru/12)).slice(2)):"–"}</b></div><div><span>Cities in line</span><b>${co.cid?x.p.citiesLeft:"–"}</b></div></div>
- <div class="clprog"><i style="width:${pct}%"></i></div>
- ${co.per?`<div class="stcy"><span>Next 12 months</span><div class="plm">${Array.from({length:PLAN_N},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</div></div>`:""}
+ ${stDelivHtml(co,M)}
  <div class="clw">${pill}${r.late?`<span class="r">${r.late} behind</span>`:""}${need>0?`<span class="y">${need} topic${need>1?"s":""} to pick</span>`:""}${!r.late&&!need&&ap&&ap.st==="ok"?`<span class="g">All set</span>`:""}</div></button>`}
 function stOverview(M){const cos=wCos(),P=cos.map(co=>({co,p:planStats(co),r:stSum(co,M)}));const sum=(f,g)=>P.reduce((n,x)=>n+(g?g(x):x.r[f]),0);
  const full=P.filter(x=>x.co.per&&x.p.thru>=NOWM+PLAN_N-1).length,blog=P.filter(x=>x.co.per),waitAp=P.filter(x=>x.p.ap&&x.p.ap.st==="sent").length,chg=P.filter(x=>x.p.ap&&x.p.ap.st==="changes").length;
