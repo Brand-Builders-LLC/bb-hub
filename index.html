@@ -932,6 +932,7 @@ header #role{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,2
 .rcl{display:flex;flex-direction:column;gap:4px;min-height:44px}.rcg{font-size:13px;color:#1d6b43;line-height:1.4}.rcf{font-size:13px;color:#8a5a00;line-height:1.4}.rcf.n{color:var(--mut)}
 .rcd{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}.rcd .wstb{margin:0}.rcd b{color:#111}
 .mistop{display:flex;align-items:center;gap:12px;margin-bottom:12px}.mistop .misk{margin:0}.mis .pgback{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff}
+.mish{color:#fff;margin:0 0 10px;font-size:36px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
 </style>
 </head>
 <body>
@@ -2216,7 +2217,7 @@ addEventListener("scroll",e=>{if(!(e.target.closest&&e.target.closest(".ddm")))c
 function toTop(){try{window.scrollTo(0,0)}catch(e){};document.documentElement.scrollTop=0;document.body.scrollTop=0;const m=document.querySelector('main');if(m)m.scrollTop=0}
 let lastView='';
 // every page: title area becomes one light block, with the back button inside it
-function pgTop(){const app=$("#app");if(app.querySelector(".clhero,.cltop,.pgtop"))return;const btn=window.__pgbtn||"";
+function pgTop(){const app=$("#app");if(app.querySelector(".clhero,.cltop,.pgtop,.mis"))return;const btn=window.__pgbtn||"";
  const mk=()=>{const d=document.createElement("div");d.className="pgtop";return d};
  const addBack=(blk,h)=>{if(!btn)return;const t=document.createElement("div");t.className="pgtl";t.innerHTML=btn;h.parentNode.insertBefore(t,h);t.appendChild(h)};
  const h=[...app.querySelectorAll("h1")].find(x=>!x.closest(".sheet,.card,.clcard,.cblk,.list"));
@@ -2562,7 +2563,7 @@ function reports(){
  const T=[["health","How clients are doing"],["plan","Dave's game plan"],...(money?[["biz","Business"]]:[]),...(own?[["cp","Cost & profit"]]:[])];if(!T.some(t=>t[0]===RPT.tab))RPT.tab="health";
  const H=RPT.health||[],cnt=k=>H.filter(h=>h.status===k).length,sum=f=>H.reduce((a,h)=>a+(+f(h.data||{})||0),0);
  const leads=sum(d=>(d.leads||{}).now),calls=sum(d=>(d.gbp||{}).calls);
- const hero=`<div class="mis"><div class="misl"><div class="mistop"><!--BACK--><div class="misk">${own?"Brand Builders":"Insight"}</div></div><h1>We only win when they win.</h1><p>Every client that trusts us is a family business betting on us. This page is about one thing: are they getting more calls and more jobs because of us? If they're winning, we earned our money. If they're not, we fix it.</p></div>
+ const hero=`<div class="mis"><div class="misl"><div class="mistop"><!--BACK--><div class="misk">${own?"Brand Builders":"Insight"}</div></div><div class="mish">We only win when they win.</div><p>Every client that trusts us is a family business betting on us. This page is about one thing: are they getting more calls and more jobs because of us? If they're winning, we earned our money. If they're not, we fix it.</p></div>
   <div class="misn"><div><b>${cnt("green")}</b><span>Winning</span></div><div><b>${cnt("yellow")}</b><span>Keep an eye on</span></div><div><b>${cnt("red")}</b><span>Need help now</span></div><div><b>${leads?leads.toLocaleString():"–"}</b><span>Leads we sent them, last 28 days</span></div></div></div>`;
  const tabs=`<div class="cltabs rptabs">${T.map(([k,l])=>`<button class="${RPT.tab===k?"on":""}" onclick="RPT.tab='${k}';render()">${l}</button>`).join("")}</div>`;
  return hero+tabs+(RPT.tab==="plan"?rptPlan():RPT.tab==="biz"?rptBiz():RPT.tab==="cp"?costs().replace('<h1>Costs & profit</h1>',''):rptCards())}
