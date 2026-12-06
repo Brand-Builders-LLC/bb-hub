@@ -590,7 +590,7 @@ button.wsk{cursor:pointer}button.wsk:hover:not(:disabled){border-color:#a9bdb1}b
 .rplb{grid-column:1/-1;display:block;height:5px;border-radius:4px;background:#eef1ef;overflow:hidden}.rplb i{display:block;height:100%;border-radius:4px;background:var(--ink)}
 .rpkey{margin-top:10px}.rpkey .lgd:first-child{margin-left:0}
 .rpag{display:flex;height:10px;border-radius:6px;overflow:hidden;gap:2px;margin:2px 0 6px}.rpagl{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mut);margin-bottom:8px}.rpagl i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
-.rpdk{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-bottom:6px}.rpdk div{background:#f5f8f6;border-radius:10px;padding:9px 11px}.rpdk span{display:block;font-size:12px;color:var(--mut)}.rpdk b{font-size:17px}
+.rpdk{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-bottom:6px}.rpdk div{background:#f5f8f6;border-radius:10px;padding:9px 11px}.rpdk span{display:block;font-size:12px;color:var(--mut)}.rpdk b{font-size:17px;display:block}.rpdk em{display:block;font-style:normal;font-size:12px;color:var(--mut);margin-top:2px}
 .rpdl{display:flex;justify-content:space-between;gap:10px;width:100%;border:0;border-bottom:1px solid #eef2ef;background:none;font:inherit;font-size:14px;padding:8px 2px;text-align:left;color:var(--ink)}button.rpdl{cursor:pointer}button.rpdl:hover{background:#f5f8f6}button.rpdl span::after{content:" ›";color:var(--mut)}
 .rpdl.tot{font-weight:700;border-bottom:0;border-top:2px solid var(--ink);margin-top:4px}.rpdl b{font-variant-numeric:tabular-nums}
 .rpw{padding:7px 0;border-bottom:1px solid #eef2ef}.rpwt{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:5px}.rpwt em{display:block;font-style:normal;font-size:12px;color:var(--mut)}.rpw .rplb i{background:var(--acc)}
@@ -651,6 +651,32 @@ button.wsk{cursor:pointer}button.wsk:hover:not(:disabled){border-color:#a9bdb1}b
 .wsdt.dir table{table-layout:fixed;min-width:860px}.wsdt.dir td{padding:12px 10px}.wsdt.dir td.c,.wsdt.dir th.c{text-align:center}.wsdt.dir .wsc{min-width:0}.wsdt.dir .wsc>span:last-child{min-width:0}.wsdt.dir .wsc b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wsdt.dir .wspr{min-width:0}
 .brdet summary{cursor:pointer;padding:10px 16px;font-size:14px;color:var(--grn);font-weight:600}.brdet .brsrc div{align-items:flex-start}.brdet .brsrc span{flex:none;max-width:40%}
 .ych .yloc{display:inline-block;font-style:normal;font-size:10.5px;font-weight:700;background:#eef3f0;color:var(--ink);border-radius:5px;padding:1px 6px;margin-bottom:3px}.srinv.fb{border-color:#bfe8d0;background:#f1fbf5}
+.rphero{display:flex;justify-content:space-between;align-items:stretch;gap:24px;flex-wrap:wrap;background:#0f1a14;border-radius:22px;padding:26px 28px;margin-bottom:14px;color:#e8f3ec;position:relative;overflow:hidden;box-shadow:0 14px 40px rgba(10,30,20,.2)}
+.rphero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 220px at 12% 0%,rgba(0,204,102,.22),transparent 70%),linear-gradient(rgba(0,204,102,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,204,102,.06) 1px,transparent 1px);background-size:auto,24px 24px,24px 24px;pointer-events:none}
+.rphero>*{position:relative}.rph-l{display:flex;flex-direction:column;justify-content:center;min-width:260px}
+.rph-k{font-size:13px;font-weight:700;color:#8fb39c;letter-spacing:.02em}
+.rph-big{border:0;background:none;padding:0;font:inherit;text-align:left;cursor:pointer;font-size:58px;font-weight:800;letter-spacing:-.035em;line-height:1.05;color:#2ee887;text-shadow:0 0 28px rgba(46,232,135,.35);margin:4px 0 8px;font-variant-numeric:tabular-nums}.rph-big.neg{color:#ff7a62;text-shadow:none}
+.rph-sub{display:flex;gap:8px;flex-wrap:wrap;font-size:15px;color:#8fb39c}.rph-sub b{color:#fff;font-variant-numeric:tabular-nums}
+.rph-r{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:16px}
+.rph-mini{display:flex;gap:10px}.rph-mini>*{border:1px solid rgba(0,204,102,.18);background:rgba(255,255,255,.04);border-radius:14px;padding:11px 14px;min-width:150px;text-align:left;font:inherit;color:inherit}.rph-mini button{cursor:pointer}.rph-mini button:hover{border-color:rgba(0,204,102,.5)}
+.rph-mini span{display:block;font-size:12px;color:#8fb39c}.rph-mini b{display:block;font-size:20px;color:#fff;font-variant-numeric:tabular-nums}.rph-mini b.amb{color:#ffc15c}.rph-mini em{display:block;font-style:normal;font-size:12px;color:#7f9a89}
+.rphero .rpper{background:rgba(255,255,255,.06)}
+@media(max-width:760px){.rph-big{font-size:44px}.rph-r{align-items:stretch}.rph-mini>*{flex:1;min-width:0}}
+.hhero{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:#0f1a14;border-radius:22px;padding:24px 28px;margin-bottom:14px;color:#e8f3ec;position:relative;overflow:hidden}
+.hhero::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 200px at 10% 0%,rgba(0,204,102,.2),transparent 70%),linear-gradient(rgba(0,204,102,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,204,102,.06) 1px,transparent 1px);background-size:auto,24px 24px,24px 24px;pointer-events:none}.hhero>*{position:relative}
+.hh-t{font-size:28px;font-weight:800;letter-spacing:-.02em;color:#fff;margin:4px 0 6px}.hh-t b.r{color:#ff7a62}.hh-t b.y{color:#ffc15c}.hh-t b.g{color:#2ee887}
+.hh-dots{display:flex;gap:8px}.hh-dots>div{border:1px solid rgba(0,204,102,.16);background:rgba(255,255,255,.04);border-radius:14px;padding:10px 14px;min-width:96px}.hh-dots b{display:block;font-size:22px;color:#fff}.hh-dots span{font-size:12px;color:#8fb39c}.hh-dots .hd{margin-bottom:4px}
+.hd{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}.hd.red{background:#ff5d45;box-shadow:0 0 0 3px rgba(255,93,69,.18)}.hd.yellow{background:#f0b13c;box-shadow:0 0 0 3px rgba(240,177,60,.18)}.hd.green{background:#00cc66;box-shadow:0 0 0 3px rgba(0,204,102,.18)}.hd.none{background:#b7c2bb}
+.hlist{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.hrow{display:grid;grid-template-columns:22px minmax(0,1fr) 120px 120px 110px 92px;align-items:center;gap:12px;width:100%;border:0;border-top:1px solid #eef2ef;background:none;font:inherit;text-align:left;color:var(--ink);padding:14px 18px;cursor:pointer}
+.hrow:hover{background:#f7faf8}.hrow.hh{cursor:default;border-top:0;background:#f7f9f8;font-size:12.5px;font-weight:650;color:var(--mut);padding:10px 18px}.hrow.hh:hover{background:#f7f9f8}
+.hn b{display:block;font-size:15.5px}.hn em{display:block;font-style:normal;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hrow .n{text-align:right;font-variant-numeric:tabular-nums}.hrow .n b{font-size:16px}.hrow .n i{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--mut)}.hrow .n i.up{color:var(--grn)}.hrow .n i.dn{color:var(--red)}
+.hx{text-align:right;color:var(--mut);font-size:18px;display:flex;align-items:center;justify-content:flex-end;gap:8px}.hfl{font-size:11.5px;font-weight:700;background:var(--reds);color:var(--red);border-radius:999px;padding:3px 8px}
+.hoff{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px dashed #cfd8d3;border-radius:16px;padding:14px 18px;margin-top:12px;font-size:14px;line-height:1.5}.hoff .hd{margin-top:5px}.hoff a{color:var(--ink)}.hoff span{color:var(--mut)}
+.hflag{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #eef2ef;font-size:14px;line-height:1.45}.hflag .hd{margin-top:5px}.hown{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:700;background:#eef3f0;border-radius:6px;padding:1px 7px}
+.hwin{font-size:14px;color:var(--grn);padding:5px 0}
+@media(max-width:860px){.hrow{grid-template-columns:22px minmax(0,1fr) 90px 28px}.hrow>span:nth-child(4),.hrow>span:nth-child(5){display:none}.hfl{display:none}.hh-dots{display:none}}
 </style>
 </head>
 <body>
@@ -1928,7 +1954,7 @@ function rptBiz(){if(!RPT.biz){rptLoadBiz();return `<div class="card"><div class
  const accts=(B.bank?.QueryResponse?.Account||[]);
  const cash=accts.filter(a=>a.AccountType==="Bank").reduce((s,a)=>s+(+a.CurrentBalance||0),0);
  const card=accts.filter(a=>a.AccountType==="Credit Card").reduce((s,a)=>s+(+a.CurrentBalance||0),0);
- const AR=rptAR(),arTot=AR.reduce((s,r)=>s+r.t,0),arLate=AR.reduce((s,r)=>s+r.t-r.b[0],0);
+ const AR=rptAR(),arTot=AR.reduce((s,r)=>s+r.t,0),arLate=AR.reduce((s,r)=>s+r.inv.filter(i=>new Date((i.DueDate||i.TxnDate)+"T23:59:00")<new Date()).reduce((a,i)=>a+(+i.Balance||0),0),0);
  const per=`<div class="rpper" role="group" aria-label="Time period">${RQ.map(([k,l])=>{const dis=/^q/.test(k)&&(+k[1]-1)*3>cm;return `<button class="${(RPT.per||"y")===k?"on":""}" ${dis?"disabled":""} onclick="rptPer('${k}')">${l}</button>`}).join("")}
   <select class="${/^m/.test(RPT.per||"")?"on":""}" onchange="rptPer(this.value)" aria-label="Pick a month"><option value="" ${/^m/.test(RPT.per||"")?"":"selected"} disabled>Month</option>${cols.map((c,i)=>`<option value="m${i}" ${RPT.per==="m"+i?"selected":""}>${esc(MN[i])}</option>`).join("")}</select></div>`;
  const tile=(l,v,sub,c,on)=>`<${on?"button":"div"} class="rpt" ${on?`onclick="${on}"`:""}><span>${l}</span><b style="${c?`color:${c}`:""}">${v}</b><em>${sub||""}</em></${on?"button":"div"}>`;
@@ -1936,8 +1962,10 @@ function rptBiz(){if(!RPT.biz){rptLoadBiz();return `<div class="card"><div class
  const cats=P.cats.map(c=>({...c,s:rSum(c.v,R)})).filter(c=>Math.abs(c.s)>0.5).sort((a,b)=>b.s-a.s),cmx=Math.max(1,...cats.map(c=>c.s));
  const k=v=>Math.abs(v)>=1000?(v<0?"−":"")+"$"+(Math.abs(v)/1000).toFixed(Math.abs(v)>=10000?0:1)+"k":mny(v);
  const bk=["Current","1–30","31–60","61–90","90+"],bc=["#cfe9da","#f3d79a","#eeb76a","#e48a5f","#c8402b"];
- return `<div class="rphd"><div class="s">Showing <b>${esc(R.lbl)}</b></div>${per}</div>
- <div class="rptr">${tile("Revenue",mny(rIn),esc(R.lbl),"","rptMonth(-1)")}${tile("Costs",mny(rOut),"Ads, IP, Masum, overhead","","rptMonth(-1)")}${tile("Profit",mny(rNet),rIn?`${mg}% margin`:"",rNet<0?"var(--red)":"var(--grn)","rptMonth(-1)")}${tile("Clients owe you",mny(arTot),arLate>0?`${mny(arLate)} past due`:"Nothing past due",arLate>0?"var(--amb)":"","document.getElementById('rpar').scrollIntoView({behavior:'smooth'})")}${tile("Cash in bank",mny(cash),card?`Amex card ${mny(Math.abs(card))}`:"")}</div>
+ return `<div class="rphero"><div class="rph-l"><div class="rph-k">Profit · ${esc(R.lbl)}</div><button class="rph-big ${rNet<0?"neg":""}" onclick="rptMonth(-1)">${mny(rNet)}</button>
+  <div class="rph-sub">${rIn?`<b>${mg}%</b> margin`:""}<span>·</span><b>${mny(rIn)}</b> in<span>·</span><b>${mny(rOut)}</b> out</div></div>
+  <div class="rph-r">${per}<div class="rph-mini"><button onclick="document.getElementById('rpar').scrollIntoView({behavior:'smooth'})"><span>Clients owe you</span><b class="${arLate>0?"amb":""}">${mny(arTot)}</b><em>${arLate>0?`${mny(arLate)} past due`:"Nothing past due"}</em></button><div><span>Cash in bank</span><b>${mny(cash)}</b><em>${card?`Amex card ${mny(Math.abs(card))}`:"&nbsp;"}</em></div></div></div></div>
+
  <div class="card rpch"><div class="rpchh"><h3>Month by month</h3><div class="s"><i class="lgd a"></i>Revenue <i class="lgd c"></i>Costs · click a month</div></div>
   <div class="rpbars">${cols.map((c,i)=>{const a=inc[i]||0,o=(cogs[i]||0)+(exp[i]||0),p=net[i]||0,on=i>=R.a&&i<=R.b;return `<button class="rpb ${on?"on":""}" onclick="rptMonth(${i})" aria-label="${esc(c)}: revenue ${mny(a)}, costs ${mny(o)}, profit ${mny(p)}"><span class="rpbb"><i class="a" style="height:${a/mx*100}%"></i><i class="c" style="height:${o/mx*100}%"></i></span><span class="rpbm">${esc(MN[i])}</span><span class="rpbp" style="color:${p<0?"var(--red)":"var(--grn)"}">${k(p)}</span></button>`}).join("")}</div></div>
  <div class="rpg2"><div class="card rpcol"><div class="rpchh"><h3>Where your money goes</h3><div class="s">${esc(R.lbl)} · ${mny(rOut)}</div></div>
@@ -2008,61 +2036,35 @@ function reports(){
  const tabs=own?`<div class="seg" style="display:inline-flex;background:#eef1ef;border-radius:12px;padding:4px;margin:4px 0 16px">${[["health","Client health"],["biz","Business"],["cp","Cost & profit"]].map(([k,l])=>`<button onclick="RPT.tab='${k}';render()" style="border:0;font:inherit;font-weight:700;padding:9px 18px;border-radius:9px;cursor:pointer;background:${RPT.tab===k?"#fff":"transparent"};color:${RPT.tab===k?"var(--ink)":"var(--mut)"};box-shadow:${RPT.tab===k?"0 1px 3px rgba(0,0,0,.08)":"none"}">${l}</button>`).join("")}</div>`:"";
  return `<h1>Reports</h1>${tabs}`+(RPT.tab==="biz"?rptBiz():RPT.tab==="cp"?costs().replace('<h1>Costs & profit</h1>',''):rptHealth())}
 function rptHealth(){if(!RPT.health){rptLoadHealth();return `<div class="card"><div class="s">Loading client health…</div></div>`}
- const H=RPT.health,rank={red:0,yellow:1,green:2,none:3},col={red:"var(--red)",yellow:"var(--amb)",green:"var(--grn)",none:"#9aa59f"},lbl={red:"Needs attention",yellow:"Watch",green:"Healthy",none:"No data yet"};
- const sorted=[...H].sort((a,b)=>(rank[a.status]??3)-(rank[b.status]??3)||String(a.name).localeCompare(b.name));
- const cnt=k=>H.filter(h=>h.status===k).length;
- const last=H.map(h=>h.updated_at).filter(Boolean).sort().pop();
- const num=(v,f)=>v==null?"–":f==="$"?money(v):Math.round(v).toLocaleString();
- const chg=(a,b,inv)=>{if(a==null||b==null||!b)return "";const p=Math.round((a-b)/b*100);const good=inv?p<0:p>0;return `<span style="font-size:12px;font-weight:700;color:${p===0?"var(--mut)":good?"var(--grn)":"var(--red)"}">${p>0?"▲":p<0?"▼":""}${Math.abs(p)}%</span>`};
- return `<div class="row" style="gap:10px;flex-wrap:wrap;margin-bottom:14px">${["red","yellow","green","none"].map(k=>`<div class="card" style="flex:1;min-width:120px;margin:0;padding:14px"><div class="s">${lbl[k]}</div><b style="font-size:26px;color:${col[k]}">${cnt(k)}</b></div>`).join("")}</div>
- <div class="s" style="margin:-4px 0 12px">${last?`Dave updated this ${new Date(last).toLocaleString("en-US",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})} · last 28 days vs the 28 before`:"Dave fills this in each morning from AgencyAnalytics. First update arrives tomorrow at 6 AM."}</div>
- <div class="list">${sorted.map(h=>{const d=h.data||{},L=d.leads||{},S2=d.spend||{},C=d.cpl||{};
-  return `<div class="card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between;gap:10px;align-items:flex-start">
-   <div class="grow"><div class="row" style="gap:8px;align-items:center"><span style="width:10px;height:10px;border-radius:50%;background:${col[h.status]||col.none};flex:none"></span><b style="font-size:16px">${esc(h.name)}</b></div>
-   <div class="s" style="white-space:normal;margin-top:4px">${esc(h.summary||(h.status==="none"?"No data sources connected in AgencyAnalytics yet. Jeremy needs to connect Google Ads, Google Business and GA4.":""))}</div></div>
-   <button class="btn" style="flex:none;padding:6px 12px" onclick="go('client',{id:'${h.cid}'})">Open</button></div>
-  ${d.leads?`<div class="row" style="gap:16px;flex-wrap:wrap;margin-top:12px">
-   <div><div class="s">Real leads</div><b style="font-size:20px">${num(L.now)}</b> ${chg(L.now,L.prev)}</div>
-   <div><div class="s">Ad spend</div><b style="font-size:20px">${num(S2.now,"$")}</b></div>
-   <div><div class="s">Cost per lead</div><b style="font-size:20px">${num(C.now,"$")}</b> ${chg(C.now,C.prev,1)}</div>
-   ${d.gbp?`<div><div class="s">Google calls</div><b style="font-size:20px">${num(d.gbp.calls)}</b></div>`:""}
-   ${d.reviews!=null?`<div><div class="s">New reviews</div><b style="font-size:20px">${num(d.reviews)}</b></div>`:""}</div>`:""}
-  ${(d.flags||[]).length?`<div style="margin-top:10px">${d.flags.map(f=>`<div class="row" style="gap:8px;padding:7px 0;border-top:1px solid var(--line);align-items:flex-start"><span style="width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none;background:${col[f.level]||col.yellow}"></span><div class="grow" style="font-size:14px;white-space:normal">${esc(f.text)}${f.owner?` <span class="s">· ${esc(f.owner)}</span>`:""}</div></div>`).join("")}</div>`:""}
-  ${(d.wins||[]).length?`<div style="margin-top:8px;font-size:14px;color:var(--grn);white-space:normal">★ ${d.wins.map(esc).join(" · ")}</div>`:""}
-  ${(d.missing||[]).length?`<div class="s" style="margin-top:8px;white-space:normal">Not connected: ${d.missing.map(esc).join(", ")}</div>`:""}
-  </div>`}).join("")}</div>`}
-async function qbcall(body){const {data:{session}}=await sb.auth.getSession();const r=await fetch(SB_URL+"/functions/v1/qbo",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify(body)});return r.json()}
-async function fillQB(){const el=document.getElementById("qbcard");if(!el||el.dataset.done)return;el.dataset.done=1;el.innerHTML='<div class="card s">Checking QuickBooks…</div>';
- const s=await qbcall({action:"status"}).catch(()=>({}));
- el.innerHTML=`<div class="card"><b>QuickBooks</b><div class="s" style="white-space:normal;margin:2px 0 8px">Brand Builders' own books. Invoices, payments and expenses sync with the Hub. Owner only.</div>
- ${!s.ready?`<div class="note">Waiting on the QuickBooks keys in Supabase (QBO_CLIENT_ID and QBO_CLIENT_SECRET).</div>`:s.connected?`<div class="erow"><div class="grow"><b>${esc(s.company||"Connected")}</b><div class="s">Connected</div></div><button class="btn" style="padding:6px 12px" onclick="qbOff()">Disconnect</button></div>`:`<div class="erow"><div class="grow"><b>Not connected</b><div class="s">Pick the Brand Builders company when Intuit asks</div></div><button class="btn p" style="padding:6px 14px" onclick="qbOn()">Connect QuickBooks</button></div>`}</div>`}
-async function qbOn(){const r=await qbcall({action:"start"});if(r.url)location.href=r.url;else toast(r.error||"Couldn't start QuickBooks sign-in")}
-async function qbOff(){if(!confirm("Disconnect QuickBooks from the Hub?"))return;await qbcall({action:"disconnect"});const el=document.getElementById("qbcard");if(el){delete el.dataset.done;fillQB()}}
-async function gcall(body){const {data:{session}}=await sb.auth.getSession();const r=await fetch(SB_URL+"/functions/v1/google",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify(body)});return r.json()}
-async function fillGoogle(){const el=document.getElementById("gcard");if(!el||el.dataset.done)return;el.dataset.done=1;el.innerHTML='<div class="card s">Checking Google…</div>';
- const s=await gcall({action:"status"}).catch(()=>({}));const A=s.accounts||[];
- const mail=A.find(a=>a.purpose==="mail"&&a.email!=="support@gobrandbuilders.com"),sup=A.find(a=>a.email==="support@gobrandbuilders.com"&&a.purpose==="mail"),cals=A.filter(a=>a.purpose==="calendar");
- const rm=(a)=>`<button class="btn" style="padding:6px 12px" onclick="gRemove('${a.email}','${a.purpose}')">Remove</button>`;
- el.innerHTML=`${s.ready?"":`<div class="note">Waiting on the Google keys in Supabase.</div>`}
- <div class="card"><b>Client emails</b><div class="s" style="white-space:normal;margin:2px 0 8px">Everything the Hub sends to clients goes out from this address: autopay setup, receipts, city requests, onboarding and team invites. Sign in with the support@ Google account when Google asks.</div>
- ${sup?`<div class="erow"><div class="grow"><b>support@gobrandbuilders.com</b><div class="s">Sending client emails</div></div><span class="s" style="color:var(--grn);font-weight:650">Connected</span>${rm(sup)}</div>`:`<div class="erow"><div class="grow"><b>support@gobrandbuilders.com</b><div class="s">Not connected. Client emails go out from alex@ until you connect it.</div></div><button class="btn p" style="padding:6px 14px" onclick="gConnect('mail','support@gobrandbuilders.com')">Connect</button></div>`}</div>
- <div class="card"><b>Email</b><div class="s" style="white-space:normal;margin:2px 0 8px">Lead emails, alerts and reports go out from this inbox, and replies from leads show up on their page in the Hub.</div>
- ${mail?`<div class="erow"><div class="grow"><b>${esc(mail.email)}</b><div class="s">${mail.reads?"Sending + logging replies":"Sending only. Reconnect so replies show in the Hub."}</div></div>${mail.reads?`<span class="s" style="color:var(--grn);font-weight:650">Connected</span>`:`<button class="btn p" style="padding:6px 14px" onclick="gConnect('mail','${esc(mail.email)}')">Reconnect</button>`}${rm(mail)}</div>`:`<div class="erow"><div class="grow"><b>alex@gobrandbuilders.com</b><div class="s">Connect so lead emails and replies are logged in the Hub</div></div><button class="btn p" style="padding:6px 14px" onclick="gConnect('mail','alex@gobrandbuilders.com')">Connect</button></div>`}</div>
- <div class="card"><b>Calendars checked for booking</b><div class="s" style="white-space:normal;margin:2px 0 8px">Any Google account works: Brand Builders, Fencing Unlimited, personal. Booking only offers times that are free on all of them. Only busy times are read, never details.</div>
- ${cals.map(a=>`<div class="erow"><div class="grow"><b>${esc(a.email)}</b><div class="s">${a.who?esc(a.who)+"'s calendar":""}</div></div>${rm(a)}</div>`).join("")||'<div class="s" style="padding:6px 0">None yet.</div>'}
- <button class="btn p" style="margin-top:10px" onclick="gConnect('calendar')">+ Connect a Google calendar</button></div>`}
-async function gRemove(email,purpose){if(!confirm("Remove "+email+"?"))return;await gcall({action:"disconnect",email,purpose});const el=document.getElementById("gcard");if(el){delete el.dataset.done;fillGoogle()}}
-async function gConnect(purpose,hint){const r=await gcall({action:"start",purpose,hint});if(r.url)location.href=r.url;else toast(r.error||"Couldn't start Google sign-in")}
-const _renderQB=render;render=function(){_renderQB();if(loaded&&document.getElementById("qbcard"))fillQB()};
-const _render2=render;render=function(){_render2();if(loaded&&document.getElementById("gcard"))fillGoogle()};
-(()=>{const q=new URLSearchParams(location.search).get("qbo");if(!q)return;history.replaceState(null,"",location.pathname);
- window.__gmsg=q.startsWith("connected:")?"QuickBooks connected: "+q.slice(10):q==="cancelled"?"QuickBooks sign-in was cancelled.":"QuickBooks didn't connect. Try again.";
- window.__gopen=true})();
-(()=>{const q=new URLSearchParams(location.search).get("google");if(!q)return;history.replaceState(null,"",location.pathname);
- window.__gmsg=q.startsWith("connected:")?"Google connected: "+q.slice(10):q==="cancelled"?"Google sign-in was cancelled.":"Google didn't connect. Try again.";
- window.__gopen=true})();
-// ---------- Dave: real drafts ----------
-async function askDave(ask){const {data:{session}}=await sb.auth.getSession();const r=await fetch(SB_URL+"/functions/v1/dave",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify({ask})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Dave couldn't write that");return j.text}
+ const H=RPT.health,rank={red:0,yellow:1,green:2,none:3},lbl={red:"Needs attention",yellow:"Watch",green:"Healthy",none:"Not connected"};
+ const cnt=k=>H.filter(h=>h.status===k).length,last=H.map(h=>h.updated_at).filter(Boolean).sort().pop();
+ const live=H.filter(h=>h.status!=="none").sort((a,b)=>(rank[a.status]??3)-(rank[b.status]??3)||String(a.name).localeCompare(b.name)),off=H.filter(h=>h.status==="none");
+ const per=(H.find(h=>h.data&&h.data.period)||{}).data?.period||"last 28 days";
+ const chg=(a,b,inv)=>{if(a==null||b==null||!b)return "";const p=Math.round((a-b)/b*100);const good=inv?p<0:p>0;return `<i class="${p===0?"":good?"up":"dn"}">${p>0?"▲":p<0?"▼":""}${Math.abs(p)}%</i>`};
+ const n=(v,f)=>v==null?"–":f?mny(v):Math.round(v).toLocaleString();
+ const one=s=>{s=String(s||"");const m=s.match(/^[^.!?]+[.!?]/);return m?m[0]:s};
+ return `<div class="hhero"><div><div class="rph-k">Client health · ${esc(per)}</div><div class="hh-t">${cnt("red")?`<b class="r">${cnt("red")}</b> need${cnt("red")===1?"s":""} attention`:"Nothing urgent"}${cnt("yellow")?` · <b class="y">${cnt("yellow")}</b> to watch`:""} · <b class="g">${cnt("green")}</b> healthy</div>
+  <div class="rph-sub">${last?`Updated by Dave ${new Date(last).toLocaleString("en-US",{weekday:"short",hour:"numeric",minute:"2-digit"})}`:"Updates every morning"} · last 28 days vs the 28 before</div></div>
+  <div class="hh-dots">${["red","yellow","green","none"].map(k=>`<div><i class="hd ${k}"></i><b>${cnt(k)}</b><span>${lbl[k]}</span></div>`).join("")}</div></div>
+ <div class="hlist"><div class="hrow hh"><span></span><span>Client</span><span class="n">Real leads</span><span class="n">Cost / lead</span><span class="n">Ad spend</span><span></span></div>
+ ${live.map(h=>{const d=h.data||{},L=d.leads||{},C=d.cpl||{},S2=d.spend||{},fl=(d.flags||[]).length;return `<button class="hrow" onclick="rptHOpen('${esc(h.cid)}')"><i class="hd ${h.status}"></i>
+  <span class="hn"><b>${esc(h.name)}</b><em>${esc(one(h.summary))}</em></span>
+  <span class="n"><b>${n(L.now)}</b>${chg(L.now,L.prev)}</span><span class="n"><b>${n(C.now,1)}</b>${chg(C.now,C.prev,1)}</span><span class="n"><b>${n(S2.now,1)}</b></span>
+  <span class="hx">${fl?`<span class="hfl">${fl} to fix</span>`:""}›</span></button>`}).join("")}</div>
+ ${off.length?`<div class="hoff"><i class="hd none"></i><div><b>${off.length} clients have no data connected yet:</b> ${off.map(h=>`<a href="#" onclick="rptHOpen('${esc(h.cid)}');return false">${esc(h.name)}</a>`).join(", ")}.<span> Their AgencyAnalytics dashboards exist, but Google Ads, Google Business and GA4 aren't hooked up. Jeremy needs to connect them.</span></div></div>`:""}`}
+function rptHOpen(cid){const h=(RPT.health||[]).find(x=>x.cid===cid);if(!h)return;const d=h.data||{},L=d.leads||{},C=d.cpl||{},S2=d.spend||{},G=d.gbp||{},B=d.breakdown||{};
+ const lv={red:"Needs attention",yellow:"Watch",green:"Healthy",none:"Not connected"}[h.status]||"";
+ const box=(l,v,sub)=>`<div><span>${l}</span><b>${v}</b>${sub?`<em>${sub}</em>`:""}</div>`;const nn=(v,f)=>v==null?"–":f?money2(v):Math.round(v).toLocaleString();
+ const own={Jeremy:"Jeremy",Cody:"Cody",Masum:"Masum",Meredith:"Meredith"};
+ stDrawer(`<div class="dh"><div><div class="dk"><i class="hd ${h.status}" style="display:inline-block;vertical-align:-1px;margin-right:6px"></i>${lv} · ${esc(d.period||"")}</div><h2>${esc(h.name)}</h2></div><button class="dx" onclick="stClose()" aria-label="Close">×</button></div><div class="db">
+ <p style="white-space:normal;margin-top:0;font-size:15px">${esc(h.summary||"")}</p>
+ ${h.status!=="none"?`<div class="rpdk">${box("Real leads",nn(L.now),L.prev!=null?`was ${nn(L.prev)}`:"")}${box("Cost per lead",nn(C.now,1),C.prev!=null?`was ${nn(C.prev,1)}`:"")}${box("Ad spend",nn(S2.now,1),S2.prev!=null?`was ${nn(S2.prev,1)}`:"")}</div>
+ <div class="dsec">Where the leads came from</div><div class="rpdk">${box("Google Ads calls",nn(B.ads_calls))}${box("Ad conversions",nn(B.ads_conv))}${box("Local Services",nn(B.lsa_leads))}${box("Google Business calls",nn(B.gbp_calls))}${box("Website forms",nn(B.forms))}</div>
+ <div class="dsec">Google Business</div><div class="rpdk">${box("Calls",nn(G.calls))}${box("Website clicks",nn(G.web))}${box("Directions",nn(G.dirs))}${box("New reviews",nn(d.reviews),d.rating?`${(+d.rating).toFixed(1)} stars`:"")}</div>`:""}
+ ${(d.flags||[]).length?`<div class="dsec">To fix</div>${d.flags.map(f=>`<div class="hflag ${f.level}"><i class="hd ${f.level==="red"?"red":"yellow"}"></i><div>${esc(f.text)}${f.owner?`<span class="hown">${esc(own[f.owner]||f.owner)}</span>`:""}</div></div>`).join("")}`:""}
+ ${(d.wins||[]).length?`<div class="dsec">Wins</div>${d.wins.map(w=>`<div class="hwin">★ ${esc(w)}</div>`).join("")}`:""}
+ ${(d.missing||[]).length?`<div class="dsec">Not connected</div><div class="s" style="white-space:normal">${d.missing.map(esc).join(", ")}</div>`:""}</div>
+ <div class="dfoot"><button class="btn" onclick="stClose();go('client',{id:'${esc(cid)}'})">Open client</button><button class="btn p" onclick="stClose()">Done</button></div>`)}
 function leadFacts(l){return [`Lead: ${l.n}`,l.biz&&`Business: ${l.biz}`,l.trade&&`Trade: ${l.trade}`,l.needs&&l.needs.length&&`Wants help with: ${l.needs.join(", ")}`,l.note&&`Their note: ${l.note}`,l.ad&&`Facebook ad they answered: ${l.ad}`,l.answers&&l.answers.length&&`Their form answers:\n${l.answers.map(x=>"- "+x.q+": "+x.a).join("\n")}`,`Came in from: ${l.src[0]}, ${ago(l.days).toLowerCase()}`,`Stage: ${l.step}`,l.texted&&`We already texted them once.`].filter(Boolean).join("\n")}
 textLead=async function(id){const l=S.leads.find(x=>x.id===id);const first=l.n.split(" ")[0];
  openSheet(`<h1 style="margin-top:0">Text ${esc(first)}</h1><div class="s" id="dvst" style="margin-bottom:8px">Dave is writing…</div><textarea class="fi" id="dvtxt" style="min-height:140px;width:100%">${esc(fillMsg(S.autos[0].msg,l))}</textarea>
