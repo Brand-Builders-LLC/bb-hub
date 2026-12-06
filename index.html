@@ -1329,6 +1329,27 @@ nav button{font-size:11px!important}nav button svg{width:26px!important;height:2
 .mval{font-style:normal;font-size:15px;color:#8a948e;margin-right:4px}
 .pcsub{display:flex;align-items:center;gap:12px;margin:0 0 14px}.pcsub span{display:block;font-size:13px;color:#7b867f;font-weight:600}.pcsub h1{margin:0!important;font-size:26px!important}
 }
+
+@media(max-width:700px){
+.phero{background:linear-gradient(150deg,#ffffff 0%,#f1faf4 55%,#dff5e8 100%);border-radius:24px;padding:16px 14px 14px;margin:2px 0 16px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,120,60,.07);position:relative;overflow:hidden}
+.phero::after{content:"";position:absolute;right:-40px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(0,204,102,.18),transparent 70%);pointer-events:none}
+.phtop2{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:0 4px 14px;position:relative;z-index:1}
+.phtop2 .pk{display:block;font-size:14px;font-weight:600;color:#00944a;margin-bottom:2px}
+.phtop2 h1{margin:0!important;font-size:32px!important;line-height:1.05}
+.phtop2 .pib{background:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.phtop2 .pib.dk{background:#1f2b24!important}
+.phst{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;position:relative;z-index:1}
+.phst.scroll{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px}.phst.scroll::-webkit-scrollbar{display:none}.phst.scroll button{flex:0 0 26%}
+.phst button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:#fff;border:1.5px solid transparent;border-radius:16px;padding:10px 12px;font:inherit;text-align:left;box-shadow:0 1px 2px rgba(0,0,0,.05);cursor:pointer;min-width:0;transition:transform .12s}
+.phst button:active{transform:scale(.97)}
+.phst b{font-size:24px;font-weight:800;letter-spacing:-.02em;color:#1f2b24;line-height:1.1}
+.phst span{font-size:13px;font-weight:600;color:#7b867f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.phst button.r b{color:#c8402b}.phst button.g b{color:#00994d}
+.phst button.on{background:#1f2b24;border-color:#1f2b24}
+.phst button.on b,.phst button.on span{color:#fff!important}
+.phst button.on.r b{color:#ff9a86!important}.phst button.on.g b{color:#2ee88a!important}
+}
+@media(max-width:700px){.phst span{white-space:normal!important;font-size:12.5px!important;line-height:1.2}.phero~.ttwrap .ttf{display:none!important}}
 </style>
 </head>
 <body>
@@ -1889,6 +1910,8 @@ function ldRefresh(){if(innerWidth<=700){const pl=document.getElementById("plist
 let PHQ=false;
 function phQ(){PHQ=!PHQ;render();if(PHQ)setTimeout(()=>{const e=document.querySelector(".psearch,.ttfind input");if(e)e.focus()},30)}
 const phIcon=(ic,on,lbl,dark)=>`<button class="pib ${dark?"dk":""}" onclick="${on}" aria-label="${lbl}">${svgI(ic)}</button>`;
+function phHero(title,kick,acts,tiles){return `<div class="phero"><div class="phtop2"><div><span class="pk">${kick}</span><h1>${title}</h1></div><div class="pacts">${acts}</div></div>
+ <div class="phst ${tiles.length>4?"scroll":""}">${tiles.map(([n,l,on,sel,tone])=>`<button class="${sel?"on":""} ${tone||""}" onclick="${on}"><b>${n}</b><span>${l}</span></button>`).join("")}</div></div>`}
 function phLeadSets(L){const open=L.filter(l=>!["Won","Lost"].includes(l.step)),notR=open.filter(l=>!l.call&&!l.em&&!l.welcomedAt&&!l.tx);
  return [["todo","To reach",notR],["work","Working",open.filter(l=>!notR.includes(l))],["calls","Calls",open.filter(l=>l.call)],["all","All",L]]}
 function phLeadRows(L,raw){const T=phLeadSets(L),f=LD.pf||"todo",A=(raw?L:(T.find(t=>t[0]===f)||T[0])[2]).slice().sort((a,b)=>(a.days||0)-(b.days||0));
@@ -1899,8 +1922,7 @@ function phLeadRows(L,raw){const T=phLeadSets(L),f=LD.pf||"todo",A=(raw?L:(T.fin
   return `<div class="plr" onclick="go('lead',{id:'${l.id}'})"><span class="ldav" style="background:${ldCol(l.n)}">${esc(ini(l.n))}</span><div class="grow"><div class="plt"><b>${esc(l.n)}</b><time>${age}</time></div><span>${esc([l.biz||l.city,src==="Facebook lead ad"?"Facebook":src].filter(Boolean).join(" · "))}</span>${st}</div>
   <div class="plact">${l.phone?`<a href="tel:${esc(l.phone)}" onclick="event.stopPropagation()" aria-label="Call">${svgI("phone")}</a><button onclick="event.stopPropagation();textLead('${l.id}')" aria-label="Text">${svgI("text")}</button>`:""}</div></div>`}).join("")}
 function phLeads(L){const T=phLeadSets(L),f=LD.pf||"todo";
- return `<div class="ptop"><h1>Leads</h1><div class="pacts">${phIcon("search","phQ()","Search")}${phIcon("mail","lmOpen()","Email leads",1)}</div></div>
- <div class="pseg">${T.map(([k,n,a])=>`<button class="${f===k?"on":""}" onclick="LD.pf='${k}';render()">${n}<b>${a.length}</b></button>`).join("")}</div>
+ return phHero("Leads",`${T[0][2].length} waiting on a first touch`,phIcon("search","phQ()","Search")+phIcon("mail","lmOpen()","Email leads",1),T.map(([k,n,a])=>[a.length,n,`LD.pf='${k}';render()`,f===k,k==="todo"&&a.length?"r":""]))+`
  ${PHQ||LD.q?`<input class="psearch" placeholder="Search leads" value="${esc(LD.q)}" oninput="LD.q=this.value;ldRefresh()">`:""}
  <div class="plist" id="plist">${phLeadRows(L)}</div>`}
 function ldCol(n){const P=["#3d6b55","#4d6577","#5f6b4a","#6a5f73","#4f6f6a","#6e6250"];let h=0;for(const ch of String(n))h=(h*31+ch.charCodeAt(0))>>>0;return P[h%P.length]}
@@ -1998,8 +2020,8 @@ function msgs(){seedMsgs();const allK=Object.keys(S.msgs).filter(k=>S.msgs[k].it
   const keys=allK.filter(k=>mf==="all"||(mf==="unread"?S.msgs[k].unread||S.msgs[k].handoff:msgName(k)[1].toLowerCase().startsWith(mf)));
   keys.sort((a,b)=>((S.msgs[b].handoff?2:0)+(S.msgs[b].unread?1:0))-((S.msgs[a].handoff?2:0)+(S.msgs[a].unread?1:0)));
   const ur=allK.filter(k=>S.msgs[k].unread||S.msgs[k].handoff).length;
-  return `${innerWidth<=700?`<div class="ptop"><h1>Messages</h1></div>`:"<h1>Messages</h1>"}
-  ${seg(mf,[["all","All"],["unread","Unread",ur],["lead","Leads"],["client","Clients"],["new","Callers"]],"mf")}
+  const cnt=t=>allK.filter(k=>msgName(k)[1].toLowerCase().startsWith(t)).length;
+  return `${innerWidth<=700?phHero("Messages",ur?`${ur} unread`:"Texts, calls and emails","",[[allK.length,"All","mf='all';render()",mf==="all"],[ur,"Unread","mf='unread';render()",mf==="unread",ur?"r":""],[cnt("lead"),"Leads","mf='lead';render()",mf==="lead"],[cnt("client"),"Clients","mf='client';render()",mf==="client"]]):`<h1>Messages</h1>${seg(mf,[["all","All"],["unread","Unread",ur],["lead","Leads"],["client","Clients"],["new","Callers"]],"mf")}`}
   <div class="lwrap"><div class="lgroup">${keys.map(k=>{const T=S.msgs[k],m=T.items[T.items.length-1],[n,ty]=msgName(k),un=T.unread||T.handoff;
     const prev=m.type==="vm"?"🎙 Voicemail · "+esc(m.t):(m.dir==="out"?(m.by==="Dave"?"Dave: ":"You: "):"")+esc(m.t);
     return `<button class="lrow mrow ${un?"un":""}" onclick="go('convo',{k:'${k}'})">${avl(n,ty,un)}<span class="lmid"><span class="mtop"><span class="lname">${esc(n)}<span class="mty"> · ${ty}</span></span><span class="mtime">${m.at.replace(/ \d+:\d+ [AP]M$/,"")}</span></span>${T.handoff?'<span class="mtags"><span class="pill r">Dave handed this to you · Call them</span></span>':""}<span class="mprev">${prev}</span></span></button>`}).join("")||'<div class="empty">Nothing here</div>'}</div></div>
@@ -2060,8 +2082,8 @@ function phClSets(){const all=S.clients.filter(c=>c.kind!=="parked");
  L=L.slice().sort((a,b)=>att(b)-att(a)||ov(b)-ov(a)||a.n.localeCompare(b.n));return {all,sets,L}}
 function phClSearch(v){CL.q=v;const e=document.getElementById("pclist");if(e){const {L}=phClSets();e.innerHTML=L.length?phClRows(L):'<div class="pempty">No clients here.</div>'}}
 function phClients(){const {all,sets,L}=phClSets(),f=CL.pf||"all";
- return `<div class="ptop"><h1>Clients</h1><div class="pacts">${phIcon("search","phQ()","Search")}</div></div>
- <div class="pseg">${sets.map(([k,n,a])=>`<button class="${f===k?"on":""}" onclick="CL.pf='${k}';render()">${n}<b>${a.length}</b></button>`).join("")}</div>
+ const win=all.filter(c=>{const h=HOF(c.id);return h&&h.status==="green"}).length;
+ return phHero("Clients",`${all.filter(c=>c.kind==="live").length} live · ${win} winning`,phIcon("search","phQ()","Search"),sets.map(([k,n,a])=>[a.length,n==="Needs attention"?"Need help":n,`CL.pf='${k}';render()`,f===k,k==="att"&&a.length?"r":""]))+`
  ${PHQ||CL.q?`<input class="psearch" placeholder="Search clients" value="${esc(CL.q||"")}" oninput="phClSearch(this.value)">`:""}
  <div class="plist" id="pclist">${L.length?phClRows(L):'<div class="pempty">No clients here.</div>'}</div>`}
 function clients(){if(innerWidth<=700){clEnsureH();if(filt!=="all"){CL.pf=filt==="onboarding"?"onb":"all";filt="all"}return phClients()}clEnsureH();if(filt!=="all"){CL.f=filt;filt="all"}
@@ -2528,8 +2550,9 @@ function chat(){if(!TT.loaded)ttLoad();TT.mob=innerWidth<860;const k=ttCounts();
   <div class="ttlist" id="ttlist">${TT.loaded?ttList():`<div class="ttempty">Loading…</div>`}</div></div>`;
  const sel=TT.sel||(TT.mob?null:"general");
  const right=`<div class="ttr" id="ttr">${sel&&TT.loaded?ttConv(sel):`<div class="ttempty">Pick a conversation.</div>`}</div>`;
- if(TT.mob)return `<div class="ptop"><h1>Team talk</h1><div class="pacts">${phIcon("search","phQ()","Search")}${phIcon("plus","ttNew()","New topic",1)}</div></div>
- <div class="ttwrap ${sel?"showr":"showl"}">${left.replace('<div class="ttfind">',PHQ||TT.q?'<div class="ttfind">':'<div class="ttfind" style="display:none">')}${right}</div>`;
+ if(TT.mob){const A=Object.values(TT.th),cnt=f=>A.filter(t=>f==="me"?(t.status==="open"&&t.assignee===ttMe())||(ttInvolved(t)&&ttUnread(t)):f==="unread"?ttInvolved(t)&&ttUnread(t):f==="open"?t.status==="open"&&(t.assignee||t.ref_kind==="topic"):f==="done"?t.status==="done":true).length;
+ return phHero("Team talk",k.need?`${k.need} waiting on you`:"Talk about any client or blog",phIcon("search","phQ()","Search")+phIcon("plus","ttNew()","New topic",1),[["me","For me"],["unread","Unread"],["open","Open"],["all","All"],["done","Done"]].map(([f,l])=>[cnt(f),l,`TT.f='${f}';ttPage()`,TT.f===f,f==="me"&&cnt(f)?"g":""]))
+ +`<div class="ttwrap ${sel?"showr":"showl"}">${left.replace('<div class="ttfind">',PHQ||TT.q?'<div class="ttfind">':'<div class="ttfind" style="display:none">')}${right}</div>`}
  return `<div class="tttop"><div class="row" style="gap:10px;align-items:center"><div><h1 style="margin:0">Team talk</h1><div class="s">Talk about any client, blog, city page or deliverable. Tag people with @. Set who it's waiting on. Mark it done.</div></div></div><button class="btn p" onclick="ttNew()">New topic</button></div>
  <div class="ttwrap ${TT.mob?(sel?"showr":"showl"):""}">${left}${right}</div>`}
 function ttPage(){if(stack[stack.length-1].v==="chat")render();else tab("chat")}
