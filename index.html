@@ -1628,7 +1628,7 @@ function client(p){clEnsureH();const c=C(p.id);if(!c)return `<div class="empty">
  const tel=n=>n?`tel:${n.replace(/[^\d+]/g,"")}`:"";
  const hero=`<div class="clhero"><div class="clid"><!--BACK-->${clLogo(c,"big")}<div class="clnm"><h1>${esc(c.n)}</h1><div class="clkick">${esc(kind)}${c.live?" · since "+esc(c.live):""}${loc?" · "+esc(loc):""}</div>
   <div class="clct">${ct.name?`<span>${esc(ct.name)}</span>`:""}${ct.phone||ct.ophone?`<a href="${tel(ct.phone||ct.ophone)}">${svgI("phone")}${esc(ct.phone||ct.ophone)}</a>`:""}${ct.email?`<a href="mailto:${esc(ct.email)}">${svgI("mail")}${esc(ct.email)}</a>`:""}${dom?`<a href="${esc(c.url.startsWith("http")?c.url:"https://"+c.url)}" target="_blank" rel="noopener">${svgI("globe")}${esc(dom)}</a>`:""}</div></div></div>
-  <div class="clhside"><div class="clhr">${c.kind==="siteonly"?"":`<div><span>Real leads</span><b>${L.now!=null?L.now:"–"}</b>${L.prev!=null?clDelta(L.now,L.prev,1):""}</div><div><span>Cost / lead</span><b>${Cp.now!=null?money(Cp.now):"–"}</b>${Cp.prev!=null?clDelta(Cp.now,Cp.prev,0):""}</div>`}${can.costs()?`<div><span>Monthly fee</span><b>${money(cost.fee)}</b><em>${money(cost.fee-cost.wl)} profit</em></div>`:""}</div>
+  <div class="clhside"><div class="clhr">${c.kind==="siteonly"?"":`<div><span>Real leads</span><b>${L.now!=null?L.now:"–"}</b>${L.prev!=null?clDelta(L.now,L.prev,1):""}</div><div><span>Cost / lead</span><b>${Cp.now!=null?money(Cp.now):"–"}</b>${Cp.prev!=null?clDelta(Cp.now,Cp.prev,0):""}</div>`}${can.costs()?`<div><span>We charge</span><b>${money(cost.fee)}</b><em>a month</em></div>${cost.wl?`<div><span>IP charges us</span><b>${money(cost.wl)}</b><em>a month</em></div>`:""}`:""}</div>
   <div class="clacts"><button onclick="go('convo',{k:'${c.id}'})">${svgI("text")}Text</button><button onclick="${ct.email?`location.href='mailto:${esc(ct.email)}'`:"toast('No email on file')"}">${svgI("mail")}Email</button><button onclick="go('dlv',{id:'${c.id}'})">${svgI("check")}Deliverables</button><button onclick="CL.tab='content';render()">${svgI("pen")}Content</button>${role==="owner"?`<button onclick="kcOpen('${c.id}')">${svgI("mail")}Send check-in</button>`:""}</div></div></div>`;
  const T=[["ov","Overview"],["work",`This month`],["content","Content"],["co","Company"],...(can.leads()?[["msgs","Messages"]]:[]),["photos","Photos"],["notes","Notes"],...(role==="owner"?[["bill","Billing"]]:[])];
  if(!T.some(t=>t[0]===CL.tab))CL.tab="ov";
@@ -1746,7 +1746,7 @@ function clientOld(p){
     !onb&&["flag","Waiting on client",askOpen(c.id).length?`${askOpen(c.id).length} request${askOpen(c.id).length>1?"s":""} out`:"Nothing","jump('sec-asks')",askOpen(c.id).some(askFell)?"r":""],
     !onb&&["star","Everything we've done",`${actOf(c).length} logged`,"jump('sec-act')"],
     ["note","Team notes",`${notes} note${notes===1?"":"s"}`,"jump('sec-notes')"],
-    can.costs()?["money","Money",`${money(cost.fee)}/mo · profit ${money(cost.fee-cost.wl)}`,"go('costs')"]:["pen","Package",(PK[c.pkg]||{}).n||"Custom",`go('dlv',{id:'${c.id}'})`]
+    can.costs()?["money","Money",`We charge ${money(cost.fee)}/mo${cost.wl?` · IP ${money(cost.wl)}/mo`:""}`,"go('costs')"]:["pen","Package",(PK[c.pkg]||{}).n||"Custom",`go('dlv',{id:'${c.id}'})`]
   ].filter(Boolean);
   const head=headCard({kick:`${kind}${c.pkg&&PK[c.pkg]?" · "+PK[c.pkg].n:""}${c.live?" · Live since "+c.live:""}`,title:esc(c.n),
     sub:[dom?`<a href="#" onclick="return false" style="color:var(--grn)">${esc(dom)}</a>`:"",c.contact?esc(c.contact):"",c.src?"Source: "+esc(c.src):""].filter(Boolean).join(" · "),
@@ -2539,7 +2539,7 @@ function rptMasum(R){const y=RPT.biz.y,ms=[];for(let i=R.a;i<=R.b;i++)ms.push(y*
 
 function reports(){
  const own=role==="owner",money=can.costs();
- const T=[["plan","Dave's game plan"],["health","Client health"],...(money?[["biz","Business"],["cp","Cost & profit"]]:[])];if(!T.some(t=>t[0]===RPT.tab))RPT.tab="plan";
+ const T=[["plan","Dave's game plan"],["health","Client health"],...(money?[["biz","Business"]]:[]),...(own?[["cp","Cost & profit"]]:[])];if(!T.some(t=>t[0]===RPT.tab))RPT.tab="plan";
  const tabs=`<div class="seg" style="display:inline-flex;background:#eef1ef;border-radius:12px;padding:4px;margin:4px 0 16px">${T.map(([k,l])=>`<button onclick="RPT.tab='${k}';render()" style="border:0;font:inherit;font-weight:700;padding:9px 18px;border-radius:9px;cursor:pointer;background:${RPT.tab===k?"#fff":"transparent"};color:${RPT.tab===k?"var(--ink)":"var(--mut)"};box-shadow:${RPT.tab===k?"0 1px 3px rgba(0,0,0,.08)":"none"}">${l}</button>`).join("")}</div>`;
  return `<h1>${own?"Brand Builders":"Insight"}</h1><div class="s" style="margin:-6px 0 12px">${own?"Everything about the business in one place: what to do for each client, what's working and how to grow.":"What to do for every client this week, and how each one is doing."}</div>${tabs}`+(RPT.tab==="plan"?rptPlan():RPT.tab==="biz"?rptBiz():RPT.tab==="cp"?costs().replace('<h1>Costs & profit</h1>',''):rptHealth())}
 const AD={c:null,b:null,st:null,loading:0};
