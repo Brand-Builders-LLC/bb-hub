@@ -933,6 +933,57 @@ header #role{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,2
 .rcd{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}.rcd .wstb{margin:0}.rcd b{color:#111}
 .mistop{display:flex;align-items:center;gap:12px;margin-bottom:12px}.mistop .misk{margin:0}.mis .pgback{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff}
 .mish{color:#fff;margin:0 0 10px;font-size:36px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+
+/* team talk */
+.tttop{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.ttwrap{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}
+.ttl,.ttr{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ttl{position:sticky;top:12px;max-height:calc(100vh - 150px);display:flex;flex-direction:column}
+.ttf{display:flex;gap:6px;flex-wrap:wrap;padding:12px 12px 8px}
+.ttf button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font:inherit;font-size:13px;font-weight:600;color:var(--mut);cursor:pointer}
+.ttf button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ttfind{display:grid;grid-template-columns:1fr 130px;gap:6px;padding:0 12px 10px;border-bottom:1px solid var(--line)}
+.ttfind input,.ttfind select{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:13px;min-width:0;background:#fff}
+.ttlist{overflow:auto}
+.tti{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 14px;font:inherit;cursor:pointer;position:relative;align-items:flex-start}
+.tti:hover{background:var(--bg)}.tti.on{background:var(--grns)}
+.tti .av{flex:none}.ttit{display:flex;justify-content:space-between;gap:8px}.ttit b{font-size:14px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ttit span{font-size:12px;color:var(--mut);white-space:nowrap}
+.ttsn{font-size:13px;color:var(--mut);margin-top:3px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:240px}
+.tti.un .ttit b,.tti.un .ttsn{color:var(--ink);font-weight:700}
+.ttdot{position:absolute;right:12px;bottom:14px;width:9px;height:9px;border-radius:50%;background:var(--acc)}
+.ttpills{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.ttpills em{font-style:normal;font-size:11.5px;font-weight:600;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--mut)}
+.ttpills em.ttme{background:var(--ambs);border-color:#f1d7a8;color:var(--amb)}.ttpills em.ok{background:var(--grns);border-color:#bfe8d0;color:var(--grn)}
+.ttempty{padding:22px 16px;color:var(--mut);font-size:14px;text-align:center}
+.tthd{display:flex;gap:10px;align-items:flex-start;padding:16px 18px 6px}.tthd h2{margin:2px 0 0;font-size:20px}
+.ttkick{font-size:13px;font-weight:650;color:var(--grn)}.ttkick a{color:var(--grn);text-decoration:none}
+.ttctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 18px 12px;border-bottom:1px solid var(--line)}
+.ttconv.sm .ttctl{padding:0 0 10px}
+.ttsel{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 10px;font-size:12.5px;color:var(--mut);background:#fff}
+.ttsel select,.ttsel input{border:0!important;box-shadow:none!important;outline:0;font:inherit;font-size:13px;font-weight:650;color:var(--ink);background:transparent;padding:3px 2px}
+.ttdone{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+.ttdone:hover{border-color:var(--grn);color:var(--grn)}.ttdone.on{background:var(--grns);color:var(--grn);border-color:#bfe8d0}
+.ttmsgs{padding:6px 18px 8px;max-height:calc(100vh - 380px);min-height:220px;overflow:auto}
+.ttconv.sm .ttmsgs{padding:0;max-height:420px;min-height:0}
+.ttday{display:flex;align-items:center;gap:10px;margin:14px 0 6px;color:var(--mut);font-size:12px;font-weight:650}.ttday:before,.ttday:after{content:"";flex:1;height:1px;background:var(--line)}
+.ttmsg{display:flex;gap:10px;padding:7px 0 2px}.ttmsg.cont{padding-top:0}.ttg{width:32px;flex:none}
+.ttwho{display:flex;gap:8px;align-items:baseline}.ttwho b{font-size:14px}.ttwho span{font-size:12px;color:var(--mut)}
+.tttx{font-size:14.5px;line-height:1.5;color:var(--ink);word-break:break-word}.tttx a{color:var(--grn)}
+.ttmn{color:var(--grn);background:var(--grns);border-radius:5px;padding:0 3px;font-weight:700}.ttmn.ttme{background:#fff1c9;color:#7a5200}
+.ttev{font-size:12.5px;color:var(--mut);text-align:center;padding:6px 0}.ttev .ttmn{background:none;padding:0}
+.ttcomp{position:relative;border-top:1px solid var(--line);padding:12px 18px 14px}.ttconv.sm .ttcomp{padding:10px 0 0}
+.ttcomp textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;font-size:14.5px;resize:none;min-height:46px;outline:none}
+.ttcomp textarea:focus{border-color:var(--grn);box-shadow:0 0 0 3px var(--grns)}
+.ttbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.tttags{display:flex;gap:5px;flex-wrap:wrap}.tttags button{border:0;background:var(--bg);border-radius:8px;padding:5px 8px;font:inherit;font-size:12.5px;font-weight:600;color:var(--mut);cursor:pointer}.tttags button:hover{color:var(--grn)}
+.ttsend{border:0;background:var(--ink);color:#fff;border-radius:10px;padding:9px 18px;font:inherit;font-weight:700;cursor:pointer}.ttsend:hover{background:var(--grn)}
+.tthint{font-size:11.5px;color:var(--mut);margin-top:6px}
+.ttpop{display:none;position:absolute;bottom:100%;left:18px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(20,40,30,.14);padding:6px;z-index:20;min-width:200px}
+.ttpop.on{display:block}.ttpop button{display:flex;gap:8px;align-items:center;width:100%;border:0;background:none;padding:7px 8px;border-radius:8px;font:inherit;font-size:14px;cursor:pointer;text-align:left}.ttpop button:first-child,.ttpop button:hover{background:var(--grns)}
+.ttpop .av{width:24px;height:24px;font-size:11px}
+.ttemb{padding:14px 16px}.ttopen{display:inline-block;margin-top:10px;font-size:13px;font-weight:650;color:var(--grn);text-decoration:none}
+.ttlab{display:block;font-size:13px;font-weight:650;margin-bottom:10px}.ttlab input,.ttlab select,.ttlab textarea{display:block;width:100%;box-sizing:border-box;margin-top:5px;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;font-size:14px;font-weight:400}
+@media(max-width:860px){.ttwrap{grid-template-columns:1fr}.ttwrap.showr .ttl{display:none}.ttwrap.showl .ttr{display:none}.ttl{position:static;max-height:none}.ttmsgs{max-height:none}}
 </style>
 </head>
 <body>
@@ -1219,7 +1270,7 @@ function writer(){const M=NOWM+wm,cos=wCos(),cl=cos.filter(c=>!c.own),own=cos.fi
  const ww=k=>{const a=S.work.filter(w=>w.m===NOWM&&w.t.startsWith(k));return `${a.filter(w=>w.done).length} of ${a.length} done`};
  const L=invLines(),tot=L.reduce((s,x)=>s+x[2],0);
  const head=headCard({kick:"Writer board",title:`${PEOPLE.masuum.n}'s board`,sub:"Tap a block to manage it. Everything you check off shows up for the team right away.",
-  acts:[["Plan topics","pen","planTopics()",1],["Team chat","text","tab('chat')"]],
+  acts:[["Plan topics","pen","planTopics()",1],["Team talk","text","tab('chat')"]],
   extra:`<div class="seg" style="margin-top:16px">${[0,1,2].map(i=>`<button class="${wm===i?"on":""}" onclick="wm=${i};render()">${MN[(NOWM+i)%12]}</button>`).join("")}</div>`,
   tiles:[["pen","Blogs",`${bs.live} of ${bs.all} published${bs.need?` · ${bs.need} need a topic`:""}`,"wBlogs()",bs.need?"r":""],
    ["pin","City pages",`${cpub} published this month${cneed?` · ${cneed} need cities`:""}`,"wCities()",cneed?"r":""],
@@ -1337,7 +1388,7 @@ const finTxt=w=>w.fin?` · then ${PEOPLE[w.fin].n} publishes`:"";
 const isOver=w=>!w.done&&w.due<TODAY;
 const me=()=>role==="owner"?"alex":role;
 const seesAll=()=>role!=="masuum";
-const can={leads:()=>role!=="masuum",costs:()=>["owner","lead","dom"].includes(role)};
+const can={leads:()=>role!=="masuum",costs:()=>role==="owner"};
 function go(v,p={}){quietClose();stack.push({v,...p});render();toTop()}
 function back(){if(stack[stack.length-1]&&stack[stack.length-1].v==='studio'&&ST.t==='photos'&&PL.open){PL.open='';render();return}quietClose();if(stack.length>1)stack.pop();render();toTop()}
 function tab(v){quietClose();stack=v==="home"?[{v}]:[{v:"home"},{v}];render();toTop()}
@@ -1398,7 +1449,7 @@ function home(){if(role==="masuum"&&!ISPH())return masumHome();if(role==="masuum
     hub("report","Brand Builders","Dave's game plan, clients, money and growth","stack=[{v:'reports'}];render()",null,0,`Updated by Dave daily`),
     can.leads()&&hub("msg","Messages","Texts, calls and voicemails","go('msgs')",null,0,`<b>${unreadTotal()}</b> unread`),
     hub("blog","Content studio","Blogs, city pages, citations and posts","go('studio')",null,0,""),
-    hub("chat","Team","Chat and notes","tab('chat')",null,0,(S.chat.length?`Last: <b>${(PEOPLE[S.chat[S.chat.length-1].who]||{n:""}).n}</b>`:"No messages yet")),
+    hub("chat","Team talk","Conversations on clients, blogs and deliverables","tab('chat')",null,0,(k=>k.need||k.unread?`<b>${k.need}</b> waiting on you · <b>${k.unread}</b> unread`:"All caught up")(ttCounts())),
     false
   ].filter(Boolean);
   const ord=hubOrder(),kOf=h=>(h.match(/data-k="([^"]+)"/)||[])[1]||"";tiles.sort((a,b)=>{const ia=ord.indexOf(kOf(a)),ib=ord.indexOf(kOf(b));return (ia<0?99:ia)-(ib<0?99:ib)});
@@ -1409,13 +1460,12 @@ function home(){if(role==="masuum"&&!ISPH())return masumHome();if(role==="masuum
   const top=(AD.b&&(AD.b.this_month||[])[0])||(AD.c&&(AD.c.team_focus||[])[0])||"";
   const mon=`<div class="ohm">${[["Monthly revenue",money(rev)],["Monthly profit",money(prof)],["Paying clients",paying.length],["Leads this week",wk]].map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join("")}</div>`;
   const head=headCard({kick:"Brand Builders · Owner",title:`${g}, Alex`,sub:top?`<b>Dave says:</b> ${esc(top)}`:"Here's where everything stands.",
-   acts:[["Email leads","mail","tab('leads');setTimeout(lmOpen,60)",1],["Game plan","report","stack=[{v:'reports'}];render()"],["Clients","pin","filt='all';tab('clients')"],["Team chat","text","tab('chat')"]],
    extra:mon+`<div class="s" style="margin:16px 0 6px;font-weight:650;color:var(--ink)">Team this month</div>${teamBar()}`,
    tiles:[["flag","New leads",`${notR} not reached yet · ${wk} this week`,"tab('leads')"],["check","Deliverables",over.length?`${over.length} overdue across the team`:`${done} of ${all.length} done`,"tab('work')",over.length?"r":""],["cal","Calls booked",nextCall?`Next: ${fmtD(nextCall.day).split(",")[0]} ${nextCall.time}`:"No calls booked yet","go('calls')"],
-    ["key","Onboarding",`${ob.length} new client${ob.length===1?"":"s"} getting set up`,"filt='onboarding';tab('clients')"],["text","Messages",`${unreadTotal()} unread`,"go('msgs')"],["report","Dave's game plan",AD.c&&AD.c.at?`Updated ${fmtS(new Date(AD.c.at))}`:"See what to do next","stack=[{v:'reports'}];render()"]]});
+    ["text","Team talk",(k=>k.need||k.unread?`${k.need} waiting on you · ${k.unread} unread`:"Talk about any client or blog")(ttCounts()),"tab('chat')"],["text","Messages",`${unreadTotal()} unread`,"go('msgs')"],["report","Dave's game plan",AD.c&&AD.c.at?`Updated ${fmtS(new Date(AD.c.at))}`:"See what to do next","stack=[{v:'reports'}];render()"]]});
   return head+`<h2 style="margin-top:22px">Everything</h2>
   ${AIFEED.length&&role==="owner"?`<div class="homegrid"><div><div class="hubs">${tiles.join("")}</div></div><div><div style="height:10px"></div>${aiPanel()}</div></div>`:`<div class="hubs wide">${tiles.join("")}</div>`}<div class="hubtip">Drag the squares to put them where you want them.${hubOrder().length?` <a href="#" onclick="hubReset();return false">Reset order</a>`:""}</div>
-  <div class="proto">Prototype: leads and clients are your real JobNimbus records. Tasks, chat, Dave's activity and dollar amounts are sample.</div>`;
+`;
 }
 const HIC={blog:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>',msg:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',phone:'<path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',leads:'<path d="M12 3v18M3 12h18"/>',onb:'<path d="M4 12l5 5L20 6"/>',clients:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.3-5 6.5-5s5.7 1.5 6.5 5M16 4.5a3.5 3.5 0 0 1 0 7"/>',work:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9l2 2 4-4M8 16h8"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',report:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',money:'<path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>'};
 const AIC={bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',phone:'<path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/>',text:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',report:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',check:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',key:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L21 2M17 6l3 3"/>',note:'<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',money:'<path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',doc:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',star:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'};
@@ -1650,7 +1700,7 @@ function client(p){clEnsureH();const c=C(p.id);if(!c)return `<div class="empty">
  const tel=n=>n?`tel:${n.replace(/[^\d+]/g,"")}`:"";
  const hero=`<div class="clhero"><div class="clid"><!--BACK-->${clLogo(c,"big")}<div class="clnm"><h1>${esc(c.n)}</h1><div class="clkick">${esc(kind)}${c.live?" · since "+esc(c.live):""}${loc?" · "+esc(loc):""}</div>
   <div class="clct">${ct.name?`<span>${esc(ct.name)}</span>`:""}${ct.phone||ct.ophone?`<a href="${tel(ct.phone||ct.ophone)}">${svgI("phone")}${esc(ct.phone||ct.ophone)}</a>`:""}${ct.email?`<a href="mailto:${esc(ct.email)}">${svgI("mail")}${esc(ct.email)}</a>`:""}${dom?`<a href="${esc(c.url.startsWith("http")?c.url:"https://"+c.url)}" target="_blank" rel="noopener">${svgI("globe")}${esc(dom)}</a>`:""}</div></div></div>
-  <div class="clhside"><div class="clhr">${c.kind==="siteonly"?"":`<div><span>Real leads</span><b>${L.now!=null?L.now:"–"}</b>${L.prev!=null?clDelta(L.now,L.prev,1):""}</div><div><span>Cost / lead</span><b>${Cp.now!=null?money(Cp.now):"–"}</b>${Cp.prev!=null?clDelta(Cp.now,Cp.prev,0):""}</div>`}${can.costs()?`<div><span>We charge</span><b>${money(cost.fee)}</b><em>a month</em></div>${cost.wl?`<div><span>IP charges us</span><b>${money(cost.wl)}</b><em>a month</em></div>`:""}`:""}</div>
+  <div class="clhside"><div class="clhr">${c.kind==="siteonly"?"":`<div><span>Real leads</span><b>${L.now!=null?L.now:"–"}</b>${L.prev!=null?clDelta(L.now,L.prev,1):""}</div><div><span>Cost / lead</span><b>${Cp.now!=null?money(Cp.now):"–"}</b>${Cp.prev!=null?clDelta(Cp.now,Cp.prev,0):""}</div>`}${can.costs()?`<div><span>We charge</span><b>${money(cost.fee)}</b><em>a month</em></div>${cost.wl?`<div><span>IP charges us</span><b>${money(cost.wl)}</b><em>a month</em></div>`:""}`:`<div><span>Plan</span><b style="font-size:18px">${esc(kind)}</b></div>`}</div>
   <div class="clacts"><button onclick="go('convo',{k:'${c.id}'})">${svgI("text")}Text</button><button onclick="${ct.email?`location.href='mailto:${esc(ct.email)}'`:"toast('No email on file')"}">${svgI("mail")}Email</button><button onclick="go('dlv',{id:'${c.id}'})">${svgI("check")}Deliverables</button><button onclick="CL.tab='content';render()">${svgI("pen")}Content</button>${role==="owner"?`<button onclick="kcOpen('${c.id}')">${svgI("mail")}Send check-in</button>${role==="owner"?(c.kind==="parked"?`<button onclick="clPark('${c.id}',0)">Bring back</button>`:`<button onclick="clPark('${c.id}',1)">Put on hold</button>`):""}`:""}</div></div></div>`;
  const T=[["ov","Overview"],["work",`This month`],["content","Content"],["co","Company"],...(can.leads()?[["msgs","Messages"]]:[]),["photos","Photos"],["notes","Notes"],...(role==="owner"?[["bill","Billing"]]:[])];
  if(!T.some(t=>t[0]===CL.tab))CL.tab="ov";
@@ -1931,13 +1981,136 @@ function work(p){
 }
 let wf="all", wg="client";
 
-function chat(){return `<h1>Team</h1><div class="card">${S.chat.map(m=>`<div class="msg">${av(m.who)}<div class="grow"><div class="who">${PEOPLE[m.who].n}<span class="when">${m.at}</span></div>${esc(m.t)}</div></div>`).join("")}
-  <div class="compose"><input id="cin" placeholder="Message the team… use @ to mention" onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">Send</button></div></div>`}
-function sendChat(){const v=$("#cin").value.trim();if(!v)return;S.chat.push({who:me(),t:v,at:"Just now"});render()}
-
-function thread(key){const a=S.comments[key]||[];return `<div class="card">${a.map(m=>`<div class="msg">${av(m.who)}<div class="grow"><div class="who">${PEOPLE[m.who].n}<span class="when">${m.at}</span></div>${esc(m.t)}</div></div>`).join("")||`<div class="s" style="padding-bottom:4px">No notes yet.</div>`}
-  <div class="compose"><input id="t_${key}" placeholder="Add a note… @ to mention" onkeydown="if(event.key==='Enter')addNote('${key}')"><button onclick="addNote('${key}')">Add</button></div></div>`}
-function addNote(k){const el=document.getElementById("t_"+k);const v=el.value.trim();if(!v)return;(S.comments[k]=S.comments[k]||[]).push({who:me(),t:v,at:"Just now"});if(sheetOpen)openItem(k);else render()}
+// ================= TEAM TALK: threads on anything, @mentions, waiting-on, done, live =================
+const TT={th:{},msgs:{},reads:{},loaded:false,loading:false,sel:null,f:"me",q:"",cf:"",mob:false};
+const TTP=["alex","lead","dom","web","masuum"];
+const TTN={alex:"Alex",lead:"Jeremy",dom:"Meredith",web:"Cody",masuum:"Masum"};
+const ttMe=()=>me();
+const ttT=d=>new Date(d);
+function ttWhen(d){d=ttT(d);const n=new Date(),m=(n-d)/6e4;if(m<1)return "now";if(m<60)return Math.floor(m)+"m";const sd=d.toDateString()===n.toDateString();if(sd)return d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});if(m<7*1440)return d.toLocaleDateString("en-US",{weekday:"short"});return fmtS(d)}
+function ttDay(d){d=ttT(d);const n=new Date(),y=new Date(n-864e5);return d.toDateString()===n.toDateString()?"Today":d.toDateString()===y.toDateString()?"Yesterday":d.toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"})}
+function ttCtx(key){
+ if(key==="general")return {title:"Whole team",kind:"general"};
+ const c=C(key);if(c)return {title:c.n+": team notes",cid:c.id,kind:"client",label:c.n};
+ if(/_dlv$/.test(key)){const x=C(key.replace(/_dlv$/,""));if(x)return {title:x.n+": this month's deliverables",cid:x.id,kind:"dlv",label:"Deliverables"}}
+ const w=S.work.find(x=>x.id===key);if(w){const x=C(w.cid);return {title:w.t,cid:w.cid,kind:"work",label:(x?x.n+" · ":"")+"Deliverable"}}
+ const [co,b]=findB(key);if(b)return {title:"Blog: "+(b.t||"untitled"),cid:co.cid,kind:"blog",label:"Blog"};
+ const [co2,ct]=findC(key);if(ct)return {title:"City page: "+ct.n,cid:co2.cid,kind:"city",label:"City page"};
+ return {title:"Topic",kind:"topic"}}
+function ttOpenRef(id){const t=TT.th[id];if(!t)return;const k=t.ref_kind,r=t.ref_id;
+ if(k==="client")go("client",{id:r});else if(k==="dlv")go("dlv",{id:t.cid});else if(k==="work")openItem(r);else if(k==="blog")openBlog(r);else if(k==="city")openCity(r);else if(t.cid)go("client",{id:t.cid})}
+function ttInvolved(t){return role==="owner"||t.id==="general"||t.assignee===ttMe()||t.created_by===ttMe()||(t.watchers||[]).includes(ttMe())}
+function ttUnread(t){return t.last_by&&t.last_by!==ttMe()&&(!TT.reads[t.id]||ttT(t.last_at)>ttT(TT.reads[t.id]))}
+function ttCounts(){const a=Object.values(TT.th);return {need:a.filter(t=>t.status==="open"&&t.assignee===ttMe()).length,unread:a.filter(t=>ttInvolved(t)&&ttUnread(t)).length}}
+async function ttLoad(){let ok=false;try{ok=!!sb}catch(e){}if(TT.loading||!ok)return;TT.loading=true;try{
+ const [{data:th},{data:rd}]=await Promise.all([sb.from("team_threads").select("*").order("last_at",{ascending:false}).limit(800),sb.from("team_reads").select("thread,read_at").eq("person",ttMe())]);
+ TT.th={};(th||[]).forEach(t=>TT.th[t.id]=t);TT.reads={};(rd||[]).forEach(r=>TT.reads[r.thread]=r.read_at);TT.loaded=true;ttSub();ttPaint();ttBadge();
+ const h=decodeURIComponent((location.hash.match(/^#talk\/(.+)$/)||[])[1]||"");if(h){TT.sel=h;history.replaceState(null,"",location.pathname);tab("chat")}
+ }catch(e){console.error(e)}TT.loading=false}
+let ttCh=null;
+function ttSub(){if(ttCh)return;ttCh=sb.channel("talk")
+ .on("postgres_changes",{event:"INSERT",schema:"public",table:"team_msgs"},p=>ttGot(p.new))
+ .on("postgres_changes",{event:"*",schema:"public",table:"team_threads"},p=>{if(p.eventType==="DELETE"){delete TT.th[p.old.id]}else TT.th[p.new.id]=p.new;ttPaint();ttBadge()})
+ .subscribe()}
+function ttGot(m){const a=TT.msgs[m.thread];if(a&&!a.some(x=>x.id===m.id))a.push(m);
+ const t=TT.th[m.thread];if(t){t.last_at=m.created_at;t.last_by=m.author;t.last_text=(m.body||"").slice(0,180)}
+ if(m.author!==ttMe()){const mine=(m.mentions||[]).includes(ttMe())||(m.mentions||[]).includes("team");
+  const open=TT.sel===m.thread&&stack[stack.length-1].v==="chat"||document.querySelector(`[data-ttm="${CSS.escape(m.thread)}"]`);
+  if(open)ttRead(m.thread);else if(mine||(t&&t.assignee===ttMe()))toast(`${TTN[m.author]||"Team"}: ${(m.body||"").slice(0,70)}`)}
+ ttPaint();ttBadge()}
+async function ttMsgs(id){if(TT.msgs[id]||!TT.loaded)return;TT.msgs[id]=null;const {data}=await sb.from("team_msgs").select("*").eq("thread",id).order("created_at").limit(500);TT.msgs[id]=data||[];ttPaint()}
+async function ttRead(id){const now=new Date().toISOString();TT.reads[id]=now;ttBadge();try{await sb.from("team_reads").upsert({person:ttMe(),thread:id,read_at:now})}catch(e){}}
+function ttBody(s){let h=esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+ h=h.replace(/@(Alex|Jeremy|Cody|Meredith|Masum|team)\b/gi,(m,n)=>`<b class="ttmn${TTN[ttMe()].toLowerCase()===n.toLowerCase()||n.toLowerCase()==="team"?" ttme":""}">@${n}</b>`);return h.replace(/\n/g,"<br>")}
+function ttMentions(s){const out=new Set();(s.match(/@(Alex|Jeremy|Cody|Meredith|Masum|team)\b/gi)||[]).forEach(x=>{const n=x.slice(1).toLowerCase();if(n==="team")out.add("team");else{const k=Object.keys(TTN).find(k=>TTN[k].toLowerCase()===n);if(k)out.add(k)}});return [...out]}
+async function ttEnsure(id,ctx){if(TT.th[id])return TT.th[id];ctx=ctx||ttCtx(id);
+ const row={id,title:ctx.title,cid:ctx.cid||null,ref_kind:ctx.kind,ref_id:["topic","general"].includes(ctx.kind)?null:id,created_by:ttMe(),status:"open"};
+ const {data,error}=await sb.from("team_threads").upsert(row,{onConflict:"id",ignoreDuplicates:true}).select().maybeSingle();if(error)throw error;
+ TT.th[id]=data||row;if(!TT.msgs[id])TT.msgs[id]=[];return TT.th[id]}
+async function ttPost(id,body,kind="msg",mentions){await ttEnsure(id);const m={thread:id,author:ttMe(),body,mentions:mentions||ttMentions(body),kind};
+ const {data,error}=await sb.from("team_msgs").insert(m).select().single();if(error){toast("Couldn't send. Check your connection.");throw error}ttGot(data);return data}
+async function ttSend(id){const el=document.getElementById("tti-"+id);if(!el)return;const v=el.value.trim();if(!v)return;el.value="";el.style.height="";ttPop(null);
+ const w=document.getElementById("ttw-"+id),who=w&&w.value;
+ try{await ttPost(id,v);if(who&&TT.th[id].assignee!==who)await ttWait(id,who,1)}catch(e){el.value=v}}
+async function ttWait(id,who,quiet){await ttEnsure(id);const t=TT.th[id];t.assignee=who||null;t.status="open";ttPaint();
+ await sb.from("team_threads").update({assignee:who||null,status:"open"}).eq("id",id);
+ if(who&&who!==ttMe())await ttPost(id,`${TTN[ttMe()]} is waiting on ${TTN[who]}`,"event",[who]);else if(!quiet&&!who)await ttPost(id,`${TTN[ttMe()]} cleared who it's waiting on`,"event",[])}
+async function ttDone(id,on){await ttEnsure(id);const t=TT.th[id];t.status=on?"done":"open";if(on)t.assignee=null;ttPaint();
+ await sb.from("team_threads").update(on?{status:"done",assignee:null,resolved_by:ttMe(),resolved_at:new Date().toISOString()}:{status:"open"}).eq("id",id);
+ await ttPost(id,on?`${TTN[ttMe()]} marked this done`:`${TTN[ttMe()]} reopened this`,"event",[])}
+async function ttDue(id,v){await ttEnsure(id);TT.th[id].due=v||null;await sb.from("team_threads").update({due:v||null}).eq("id",id);ttPaint()}
+function ttKey(e,id){if(e.key==="Enter"&&(e.metaKey||e.ctrlKey||!e.shiftKey)&&!document.querySelector(".ttpop.on")){e.preventDefault();ttSend(id);return}
+ const p=document.querySelector(".ttpop.on");if(p&&(e.key==="Enter"||e.key==="Tab")){e.preventDefault();const b=p.querySelector("button");if(b)b.click()}if(e.key==="Escape")ttPop(null)}
+function ttIn(el,id){el.style.height="auto";el.style.height=Math.min(el.scrollHeight,220)+"px";const pre=el.value.slice(0,el.selectionStart),m=pre.match(/@(\w*)$/);
+ if(!m)return ttPop(null);const q=m[1].toLowerCase(),opts=[...TTP.filter(p=>p!==ttMe()).map(p=>[p,TTN[p]]),["team","team (everyone)"]].filter(([,n])=>n.toLowerCase().startsWith(q));
+ ttPop(opts.length?{id,opts}:null)}
+function ttPop(o){document.querySelectorAll(".ttpop").forEach(x=>{x.classList.remove("on");x.innerHTML=""});if(!o)return;const p=document.getElementById("ttp-"+o.id);if(!p)return;
+ p.innerHTML=o.opts.map(([k,n])=>`<button onmousedown="event.preventDefault();ttPick('${o.id}','${k}')">${k==="team"?'<span class="av" style="background:var(--grn)">@</span>':av(k)}${esc(n)}</button>`).join("");p.classList.add("on")}
+function ttPick(id,k){const el=document.getElementById("tti-"+id);const i=el.selectionStart,pre=el.value.slice(0,i).replace(/@(\w*)$/,"@"+(k==="team"?"team":TTN[k])+" ");el.value=pre+el.value.slice(i);el.focus();el.selectionStart=el.selectionEnd=pre.length;ttPop(null)}
+function ttTag(id,k){const el=document.getElementById("tti-"+id);if(!el)return;const t="@"+TTN[k]+" ";if(!el.value.includes(t))el.value=(el.value&&!/\s$/.test(el.value)?el.value+" ":el.value)+t;el.focus()}
+// --- one conversation (used full-size on the Team talk page and compact inside any item) ---
+function ttMsgsHtml(id){const a=TT.msgs[id];if(a===undefined){ttMsgs(id);return `<div class="ttempty">Loading…</div>`}if(a===null)return `<div class="ttempty">Loading…</div>`;
+ if(!a.length)return `<div class="ttempty">Nothing here yet. Ask a question, tag someone with @, and set who it's waiting on.</div>`;
+ let out="",lastDay="",prev=null;
+ a.forEach(m=>{const d=ttDay(m.created_at);if(d!==lastDay){out+=`<div class="ttday"><span>${d}</span></div>`;lastDay=d;prev=null}
+  if(m.kind==="event"){out+=`<div class="ttev">${ttBody(m.body)} · ${ttWhen(m.created_at)}</div>`;prev=null;return}
+  const same=prev&&prev.author===m.author&&(ttT(m.created_at)-ttT(prev.created_at))<5*6e4;
+  out+=`<div class="ttmsg${same?" cont":""}${m.author===ttMe()?" mine":""}">${same?'<div class="ttg"></div>':av(m.author)}<div class="grow">${same?"":`<div class="ttwho"><b>${TTN[m.author]||m.author}</b><span>${ttWhen(m.created_at)}</span></div>`}<div class="tttx">${ttBody(m.body)}</div></div></div>`;prev=m});
+ return out}
+function ttHeadCtl(id,compact){const t=TT.th[id]||{status:"open"},open=t.status!=="done";
+ const wait=`<label class="ttsel"><span>Waiting on</span><select onchange="ttWait('${id}',this.value)"><option value="">Nobody</option>${TTP.map(p=>`<option value="${p}" ${t.assignee===p?"selected":""}>${TTN[p]}</option>`).join("")}</select></label>`;
+ const due=`<label class="ttsel"><span>Due</span><input type="date" value="${t.due||""}" onchange="ttDue('${id}',this.value)"></label>`;
+ const done=TT.th[id]?`<button class="ttdone ${open?"":"on"}" onclick="ttDone('${id}',${open?1:0})">${open?"Mark done":"✓ Done · reopen"}</button>`:"";
+ return `<div class="ttctl">${wait}${compact?"":due}${done}</div>`}
+function ttComposer(id){return `<div class="ttcomp"><div class="ttpop" id="ttp-${id}"></div><textarea id="tti-${id}" rows="1" placeholder="Write a message… type @ to tag someone" oninput="ttIn(this,'${id}')" onkeydown="ttKey(event,'${id}')" onfocus="ttRead('${id}')"></textarea>
+ <div class="ttbar"><div class="tttags">${TTP.filter(p=>p!==ttMe()).map(p=>`<button onclick="ttTag('${id}','${p}')">@${TTN[p]}</button>`).join("")}</div><button class="ttsend" onclick="ttSend('${id}')">Send</button></div><div class="tthint">Enter to send · Shift+Enter for a new line · tagging someone emails and pings them</div></div>`}
+function ttConv(id,compact){const t=TT.th[id],ctx=t?{title:t.title,label:(t.cid&&C(t.cid)?C(t.cid).n:"")}:ttCtx(id);
+ if(TT.loaded&&TT.msgs[id]!==undefined)setTimeout(()=>ttRead(id),0);
+ const head=compact?"":`<div class="tthd" id="tth-${id}"><div class="grow"><div class="ttkick">${t&&t.ref_kind&&!["topic","general"].includes(t.ref_kind)?`<a href="#" onclick="ttOpenRef('${id}');return false">${esc(ctx.label||"")}${ctx.label?" · ":""}Open ${({client:"client",dlv:"deliverables",work:"deliverable",blog:"blog",city:"city page"})[t.ref_kind]||""} ›</a>`:esc(ctx.label||(t&&t.ref_kind==="general"?"Everyone on the team":"Topic"))}</div><h2>${esc(ctx.title)}</h2></div>${TT.mob?`<button class="btn" onclick="TT.sel=null;render()">‹ All</button>`:""}</div>`;
+ return `<div class="ttconv${compact?" sm":""}" data-ttc="${id}">${head}${ttHeadCtl(id,compact)}<div class="ttmsgs" data-ttm="${id}">${ttMsgsHtml(id)}</div>${ttComposer(id)}</div>`}
+// compact thread inside clients, blogs, city pages, deliverables
+function thread(key){if(!TT.loaded){ttLoad();return `<div class="card ttemb" data-ttk="${key}"><div class="ttempty">Loading…</div></div>`}
+ const t=TT.th[key];return `<div class="card ttemb" data-ttk="${key}">${ttConv(key,1)}<a class="ttopen" href="#" onclick="TT.sel='${key}';tab('chat');return false">Open in Team talk ›</a></div>`}
+function addNote(k){ttSend(k)}
+// --- the Team talk page ---
+function ttList(){let a=Object.values(TT.th);const m=ttMe(),q=TT.q.trim().toLowerCase();
+ if(!TT.th.general)a.push({id:"general",title:"Whole team",ref_kind:"general",status:"open",last_at:new Date(0).toISOString()});
+ a=a.filter(t=>TT.f==="me"?(t.status==="open"&&t.assignee===m)||(ttInvolved(t)&&ttUnread(t))||t.id==="general":TT.f==="unread"?ttInvolved(t)&&ttUnread(t):TT.f==="open"?t.status==="open"&&(t.assignee||t.ref_kind==="topic"):TT.f==="done"?t.status==="done":true);
+ if(TT.cf)a=a.filter(t=>t.cid===TT.cf);if(q)a=a.filter(t=>((t.title||"")+" "+(t.last_text||"")+" "+((C(t.cid)||{}).n||"")).toLowerCase().includes(q));
+ a.sort((x,y)=>(y.id==="general")-(x.id==="general")||ttT(y.last_at)-ttT(x.last_at));
+ if(!a.length)return `<div class="ttempty">${TT.f==="me"?"Nothing is waiting on you. Nice.":"No conversations here."}</div>`;
+ return a.map(t=>{const u=ttInvolved(t)&&ttUnread(t),c=C(t.cid);return `<button class="tti ${TT.sel===t.id?"on":""} ${u?"un":""}" onclick="TT.sel='${t.id}';ttPage()">
+  ${t.last_by&&TTN[t.last_by]?av(t.last_by):`<span class="av" style="background:var(--grn)">#</span>`}<div class="grow"><div class="ttit"><b>${esc(t.title||"")}</b><span>${t.last_at&&+ttT(t.last_at)?ttWhen(t.last_at):""}</span></div>
+  <div class="ttsn">${t.last_by&&TTN[t.last_by]?TTN[t.last_by]+": ":""}${esc(t.last_text||"No messages yet")}</div>
+  <div class="ttpills">${c?`<em>${esc(c.n)}</em>`:""}${t.status==="done"?`<em class="ok">Done</em>`:t.assignee?`<em class="${t.assignee===ttMe()?"ttme":""}">Waiting on ${t.assignee===ttMe()?"you":TTN[t.assignee]}</em>`:""}${t.due&&t.status!=="done"?`<em>Due ${fmtS(new Date(t.due+"T12:00"))}</em>`:""}</div></div>${u?'<i class="ttdot"></i>':""}</button>`}).join("")}
+function chat(){if(!TT.loaded)ttLoad();TT.mob=innerWidth<860;const k=ttCounts();
+ const F=[["me",`Needs me${k.need?` (${k.need})`:""}`],["unread",`Unread${k.unread?` (${k.unread})`:""}`],["open","Open"],["all","All"],["done","Done"]];
+ const cl=S.clients.filter(c=>c.kind!=="parked").sort((a,b)=>a.n.localeCompare(b.n));
+ const left=`<div class="ttl"><div class="ttf">${F.map(([v,l])=>`<button class="${TT.f===v?"on":""}" onclick="TT.f='${v}';ttPage()">${l}</button>`).join("")}</div>
+  <div class="ttfind"><input placeholder="Search conversations" value="${esc(TT.q)}" oninput="TT.q=this.value;ttPaintList()"><select onchange="TT.cf=this.value;ttPaintList()"><option value="">All clients</option>${cl.map(c=>`<option value="${c.id}" ${TT.cf===c.id?"selected":""}>${esc(c.n)}</option>`).join("")}</select></div>
+  <div class="ttlist" id="ttlist">${TT.loaded?ttList():`<div class="ttempty">Loading…</div>`}</div></div>`;
+ const sel=TT.sel||(TT.mob?null:"general");
+ const right=`<div class="ttr" id="ttr">${sel&&TT.loaded?ttConv(sel):`<div class="ttempty">Pick a conversation.</div>`}</div>`;
+ return `<div class="tttop"><div class="row" style="gap:10px;align-items:center"><div><h1 style="margin:0">Team talk</h1><div class="s">Talk about any client, blog, city page or deliverable. Tag people with @. Set who it's waiting on. Mark it done.</div></div></div><button class="btn p" onclick="ttNew()">New topic</button></div>
+ <div class="ttwrap ${TT.mob?(sel?"showr":"showl"):""}">${left}${right}</div>`}
+function ttPage(){if(stack[stack.length-1].v==="chat")render();else tab("chat")}
+function ttPaintList(){const l=document.getElementById("ttlist");if(l)l.innerHTML=ttList()}
+function ttPaint(){ttPaintList();
+ document.querySelectorAll("[data-ttm]").forEach(n=>{const id=n.dataset.ttm,atB=n.scrollHeight-n.scrollTop-n.clientHeight<80;n.innerHTML=ttMsgsHtml(id);if(atB)n.scrollTop=n.scrollHeight});
+ document.querySelectorAll("[data-ttc]").forEach(n=>{const id=n.dataset.ttc,c=n.querySelector(".ttctl");if(c)c.outerHTML=ttHeadCtl(id,n.classList.contains("sm"))});
+ document.querySelectorAll(".ttemb[data-ttk]").forEach(n=>{if(!n.querySelector(".ttconv"))n.outerHTML=thread(n.dataset.ttk)})}
+function ttBadge(){const k=ttCounts();document.querySelectorAll('[data-ttb]').forEach(b=>{const n=k.need+k.unread;b.textContent=n||"";b.style.display=n?"":"none"})}
+function ttNew(){const cl=S.clients.filter(c=>c.kind!=="parked").sort((a,b)=>a.n.localeCompare(b.n));
+ openSheet(`<h1>New topic</h1><div class="s" style="margin-bottom:12px">Start a conversation about anything. Tagged people get an email and a ping.</div>
+ <label class="ttlab">What's it about?<input id="ttn-t" placeholder="e.g. RC Fence wants more Gastonia pages"></label>
+ <label class="ttlab">Client (optional)<select id="ttn-c"><option value="">No client, general</option>${cl.map(c=>`<option value="${c.id}">${esc(c.n)}</option>`).join("")}</select></label>
+ <label class="ttlab">Waiting on<select id="ttn-w"><option value="">Nobody yet</option>${TTP.filter(p=>p!==ttMe()).map(p=>`<option value="${p}">${TTN[p]}</option>`).join("")}</select></label>
+ <label class="ttlab">Due (optional)<input type="date" id="ttn-d"></label>
+ <label class="ttlab">Message<textarea id="ttn-m" rows="4" placeholder="Give the details. Type @Name to tag someone."></textarea></label>
+ <button class="btn p" style="width:100%;margin-top:6px" onclick="ttCreate()">Start conversation</button>`)}
+async function ttCreate(){const t=$("#ttn-t").value.trim(),m=$("#ttn-m").value.trim(),c=$("#ttn-c").value,w=$("#ttn-w").value,d=$("#ttn-d").value;
+ if(!t){toast("Give it a short title");return}const id="T"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+ try{await ttEnsure(id,{title:t,cid:c||null,kind:"topic"});if(d)await ttDue(id,d);if(m)await ttPost(id,m);if(w)await ttWait(id,w,1);closeSheet&&closeSheet();TT.sel=id;TT.f="all";tab("chat")}catch(e){toast("Couldn't start it. Try again.")}}
 
 function costs(){
   if(!can.costs())return `<div class="empty">Only the owner can see costs.</div>`;
@@ -2276,13 +2449,13 @@ function render(){
   closeDD();setTimeout(()=>upgradeSelects(),0);
   if(cur.v==="packet")setTimeout(initSig,0);
   document.body.classList.toggle("cv",cur.v==="packet"||cur.v==="book");
-  const tabs=[["home","Home"],...(can.leads()?[["leads","Leads"]]:[]),["clients","Clients"],["work","Deliverables"],...(can.leads()?[["msgs","Messages"]]:[["chat","Team"]]),["more","More"]];
+  const tabs=[["home","Home"],...(can.leads()?[["leads","Leads"]]:[]),["clients","Clients"],["work","Deliverables"],...(can.leads()?[["msgs","Messages"]]:[]),["chat","Team"],["more","More"]];
   const root=stack[0].v;
   const cv=cur.v, act=v=>root===v||cv===v;
   const ov=S.work.filter(isOver).length, nl=S.leads.filter(l=>l.step==='New').length;
-  const items=[['home','Home','home'],can.leads()&&['leads','Leads','leads',nl],can.leads()&&['calls','Calls','cal',S.calls.length],['clients','Clients','clients'],['work','Monthly deliverables','work',ov,1],can.leads()&&['msgs','Messages','msg',unreadTotal(),1],['chat','Team','chat'],['reports','Reports','report'],can.costs()&&['costs','Costs & profit','money'],can.costs()&&['settings','Settings','gear']].filter(Boolean);
+  const items=[['home','Home','home'],can.leads()&&['leads','Leads','leads',nl],can.leads()&&['calls','Calls','cal',S.calls.length],['clients','Clients','clients'],['work','Monthly deliverables','work',ov,1],can.leads()&&['msgs','Messages','msg',unreadTotal(),1],['chat','Team talk','chat',(()=>{const k=ttCounts();return k.need+k.unread})(),1],['reports','Reports','report'],can.costs()&&['costs','Costs & profit','money'],can.costs()&&['settings','Settings','gear']].filter(Boolean);
   $('#side').innerHTML=`<div class="lg">${LOGO}</div>`+items.map(([v,l,ic,b,r])=>`<button class="${act(v)?'on':''}" onclick="${v==='reports'?"stack=[{v:'reports'}];render()":['home','leads','clients','work','chat','msgs','blogs'].includes(v)?(v==='clients'?"filt='all';":'')+`tab('${v}')`:`stack=[{v:'${v}'}];render()`}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${HIC[ic]||ICON[ic]}</svg>${l}${b?`<span class="bd ${r?'r':''}">${b}</span>`:''}</button>`).join('')+`<div class="sp"></div>`;
-  $("#nav").innerHTML=tabs.map(([v,l])=>`<button class="${root===v?"on":""}" onclick="${v==="clients"?"filt='all';":""}tab('${v}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[v]}</svg>${l}${(v==="chat"&&role!=="owner")||(v==="leads"&&nl>0)||(v==="msgs"&&(unreadTotal()+emUnread())>0)?'<span class="rd"></span>':""}</button>`).join("");setBadge();
+  $("#nav").innerHTML=tabs.map(([v,l])=>`<button class="${root===v?"on":""}" onclick="${v==="clients"?"filt='all';":""}tab('${v}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[v]}</svg>${l}${(v==="chat"&&(()=>{const k=ttCounts();return k.need+k.unread>0})())||(v==="leads"&&nl>0)||(v==="msgs"&&(unreadTotal()+emUnread())>0)?'<span class="rd"></span>':""}</button>`).join("");setBadge();
 }
 $("#back").onclick=back;
 document.querySelector("header .logo").onclick=()=>tab("home");
@@ -2335,7 +2508,7 @@ async function loadAll(){const all=[];for(let f=0;;f+=1000){const {data,error}=a
  BL.length=0;by("co").forEach(c=>BL.push(c));
  S.comments={};rows.filter(r=>r.kind==="comments").forEach(r=>S.comments[r.id]=r.data.a);
  S.msgs={};rows.filter(r=>r.kind==="thread").forEach(r=>S.msgs[r.id]=r.data);S.email={};rows.filter(r=>r.kind==="email").forEach(r=>S.email[r.id]=r.data);
- S.chat=one("doc","chat",{a:[]}).a;S.calls=one("doc","calls",{a:[]}).a;S.lost=one("setting","lost",{a:[]}).a;
+ S.chat=one("doc","chat",{a:[]}).a;setTimeout(ttLoad,0);S.calls=one("doc","calls",{a:[]}).a;S.lost=one("setting","lost",{a:[]}).a;
  const au=one("setting","autos",null);if(au)S.autos=au.a;const pk=one("config","pk",null);if(pk)Object.keys(pk).forEach(k=>PK[k]=pk[k]);
  S.costs={};if(can.costs()){const {data}=await sb.from("costs").select("*");(data||[]).forEach(c=>S.costs[c.client_id]={fee:+c.fee,ads:+c.ads,wl:+c.wl})}
  S.clients.forEach(c=>S.costs[c.id]=S.costs[c.id]||{fee:0,ads:0,wl:0});
@@ -2718,13 +2891,13 @@ function teamHome(){const nm=PEOPLE[role].n.split(" ")[0],g=(h=>h<12?"Good morni
  const all=S.work.filter(w=>w.m===NOWM),mine=all.filter(mineW),md=mine.filter(w=>w.done).length,over=all.filter(isOver),newL=S.leads.filter(l=>l.step==="New"),ob=S.clients.filter(c=>c.kind==="onboarding"),wk=S.leads.filter(l=>l.at&&(Date.now()-new Date(l.at))<7*864e5).length,ads=S.clients.filter(c=>c.ads),q=wQueue(),u=unreadTotal();
  const leadT=["flag","New leads",`${newL.length} not contacted yet · ${wk} came in this week`,"tab('leads')",newL.length?"r":""];
  const behT=["check","Behind on deliverables",over.length?`${over.length} overdue across the team`:"Nobody is behind","tab('work')",over.length?"r":""];
- const obT=["key","Onboarding",`${ob.length} new client${ob.length===1?"":"s"} getting set up`,"filt='onboarding';tab('clients')"];
+ const obT=["text","Team talk",(k=>k.need||k.unread?`${k.need} waiting on you · ${k.unread} unread`:"Talk about any client or blog")(ttCounts()),"tab('chat')"];
  const mineT=["check","Your deliverables",`${md} of ${mine.length} done this month`,`wTeam('${role}')`];
  const T={
   dom:{kick:"Domains, social & keeping everything on track",sub:"You see every lead, client and deliverable. Here's what needs you first.",tiles:[leadT,behT,obT,["globe","Domains, hosting & social",`${md} of ${mine.length} done this month`,`wTeam('dom')`],["text","Messages",`${u} unread`,"go('msgs')",u?"r":""],["cal","Calls booked",`${S.calls.length} discovery call${S.calls.length===1?"":"s"}`,"go('calls')"]]},
   lead:{kick:"Google Ads & the team",sub:"You see every lead, client and deliverable. Here's what needs you first.",tiles:[["report","Google Ads clients",`${ads.length} client${ads.length===1?"":"s"} running ads`,"wAds()"],mineT,leadT,behT,obT,["text","Messages",`${u} unread`,"go('msgs')",u?"r":""]]},
   web:{kick:"Websites & publishing",sub:`${PEOPLE.masuum.n} writes it, you put it live and check it off. Nothing counts as done until you do.`,tiles:[["globe","Ready to publish",q.length?`${q.length} waiting on you`:"All caught up","webQueue()",q.length?"r":""],["pen","Content studio","Every blog, page and citation","go('studio')"],obT,mineT,behT,leadT,["text","Team chat",S.chat.length?`Last: ${(PEOPLE[S.chat[S.chat.length-1].who]||{n:""}).n}`:"No messages yet","tab('chat')"]]}}[role];
- const head=headCard({kick:T.kick,title:`${g}, ${esc(nm)}`,sub:T.sub,acts:[["Deliverables","check","tab('work')",1],["Clients","pin","filt='all';tab('clients')"],["Team chat","text","tab('chat')"]],extra:`<div class="s" style="margin:18px 0 6px;font-weight:650;color:var(--ink)">Team this month</div>${teamBar()}`,tiles:T.tiles});
+ const head=headCard({kick:T.kick,title:`${g}, ${esc(nm)}`,sub:T.sub,acts:[["Deliverables","check","tab('work')",1],["Clients","pin","filt='all';tab('clients')"],["Team talk","text","tab('chat')"]],extra:`<div class="s" style="margin:18px 0 6px;font-weight:650;color:var(--ink)">Team this month</div>${teamBar()}`,tiles:T.tiles});
  const t=(ic,n,sub,on,cnt,red,ex)=>hub(ic,n,sub,on,cnt,red,ex);
  const nextCall=S.calls.slice().sort((a,b)=>a.day-b.day)[0];
  const hubs=[t("leads","Leads","Every lead that's come in","tab('leads')",newL.length,0,`Newest: <b>${esc(newL[0]?newL[0].n:"none")}</b>`),
@@ -2734,7 +2907,7 @@ function teamHome(){const nm=PEOPLE[role].n.split(" ")[0],g=(h=>h<12?"Good morni
   t("cal","Calls","Discovery calls booked","go('calls')",S.calls.length,0,nextCall?`Next: <b>${fmtD(nextCall.day).split(",")[0]} ${nextCall.time}</b>`:""),
   t("msg","Messages","Texts, calls and voicemails","go('msgs')",null,0,`<b>${u}</b> unread`),
   t("report","Insight","What to do for every client, and how they're doing","stack=[{v:'reports'}];render()",null,0,"Updated by Dave daily"),
-  t("blog","Content studio","Blogs, city pages, citations and posts","go('studio')",null,0,""),t("chat","Team","Chat and notes","tab('chat')",null,0,"")].join("");
+  t("blog","Content studio","Blogs, city pages, citations and posts","go('studio')",null,0,""),t("chat","Team talk","Conversations on clients, blogs and deliverables","tab('chat')",null,0,"")].join("");
  return head+`<h2>Everything</h2><div class="hubs wide">${hubs}</div>`}
 
 async function tmCall(body){const {data:{session}}=await sb.auth.getSession();const r=await fetch(SB_URL+"/functions/v1/team",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify(body)});return r.json()}
@@ -2759,7 +2932,7 @@ function masumHome(){stEnsure();const M=stM(),R=wCos().map(co=>stSum(co,M)),S2=k
  const go2=(t)=>`go('studio');ST.t='${t}';render()`;
  const prog=`<div class="mhp">${T.map(([k,l,ic,d,t])=>`<button onclick="${go2(k)}"><span>${l}</span><b>${d}<em> of ${t}</em></b><div class="wstb"><i style="width:${t?Math.round(d/t*100):100}%"></i></div></button>`).join("")}</div>`;
  const head=headCard({kick:"Content studio",title:`${g}, Masum`,sub:`${MN[M%12]}: ${done} of ${tot} pieces done across ${wCos().length} clients.${late?` ${late} from earlier months still open.`:""}`,
-  acts:[["My workspace","grid",go2("ov"),1],["Due dates","cal",go2("cal")],["Client photos","star",go2("photos")],["Team chat","text","tab('chat')"]],extra:prog,
+  acts:[["My workspace","grid",go2("ov"),1],["Due dates","cal",go2("cal")],["Client photos","star",go2("photos")],["Team talk","text","tab('chat')"]],extra:prog,
   tiles:[["check","Behind",behind?`${behind} client${behind>1?"s":""} behind`:"Nobody behind","go('studio');ST.t='cl';ST.f='behind';render()",behind?"r":""],["cal","Due this week","See what's due next",go2("cal")],["users","Clients",`${wCos().length} clients`,go2("cl")],
    ["globe","With Cody",wait?`${wait} waiting to go live`:"Nothing waiting",go2("cl")],["star","Approvals","Topics waiting on Alex",go2("ap")],["note","How it works","Your guide to the planner","go('studio');setTimeout(()=>stGuide&&stGuide(),60)"]]});
  const H=(k,ic,n,sub,cnt,ex)=>`<button class="hub" onclick="${go2(k)}"><div class="row" style="justify-content:space-between;width:100%"><div class="ic">${svgI(ic)}</div>${cnt!=null?`<b class="hubn">${cnt}</b>`:""}</div><div class="t" style="margin-top:10px">${n}</div><div class="s" style="white-space:normal">${sub}</div>${ex?`<div class="s" style="margin-top:auto;padding-top:10px">${ex}</div>`:""}</button>`;
@@ -2824,7 +2997,7 @@ function studio0(){stEnsure();const M=stM(),its=ST.t in COLS?stItems():[];
   const mn=`<div class="stm"><button onclick="ST.m=Math.max(-3,ST.m-1);render()" aria-label="Previous month">‹</button><b>${mLbl(M)}</b><button onclick="ST.m=Math.min(11,ST.m+1);render()" aria-label="Next month">›</button>${ST.m!==0?`<button class="stmt" onclick="ST.m=0;render()">This month</button>`:""}</div>`;
   const hd=ST.t==="co"?"":`<div class="sth"><div><h1>${({ov:isW()?"Hi Masum":"Overview",cl:"Clients",cal:"Due dates",ap:"Approvals",plans:"12-month plans"})[ST.t]}</h1><div class="s">${({ov:"Where every client's plan stands, and what needs you this month.",cl:"Every client in one list. Click a client to open their workspace.",cal:"What's late, what's due this week, and what's next. Click anything to open it.",ap:isW()?"Plans you sent to Alex, and anything he sent back.":"Masum's plans waiting for your OK. Check single topics or approve the whole plan.",plans:"Every client's next 12 months at a glance. Click a client to open their plan."})[ST.t]}</div></div><div class="sthr">${mn}</div></div>`;
   return `<div class="stw"><div class="str"><div class="strh"><div class="strk">${isW()?"Masum's":"Content"} studio</div><div class="strs">Everything we write and publish for clients</div></div>${role==="owner"&&!ST.pv?`<button class="wspvb" onclick="ST.pv=true;ST.t='ov';render();window.scrollTo(0,0)">${svgI("users")} See what Masum sees</button>`:""}${rail}
-  <button class="srinv" onclick="wInv()"><span>${MN[NOWM%12]} invoice</span><b>$${t2}</b></button>${isW()?`<button class="srinv" onclick="tab('chat')"><span>Team chat</span><b>›</b></button>`:""}<button class="srinv" onclick="stGuide()"><span>How this works</span><b>?</b></button><button class="srinv fb" onclick="stFeedback()"><span>Send feedback</span><b>✎</b></button></div>
+  <button class="srinv" onclick="wInv()"><span>${MN[NOWM%12]} invoice</span><b>$${t2}</b></button>${isW()?`<button class="srinv" onclick="tab('chat')"><span>Team talk</span><b>›</b></button>`:""}<button class="srinv" onclick="stGuide()"><span>How this works</span><b>?</b></button><button class="srinv fb" onclick="stFeedback()"><span>Send feedback</span><b>✎</b></button></div>
   <section class="stc">${hd}<div id="stbody">${ST.t==="ov"?stOverview(M):ST.t==="cl"?stDir(M):ST.t==="cal"?stCal(M):ST.t==="ap"?stApprovals():ST.t==="plans"?stPlans():stClient(M)}</div></section></div>`}
  const nm=STT.find(x=>x[0]===ST.t)[1];
  const addLbl={blogs:"New blog",cities:"Add cities",lps:"New landing page",cits:"Log a citation",gbp:"Log a post",photos:"Log photos"}[ST.t];
@@ -2834,7 +3007,7 @@ function studio0(){stEnsure();const M=stM(),its=ST.t in COLS?stItems():[];
  const stats=ST.t in COLS?`<div class="stst">${COLS[ST.t].map(([s,l,h])=>{const n=its.filter(i=>i.st===s).length;const on=ST.view!=="table"&&sg===s;return `<button class="sts1 hubb ${on?"on":""}" onclick="ST.sg[ST.t]='${s}';ST.view='list';render()" aria-pressed="${on}"><span>${l}</span><b>${n}</b><em>${h}</em></button>`}).join("")}<div class="sts1 prog"><span>${mLbl(M)} progress</span><b>${its.length?Math.round(its.filter(i=>["live","done"].includes(i.st)).length/its.length*100):0}%</b><i style="width:${its.length?its.filter(i=>["live","done"].includes(i.st)).length/its.length*100:0}%"></i></div></div>`:"";
  const body=ST.t in COLS?(ST.view==="table"?stTable(its):stList(its,sg)):(ST.t==="gbp"?stGbp():stPhotos());
  return `<div class="stw"><div class="str"><div class="strh"><div class="strk">${isW()?"Masum's":"Content"} studio</div><div class="strs">Everything we write and publish for clients</div></div>${role==="owner"&&!ST.pv?`<button class="wspvb" onclick="ST.pv=true;ST.t='ov';render();window.scrollTo(0,0)">${svgI("users")} See what Masum sees</button>`:""}${rail}
-  <button class="srinv" onclick="wInv()"><span>${MN[NOWM%12]} invoice</span><b>$${tot}</b></button>${isW()?`<button class="srinv" onclick="tab('chat')"><span>Team chat</span><b>›</b></button>`:""}<button class="srinv" onclick="stGuide()"><span>How this works</span><b>?</b></button><button class="srinv fb" onclick="stFeedback()"><span>Send feedback</span><b>✎</b></button></div>
+  <button class="srinv" onclick="wInv()"><span>${MN[NOWM%12]} invoice</span><b>$${tot}</b></button>${isW()?`<button class="srinv" onclick="tab('chat')"><span>Team talk</span><b>›</b></button>`:""}<button class="srinv" onclick="stGuide()"><span>How this works</span><b>?</b></button><button class="srinv fb" onclick="stFeedback()"><span>Send feedback</span><b>✎</b></button></div>
   <section class="stc"><div class="sth"><div><h1>${nm}</h1><div class="s">${{blogs:"Every client's blogs, from topic to live on their site.",cities:"City pages, built in the order each client wants.",lps:"Special pages that aren't city pages: services, products, promos.",cits:"One citation a month for every client we write blogs for.",gbp:"Every client's newest Google posts. Log each one with its link and photo.",photos:"Every client's job photos, plus what got added to their websites this month."}[ST.t]}</div></div><div class="sthr">${months}<button class="btn p" onclick="stNew()">+ ${addLbl}</button></div></div>
   ${filt}${stats}<div id="stbody">${body}</div></section></div>`}
 function stRefresh(){if(isWS())return render();const b=$("#stbody");if(!b)return render();const its=ST.t in COLS?stItems():[];b.innerHTML=ST.t in COLS?(ST.view==="table"?stTable(its):stList(its,stStage(its))):(ST.t==="gbp"?stGbp():stPhotos())}
