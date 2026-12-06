@@ -842,6 +842,19 @@ header #role{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,2
 .ldmail{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.ldmail svg{width:16px;height:16px}
 .lmpv{margin-top:12px;background:#f6f8f7;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55}.lmpv b{display:block;margin:2px 0 8px}
 .lmlist{max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:12px}.lmlist label{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);cursor:pointer}.lmlist label:last-child{border-bottom:0}.lmlist span{flex:1;min-width:0}.lmlist em{display:block;font-style:normal;font-size:12.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis}.lmlist i{font-style:normal;font-size:12px;color:var(--mut);white-space:nowrap}
+.phcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.phcard{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.phmos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;aspect-ratio:4/3;border:0;padding:0;background:#fff;cursor:pointer}
+.phmt{position:relative;overflow:hidden;background:#eef1ef;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mut)}
+.phmt img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}.phmos:hover .phmt img{transform:scale(1.05)}
+.phmt b{position:absolute;inset:0;background:rgba(15,26,20,.55);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center}
+.phmt.sk{animation:phsk 1.2s infinite alternate}.phmt.e{background:#f4f6f5}
+.phcb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.phct{display:flex;align-items:center;gap:10px}.phct b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.phct span{font-size:12.5px;color:var(--mut)}.phct .grow{min-width:0}
+.phcs{display:flex;gap:6px;flex-wrap:wrap}.phcs span{font-size:12px;background:#f3f5f4;border-radius:999px;padding:3px 9px;color:#3d4a42}
+.phtg{display:flex;align-items:center;justify-content:space-between;gap:8px;white-space:nowrap;margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}.phtg .sgs{margin:0}.phtg .sgs b{font-size:13px;color:#111;min-width:44px;text-align:center}
+.phback{margin-bottom:10px;font-size:14px}.phoh{display:flex;align-items:center;gap:12px;margin-bottom:12px}.phoh h2{margin:0}
+.phmore{display:block;margin:14px auto 0}
 </style>
 </head>
 <body>
@@ -2825,11 +2838,11 @@ function stRmGp(k,M,i){const co=BCO(k);co.gp[M].splice(i,1);stGpSync(co,M);rende
 function stGpSync(co,M){if(M!==NOWM)return;const w=S.work.find(x=>x.cid===co.cid&&x.m===NOWM&&/google business/i.test(x.t));if(w)w.done=(co.gp[M]||[]).length>=pkN(co,/google business/i,4)}
 
 // ---------- Client photo library (Drive behind the scenes; nobody but the owner ever gets a Drive link) ----------
-const PL={c:{},cid:"",type:"all",unused:0,lb:null};
+const PL={c:{},cid:"",type:"all",unused:0,lb:null,open:"",sum:null,sumAt:0,lim:60};
 const PHT=["Finished jobs","Work in progress","Crew & team","Trucks & equipment","Before & after"];
 const PHU=[["web","Website"],["gbp","Google post"],["blog","Blog"],["social","Social"]];
 async function phcall(body){const {data:{session}}=await sb.auth.getSession();const r=await fetch(SB_URL+"/functions/v1/photos",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw new Error(j.error||"Photos didn't load");return j}
-function phType(f){const t=String(f.folder||"").split(" / ")[0];return PHT.includes(t)?t:"Other"}
+function phType(f){const t=String(f.folder||"").split(" / ")[0];return PHT.includes(t)?t:"Earlier photos"}
 async function phLoad(cid,force){const o=PL.c[cid];if(o&&(o.loading||(o.files&&!force)))return;PL.c[cid]={...(o||{}),loading:1,err:""};phDraw(cid);
  try{const j=await phcall({action:"list",cid});PL.c[cid]={files:j.files||[],used:j.used||{},folder:j.folder||"",at:Date.now()}}catch(e){PL.c[cid]={err:String(e.message||e)}}phDraw(cid)}
 function phDraw(cid){const el=document.getElementById("phg-"+cid);if(el)el.innerHTML=phInner(cid)}
@@ -2838,7 +2851,7 @@ function phInner(cid){const o=PL.c[cid]||{loading:1},c=C(cid)||{};
  if(o.err){const dr=/connect|Settings/i.test(o.err);return `<div class="phe"><b>${dr?"Photos aren't hooked up yet":"Photos didn't load"}</b><span>${dr?(role==="owner"?"Connect Google Drive in Settings → Client photos and every client's photos show up here.":"Alex is finishing the photo setup. They'll show up here soon."):esc(o.err)}</span>${dr&&role==="owner"?`<button class="btn p" onclick="go('settings',{sec:'Connections'})">Open Settings</button>`:`<button class="btn" onclick="phLoad('${cid}',1)">Try again</button>`}</div>`}
  if(o.loading&&!o.files)return `<div class="phgrid">${Array.from({length:8},()=>'<div class="pht sk"></div>').join("")}</div>`;
  const F=o.files||[],used=o.used||{},cnt={};F.forEach(f=>{const t=phType(f);cnt[t]=(cnt[t]||0)+1});
- const types=PHT.concat(cnt.Other?["Other"]:[]);let L=PL.type==="all"?F:F.filter(f=>phType(f)===PL.type);if(PL.unused)L=L.filter(f=>!(used[f.id]||[]).length);
+ const types=(cnt["Earlier photos"]?["Earlier photos"]:[]).concat(PHT);let L=PL.type==="all"?F:F.filter(f=>phType(f)===PL.type);if(PL.unused)L=L.filter(f=>!(used[f.id]||[]).length);
  const nU=F.filter(f=>!(used[f.id]||[]).length).length,last=F[0]?new Date(F[0].at):null;
  const own=role==="owner";
  const bar=`<div class="phbar"><div class="phch"><button class="${PL.type==="all"?"on":""}" onclick="PL.type='all';phDraw('${cid}')">All <em>${F.length}</em></button>${types.map(t=>`<button class="${PL.type===t?"on":""}" onclick="PL.type='${t}';phDraw('${cid}')">${t} <em>${cnt[t]||0}</em></button>`).join("")}</div>
@@ -2848,13 +2861,13 @@ function phInner(cid){const o=PL.c[cid]||{loading:1},c=C(cid)||{};
  const sum=`<div class="phsum"><span><b>${F.length}</b> photo${F.length===1?"":"s"}</span><span><b>${nU}</b> not used yet</span><span>Last added <b>${last?fmtS(last):"never"}</b></span>${(c.pq||{}).sent?`<span>Last asked <b>${fmtS(new Date(c.pq.sent))}</b></span>`:""}</div>`;
  if(!F.length)return sum+bar+`<div class="phe"><b>No photos yet</b><span>${esc(c.n||"This client")} adds photos from the link in their Thursday photo email. They land here, sorted by type.</span></div>`;
  if(!L.length)return sum+bar+`<div class="phe"><b>Nothing here</b><span>No ${PL.unused?"unused ":""}photos in ${PL.type==="all"?"this library":esc(PL.type)} yet.</span></div>`;
- return sum+bar+`<div class="phgrid">${L.map(f=>{const u=used[f.id]||[],v=/^video/.test(f.mime);return `<button class="pht" onclick="phOpen('${cid}','${f.id}')" aria-label="Open ${esc(f.name)}"><img src="${esc(f.thumb)}" loading="lazy" alt="">${v?'<i class="phv">▶</i>':""}${u.length?`<span class="phu">${u.map(k=>(PHU.find(x=>x[0]===k)||[k,k])[1]).join(" · ")}</span>`:""}</button>`}).join("")}</div>`}
+ const more=L.length-PL.lim;L=L.slice(0,PL.lim);return sum+bar+`<div class="phgrid">${L.map(f=>{const u=used[f.id]||[],v=/^video/.test(f.mime);return `<button class="pht" onclick="phOpen('${cid}','${f.id}')" aria-label="Open ${esc(f.name)}"><img src="${esc(f.thumb)}" loading="lazy" alt="">${v?'<i class="phv">▶</i>':""}${u.length?`<span class="phu">${u.map(k=>(PHU.find(x=>x[0]===k)||[k,k])[1]).join(" · ")}</span>`:""}</button>`}).join("")}</div>${more>0?`<button class="btn phmore" onclick="PL.lim+=120;phDraw('${cid}')">Show ${Math.min(more,120)} more of ${more}</button>`:""}`}
 function phList(cid){const o=PL.c[cid]||{},F=o.files||[],used=o.used||{};let L=PL.type==="all"?F:F.filter(f=>phType(f)===PL.type);if(PL.unused)L=L.filter(f=>!(used[f.id]||[]).length);return L}
 function phOpen(cid,id){PL.lb={cid,id};phLb()}
 function phLb(){const z=PL.lb;let el=document.getElementById("phlb");if(!z){if(el)el.remove();document.removeEventListener("keydown",phKey);return}
  const o=PL.c[z.cid]||{},L=phList(z.cid),i=L.findIndex(f=>f.id===z.id),f=L[i];if(!f){PL.lb=null;return phLb()}const u=(o.used||{})[f.id]||[],v=/^video/.test(f.mime);
  if(!el){el=document.createElement("div");el.id="phlb";el.className="phlb";el.onclick=e=>{if(e.target===el)phClose()};document.body.appendChild(el);document.addEventListener("keydown",phKey)}
- el.innerHTML=`<div class="phlbi"><div class="phlbt"><div><b>${esc((C(z.cid)||{}).n||"")}</b><span>${esc(phType(f))} · added ${fmtS(new Date(f.at))}${f.w?` · ${f.w}×${f.h}`:""} · ${i+1} of ${L.length}</span></div><button class="phx" onclick="phClose()" aria-label="Close">×</button></div>
+ el.innerHTML=`<div class="phlbi"><div class="phlbt"><div><b>${esc((C(z.cid)||{}).n||"")}</b><span>${esc(phType(f)==="Earlier photos"?(f.folder||"Earlier photos"):phType(f))} · added ${fmtS(new Date(f.at))}${f.w?` · ${f.w}×${f.h}`:""} · ${i+1} of ${L.length}</span></div><button class="phx" onclick="phClose()" aria-label="Close">×</button></div>
  <div class="phlbm">${i>0?`<button class="phnav l" onclick="phStep(-1)" aria-label="Previous">‹</button>`:""}${v?`<div class="phvid"><img src="${esc(f.big)}" alt=""><span>Video. Download it to watch.</span></div>`:`<img src="${esc(f.big)}" alt="">`}${i<L.length-1?`<button class="phnav r" onclick="phStep(1)" aria-label="Next">›</button>`:""}</div>
  <div class="phlbf"><div class="phuse"><span>Used for</span>${PHU.map(([k,l])=>`<button class="${u.includes(k)?"on":""}" onclick="phUse('${z.cid}','${f.id}','${k}',${u.includes(k)?0:1})">${u.includes(k)?"✓ ":""}${l}</button>`).join("")}</div>
  <a class="btn p" href="${esc(f.dl)}" download>Download</a></div></div>`}
@@ -2869,12 +2882,19 @@ function phPicker(){const cs=S.clients.filter(c=>c.kind==="live");if(!PL.cid||!c
  return `<div class="phpick">${cs.map(c=>`<button class="${PL.cid===c.id?"on":""}" onclick="PL.cid='${c.id}';PL.type='all';render()">${clLogo(c,"gsl")}<span>${esc(c.n)}</span></button>`).join("")}</div>`}
 function stLib(){const c=C(PL.cid);return `<div class="phwrap"><div class="phh"><div><h2>Client photos</h2><div class="s">Real job photos from each client. Download what you need for blogs, Google posts and city pages, then mark what you used it for.</div></div></div>${phPicker()}${PL.cid?phGal(PL.cid):'<div class="phe"><b>No clients yet</b></div>'}</div>`}
 // ---------- Library photos ----------
-function stPhotos(){const M=stM(),cs=stCos().filter(co=>co.cid);return stLib()+`<h2 style="margin:6px 0 10px">Added to websites · ${mLbl(M)}</h2><div class="sg">${cs.map(co=>{const tg=pkN(co,/photos/i,4),p=co.ph[M]||{n:0},w=S.work.find(x=>x.cid===co.cid&&x.m===NOWM&&/photos/i.test(x.t));
- return `<div class="sgc ${p.n>=tg?"dn":""}"><div class="scbar" style="background:${coCol(co.k)}"></div><div class="sgh"><b>${esc(co.n)}</b><span>${Math.min(p.n,tg)} of ${tg}</span></div>
-  <div class="sgd">${Array.from({length:tg},(_,i)=>`<i class="${i<p.n?"on":""}"></i>`).join("")}</div>
-  <div class="sgs"><button onclick="stPh('${co.k}',-1)" aria-label="One less">−</button><b>${p.n}</b><button onclick="stPh('${co.k}',1)" aria-label="One more">+</button><span class="s">photos added</span></div>
-  <button class="lnk" onclick="PL.cid='${co.cid}';PL.type='all';render();scrollTo({top:0,behavior:'smooth'})">Browse their photos</button>
-  ${M===NOWM&&w?`<div class="scw">${w.done?"Live on the website":p.n>=tg?"With "+PEOPLE.web.n+" to put live":""}</div>`:""}</div>`}).join("")}</div>`}
+function stPhotos(){if(PL.open&&C(PL.open)){const c=C(PL.open);return `<div class="phwrap"><button class="lnk phback" onclick="PL.open='';render()">‹ All clients</button><div class="phoh">${clLogo(c,"wsl")}<div><h2>${esc(c.n)}</h2><div class="s">Download what you need, then mark what you used it for.</div></div></div>${phGal(c.id)}</div>`}
+ const M=stM(),cs=S.clients.filter(c=>c.kind==="live"||c.kind==="onboarding");
+ if(!PL.sum||Date.now()-PL.sumAt>5*60e3)phSum();const Sm={};((PL.sum||{}).clients||[]).forEach(x=>Sm[x.cid]=x);const err=(PL.sum||{}).err;
+ if(err)return `<div class="phe"><b>${/connect|Settings|API/i.test(err)?"Photos aren't hooked up yet":"Photos didn't load"}</b><span>${role==="owner"?esc(err):"Alex is finishing the photo setup. They'll show up here soon."}</span><button class="btn" onclick="PL.sum=null;render()">Try again</button></div>`;
+ const tot=Object.values(Sm).reduce((a,x)=>a+(x.n||0),0);
+ return `<div class="phsum" style="margin-bottom:12px">${PL.sum?`<span><b>${tot.toLocaleString()}</b> photos across ${cs.length} clients</span><span><b>${Object.values(Sm).reduce((a,x)=>a+(x.month||0),0)}</b> added this month</span>`:"<span>Loading every client's photos…</span>"}</div><div class="phcards">${cs.map(c=>{const x=Sm[c.id],co=wCos().find(o=>o.cid===c.id)||{ph:{}},tg=co.k?pkN(co,/photos/i,0):0,pn=co.k?(((co.ph||{})[M])||{}).n||0:0;
+  const top=(x&&x.top)||[],n=(x&&x.n)||0;
+  const mos=x?Array.from({length:4},(_,i)=>top[i]?`<span class="phmt"><img src="${esc(top[i].thumb)}" loading="lazy" alt="">${i===3&&n>4?`<b>+${(n-3).toLocaleString()}</b>`:""}</span>`:`<span class="phmt e">${i===0&&!n?"No photos yet":""}</span>`).join(""):Array.from({length:4},()=>'<span class="phmt sk"></span>').join("");
+  return `<div class="phcard"><button class="phmos" onclick="PL.open='${c.id}';PL.type='all';PL.lim=60;render();scrollTo({top:0})" aria-label="Open ${esc(c.n)} photos">${mos}</button>
+  <div class="phcb"><div class="phct">${clLogo(c,"gsl")}<div class="grow"><b>${esc(c.n)}</b><span>${x?`${n.toLocaleString()} photo${n===1?"":"s"}${x.last?` · last added ${fmtS(new Date(x.last))}`:""}`:"Checking…"}</span></div></div>
+  <div class="phcs">${x?`<span>${x.month||0} new this month</span><span>${(x.unused||0).toLocaleString()} not used</span>`:""}</div>
+  ${tg?`<div class="phtg"><span>On their site this month</span><div class="sgs"><button onclick="stPh('${co.k}',-1)" aria-label="One less">−</button><b>${Math.min(pn,tg)} of ${tg}</b><button onclick="stPh('${co.k}',1)" aria-label="One more">+</button></div></div>`:""}</div></div>`}).join("")}</div>`}
+async function phSum(){if(PL.sumBusy)return;PL.sumBusy=1;try{const j=await phcall({action:"summary"});PL.sum={clients:j.clients||[]}}catch(e){PL.sum={err:String(e.message||e)}}PL.sumAt=Date.now();PL.sumBusy=0;if(ST&&ST.t==="photos")stRefresh();else render()}
 function stPh(k,d){const co=BCO(k),M=stM();co.ph=co.ph||{};const p=co.ph[M]=co.ph[M]||{n:0};p.n=Math.max(0,p.n+d);if(M===NOWM){const w=S.work.find(x=>x.cid===co.cid&&x.m===NOWM&&/photos/i.test(x.t));if(w&&!w.done)w.wr=p.n>=pkN(co,/photos/i,4)}stRefresh()}
 function stPhUrl(k){stDrawer(`<div class="dh"><div><div class="dk">${esc(BCO(k).n)}</div><h2>Photos folder</h2></div><button class="dx" onclick="stClose()">×</button></div><div class="db">${fld("Link to this month's photos",dIn("p_u","","Paste the Drive folder link",1))}</div><div class="dfoot"><span></span><button class="btn p" onclick="stPhSave('${k}')">Save</button></div>`)}
 function stPhSave(k){const u=stLink($("#p_u").value);if(!u)return toast("Paste the folder link.");const co=BCO(k),M=stM();co.ph=co.ph||{};(co.ph[M]=co.ph[M]||{n:0}).url=u;stClose();render()}
