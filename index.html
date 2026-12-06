@@ -1609,9 +1609,9 @@ function clWatch(c){const W=[],h=HOF(c.id),d=(h&&h.data)||{};
  const rank={red:0,yellow:1,blue:2};return W.sort((a,b)=>rank[a[0]]-rank[b[0]])}
 // ---------- list ----------
 function clients(){clEnsureH();if(filt!=="all"){CL.f=filt;filt="all"}
- const all=S.clients,att=c=>{const h=HOF(c.id);return (h&&h.status==="red"?3:h&&h.status==="yellow"?2:0)+(clWatch(c).filter(w=>w[0]==="red").length?1:0)};
- const F=[["all","All"],["att","Needs attention"],["live","Live"],["onboarding","Onboarding"],["other","Sponsored & site only"]];
- const fit=c=>CL.f==="all"||(CL.f==="att"?att(c)>0:CL.f==="other"?(c.kind==="sponsored"||c.kind==="siteonly"):c.kind===CL.f);
+ const all=S.clients,att=c=>{if(c.kind==="parked")return 0;const h=HOF(c.id);return (h&&h.status==="red"?3:h&&h.status==="yellow"?2:0)+(clWatch(c).filter(w=>w[0]==="red").length?1:0)};
+ const F=[["all","All"],["att","Needs attention"],["live","Live"],["onboarding","Onboarding"],["other","Sponsored & site only"]].concat(all.some(c=>c.kind==="parked")?[["parked","On hold"]]:[]);
+ const fit=c=>CL.f==="all"?c.kind!=="parked":(CL.f==="att"?att(c)>0:CL.f==="other"?(c.kind==="sponsored"||c.kind==="siteonly"):c.kind===CL.f);
  const q=CL.q.trim().toLowerCase();
  const list=all.filter(c=>fit(c)&&(!q||(c.n+" "+(c.contact||"")+" "+clLoc(c)).toLowerCase().includes(q))).sort((a,b)=>att(b)-att(a)||a.n.localeCompare(b.n));
  const live=all.filter(c=>c.kind==="live"),onb=all.filter(c=>c.kind==="onboarding"),natt=all.filter(c=>att(c)>0).length;
@@ -1630,10 +1630,11 @@ function clDeliv(c){const items=S.work.filter(w=>w.cid===c.id),co=blogOf(c.id),G
 function clDelivHtml(c){const D0=clDeliv(c);if(!D0.length)return "";const ALL=[];S.clients.filter(x=>x.kind==="live").forEach(x=>clDeliv(x).forEach(d=>{if(!ALL.includes(d.l))ALL.push(d.l)}));const ord=["Blogs","City pages","Google posts","Photos","Citations","Backlinks","Ads check","Report","Site check","Other"];ALL.sort((a,b)=>ord.indexOf(a)-ord.indexOf(b));const D=ALL.map(l=>D0.find(x=>x.l===l)||{l,d:0,t:0,na:1});const T=D.reduce((s,x)=>s+x.t,0),Dn=D.reduce((s,x)=>s+x.d,0);
  return `<div class="cldv"><div class="cldvh"><span>${MN[CURM]} deliverables</span><b>${Dn} of ${T} done</b></div><div class="cldvg">${D.map(x=>x.na?`<div class="na"><span>${x.l}</span><b>–</b><i></i></div>`:`<div class="${x.d>=x.t?"ok":x.late?"late":""}"><span>${x.l}</span><b>${x.d}/${x.t}</b><i><em style="width:${x.t?x.d/x.t*100:0}%"></em></i></div>`).join("")}</div></div>`}
 function clCard(c){const h=HOF(c.id),d=(h&&h.data)||{},items=S.work.filter(w=>w.cid===c.id),dn=items.filter(w=>w.done).length,W=clWatch(c),red=W.filter(w=>w[0]==="red").length,yel=W.filter(w=>w[0]!=="red").length;
- const kind=c.kind==="onboarding"?"Onboarding":c.kind==="sponsored"?"Sponsored":c.kind==="siteonly"?"Site only":((PK[c.pkg]||{}).n||c.plan||"Live");
+ const kind=c.kind==="parked"?"On hold":c.kind==="onboarding"?"Onboarding":c.kind==="sponsored"?"Sponsored":c.kind==="siteonly"?"Site only":((PK[c.pkg]||{}).n||c.plan||"Live");
  const ct=clContact(c),loc=clLoc(c);
  let mid;
  if(c.kind==="onboarding"){const od=c.onb.filter(x=>x.d).length;mid=`<div class="clmini"><span>Onboarding</span><b>${od} of ${c.onb.length} steps</b></div><div class="clprog"><i style="width:${od/c.onb.length*100}%"></i></div><div class="clnext">Next: ${esc((c.onb.find(x=>!x.d)||{t:"Ready for strategy"}).t)}</div>`}
+ else if(c.kind==="parked")mid=`<div class="clnext">On hold since ${esc((c.park||{}).at||"")}. Off every to-do list until it's brought back.</div>`;
  else if(c.kind==="siteonly")mid=`<div class="clnext">One-time website build. No monthly deliverables.</div>`;
  else{const L=d.leads||{},Cp=d.cpl||{};mid=`<div class="clstats"><div><span>Real leads</span><b>${L.now!=null?L.now:"–"}</b>${clDelta(L.now,L.prev,1)}</div><div><span>Cost / lead</span><b>${Cp.now!=null?money(Cp.now):"–"}</b>${clDelta(Cp.now,Cp.prev,0)}</div><div><span>Ad spend</span><b>${(d.spend||{}).now!=null?money(d.spend.now):"–"}</b></div></div>${clDelivHtml(c)}`}
  return `<button class="clc" onclick="CL.tab='ov';go('client',{id:'${c.id}'})"><div class="clh">${clLogo(c)}<div class="grow"><b><i class="hd ${clDot(h&&h.status)}" style="margin-right:6px;vertical-align:2px"></i>${esc(c.n)}</b><span>${[loc,ct.name].filter(Boolean).map(esc).join(" · ")||"&nbsp;"}</span></div><em class="clk">${esc(kind)}</em></div>${mid}
@@ -1645,12 +1646,12 @@ function client(p){clEnsureH();const c=C(p.id);if(!c)return `<div class="empty">
  const h=HOF(c.id),d=(h&&h.data)||{},ct=clContact(c),dom=c.url?c.url.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""):"",loc=clLoc(c),cost=S.costs[c.id]||{fee:0,wl:0,ads:0};
  const st={red:"Needs attention",yellow:"Watch",green:"Healthy",none:"No dashboard data yet"}[(h&&h.status)||"none"];
  const L=d.leads||{},Cp=d.cpl||{},Sp=d.spend||{},W=clWatch(c);
- const kind=c.kind==="sponsored"?"Sponsored":c.kind==="siteonly"?"Site only":((PK[c.pkg]||{}).n||c.plan||"Client");
+ const kind=c.kind==="parked"?"On hold":c.kind==="sponsored"?"Sponsored":c.kind==="siteonly"?"Site only":((PK[c.pkg]||{}).n||c.plan||"Client");
  const tel=n=>n?`tel:${n.replace(/[^\d+]/g,"")}`:"";
  const hero=`<div class="clhero"><div class="clid"><!--BACK-->${clLogo(c,"big")}<div class="clnm"><h1>${esc(c.n)}</h1><div class="clkick">${esc(kind)}${c.live?" · since "+esc(c.live):""}${loc?" · "+esc(loc):""}</div>
   <div class="clct">${ct.name?`<span>${esc(ct.name)}</span>`:""}${ct.phone||ct.ophone?`<a href="${tel(ct.phone||ct.ophone)}">${svgI("phone")}${esc(ct.phone||ct.ophone)}</a>`:""}${ct.email?`<a href="mailto:${esc(ct.email)}">${svgI("mail")}${esc(ct.email)}</a>`:""}${dom?`<a href="${esc(c.url.startsWith("http")?c.url:"https://"+c.url)}" target="_blank" rel="noopener">${svgI("globe")}${esc(dom)}</a>`:""}</div></div></div>
   <div class="clhside"><div class="clhr">${c.kind==="siteonly"?"":`<div><span>Real leads</span><b>${L.now!=null?L.now:"–"}</b>${L.prev!=null?clDelta(L.now,L.prev,1):""}</div><div><span>Cost / lead</span><b>${Cp.now!=null?money(Cp.now):"–"}</b>${Cp.prev!=null?clDelta(Cp.now,Cp.prev,0):""}</div>`}${can.costs()?`<div><span>We charge</span><b>${money(cost.fee)}</b><em>a month</em></div>${cost.wl?`<div><span>IP charges us</span><b>${money(cost.wl)}</b><em>a month</em></div>`:""}`:""}</div>
-  <div class="clacts"><button onclick="go('convo',{k:'${c.id}'})">${svgI("text")}Text</button><button onclick="${ct.email?`location.href='mailto:${esc(ct.email)}'`:"toast('No email on file')"}">${svgI("mail")}Email</button><button onclick="go('dlv',{id:'${c.id}'})">${svgI("check")}Deliverables</button><button onclick="CL.tab='content';render()">${svgI("pen")}Content</button>${role==="owner"?`<button onclick="kcOpen('${c.id}')">${svgI("mail")}Send check-in</button>`:""}</div></div></div>`;
+  <div class="clacts"><button onclick="go('convo',{k:'${c.id}'})">${svgI("text")}Text</button><button onclick="${ct.email?`location.href='mailto:${esc(ct.email)}'`:"toast('No email on file')"}">${svgI("mail")}Email</button><button onclick="go('dlv',{id:'${c.id}'})">${svgI("check")}Deliverables</button><button onclick="CL.tab='content';render()">${svgI("pen")}Content</button>${role==="owner"?`<button onclick="kcOpen('${c.id}')">${svgI("mail")}Send check-in</button>${role==="owner"?(c.kind==="parked"?`<button onclick="clPark('${c.id}',0)">Bring back</button>`:`<button onclick="clPark('${c.id}',1)">Put on hold</button>`):""}`:""}</div></div></div>`;
  const T=[["ov","Overview"],["work",`This month`],["content","Content"],["co","Company"],...(can.leads()?[["msgs","Messages"]]:[]),["photos","Photos"],["notes","Notes"],...(role==="owner"?[["bill","Billing"]]:[])];
  if(!T.some(t=>t[0]===CL.tab))CL.tab="ov";
  const tabs=`<div class="cltabs">${T.map(([k,l])=>`<button class="${CL.tab===k?"on":""}" onclick="CL.tab='${k}';render()">${l}${k==="ov"&&W.length?` <em>${W.length}</em>`:""}</button>`).join("")}</div>`;
@@ -2330,7 +2331,7 @@ async function loadAll(){const all=[];for(let f=0;;f+=1000){const {data,error}=a
  const rows=all.map(r=>({kind:r.kind,id:r.id,data:JSON.parse(JSON.stringify(r.data),reviveISO)}));
  const by=k=>rows.filter(r=>r.kind===k).map(r=>r.data), one=(k,id,d)=>{const r=rows.find(x=>x.kind===k&&x.id===id);return r?r.data:d};
  S.leads=by("lead");S.clients=by("client");S.asks=by("ask");S.log=by("log");
- const W=by("work");S.work=W.filter(w=>w.m===NOWM);
+ const W=by("work");const PKD=new Set(S.clients.filter(c=>c.kind==="parked").map(c=>c.id));S.work=W.filter(w=>w.m===NOWM&&!PKD.has(w.cid));
  BL.length=0;by("co").forEach(c=>BL.push(c));
  S.comments={};rows.filter(r=>r.kind==="comments").forEach(r=>S.comments[r.id]=r.data.a);
  S.msgs={};rows.filter(r=>r.kind==="thread").forEach(r=>S.msgs[r.id]=r.data);S.email={};rows.filter(r=>r.kind==="email").forEach(r=>S.email[r.id]=r.data);
@@ -2743,6 +2744,7 @@ async function tmInvite(r){const em=(document.getElementById("tm_"+r)||{}).value
 const _render5=render;render=function(){_render5();if(loaded&&role==="owner"&&document.getElementById("teamList"))setTimeout(tmFill,0)};
 
 async function kcCall(body){const {data:{session}}=await sb.auth.getSession();const r=await fetch(SB_URL+"/functions/v1/kickoff",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify(body)});return r.json()}
+async function clPark(cid,on){const c=C(cid);if(!c)return;if(on){if(!confirm(`Put ${c.n} on hold? They come off every to-do list, Dave's review and the checks until you bring them back.`))return;c.park={was:c.kind,at:new Date().toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})};c.kind="parked"}else{c.kind=(c.park||{}).was||"onboarding";delete c.park}const r={kind:"client",id:c.id,data:JSON.parse(JSON.stringify(c)),updated_by:meU.id,updated_at:new Date().toISOString()};const {error}=await sb.from("records").upsert([r]);if(error){toast("Couldn't save. Check your connection.");return}toast(on?c.n+" is on hold":c.n+" is back");setTimeout(()=>location.reload(),700)}
 async function kcOpen(cid){const c=C(cid)||{};openSheet(`<h1>Check-in email</h1><div class="s">Loading ${esc(c.n||"")}…</div>`);const j=await kcCall({cid});if(j.error){openSheet(`<h1>Check-in email</h1><div class="s">${esc(j.error)}</div>`);return}
  const sent=c.kick?`<div class="s" style="margin-bottom:8px">Last sent ${fmtS(new Date(c.kick.at))} to ${esc(c.kick.to)}</div>`:"";
  openSheet(`<h1>Check-in email</h1><div class="s" style="white-space:normal;margin-bottom:10px">What we've done lately, plus their dashboard login, more towns and job photos. From support@, replies go to you.</div>${sent}
