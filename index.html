@@ -910,6 +910,8 @@ header #role{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,2
 .adg{flex:none;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px}.adg.g{background:var(--grns);color:var(--grn)}.adg.n{background:#eef3f0;color:#2d4a3b}.adg.a{background:#fbf3e2;color:#8a5a00}.adg.r{background:#f6e7e4;color:#9a3b2b}
 .tmst{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;margin-left:6px;background:#f1f4f2;color:var(--mut)}.tmst:empty{display:none}.tmst.on{background:var(--grns);color:var(--grn)}.tmst.sent{background:#eef3f0;color:#2d4a3b}
 .tmact{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.tmem{width:250px;padding:8px 12px!important;font-size:13.5px!important}
+.ohm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}.ohm div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px}.ohm span{display:block;font-size:12px;color:var(--mut)}.ohm b{font-size:22px;letter-spacing:-.01em}
+.hsub b{color:var(--grn)}
 </style>
 </head>
 <body>
@@ -1379,8 +1381,18 @@ function home(){if(role==="masuum")return studio();if(ISPH())return phoneHome();
     false
   ].filter(Boolean);
   const ord=hubOrder(),kOf=h=>(h.match(/data-k="([^"]+)"/)||[])[1]||"";tiles.sort((a,b)=>{const ia=ord.indexOf(kOf(a)),ib=ord.indexOf(kOf(b));return (ia<0?99:ia)-(ib<0?99:ib)});
-  return `<h1>${(h=>h<12?"Good morning":h<17?"Good afternoon":"Good evening")(new Date().getHours())}${role==="owner"?', <span class="hname">Alex</span>':""}</h1>
-  ${overview()}
+  if(!AD.at)setTimeout(adLoad,0);
+  const g=(h=>h<12?"Good morning":h<17?"Good afternoon":"Good evening")(new Date().getHours());
+  const paying=S.clients.filter(c=>c.kind==="live"&&(S.costs[c.id]||{}).fee>0),rev=paying.reduce((a,c)=>a+(+S.costs[c.id].fee||0),0),prof=paying.reduce((a,c)=>a+(+S.costs[c.id].fee||0)-(+S.costs[c.id].wl||0),0);
+  const notR=S.leads.filter(l=>!["Won","Lost"].includes(l.step)&&!l.call&&!l.em&&!l.welcomedAt&&!l.tx).length,wk=S.leads.filter(l=>l.at&&(Date.now()-new Date(l.at))<7*864e5).length;
+  const top=(AD.b&&(AD.b.this_month||[])[0])||(AD.c&&(AD.c.team_focus||[])[0])||"";
+  const mon=`<div class="ohm">${[["Monthly revenue",money(rev)],["Monthly profit",money(prof)],["Paying clients",paying.length],["Leads this week",wk]].map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join("")}</div>`;
+  const head=headCard({kick:"Brand Builders · Owner",title:`${g}, Alex`,sub:top?`<b>Dave says:</b> ${esc(top)}`:"Here's where everything stands.",
+   acts:[["Email leads","mail","tab('leads');setTimeout(lmOpen,60)",1],["Game plan","report","stack=[{v:'reports'}];render()"],["Clients","pin","filt='all';tab('clients')"],["Team chat","text","tab('chat')"]],
+   extra:mon+`<div class="s" style="margin:16px 0 6px;font-weight:650;color:var(--ink)">Team this month</div>${teamBar()}`,
+   tiles:[["flag","New leads",`${notR} not reached yet · ${wk} this week`,"tab('leads')"],["check","Deliverables",over.length?`${over.length} overdue across the team`:`${done} of ${all.length} done`,"tab('work')",over.length?"r":""],["cal","Calls booked",nextCall?`Next: ${fmtD(nextCall.day).split(",")[0]} ${nextCall.time}`:"No calls booked yet","go('calls')"],
+    ["key","Onboarding",`${ob.length} new client${ob.length===1?"":"s"} getting set up`,"filt='onboarding';tab('clients')"],["text","Messages",`${unreadTotal()} unread`,"go('msgs')"],["report","Dave's game plan",AD.c&&AD.c.at?`Updated ${fmtS(new Date(AD.c.at))}`:"See what to do next","stack=[{v:'reports'}];render()"]]});
+  return head+`<h2 style="margin-top:22px">Everything</h2>
   ${AIFEED.length&&role==="owner"?`<div class="homegrid"><div><div class="hubs">${tiles.join("")}</div></div><div><div style="height:10px"></div>${aiPanel()}</div></div>`:`<div class="hubs wide">${tiles.join("")}</div>`}<div class="hubtip">Drag the squares to put them where you want them.${hubOrder().length?` <a href="#" onclick="hubReset();return false">Reset order</a>`:""}</div>
   <div class="proto">Prototype: leads and clients are your real JobNimbus records. Tasks, chat, Dave's activity and dollar amounts are sample.</div>`;
 }
