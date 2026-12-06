@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where do you want to win next? | Brand Builders</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f4f3;font-family:Arial,Helvetica,sans-serif;color:#1f2b24;line-height:1.55}
+header{background:#1f2b24;padding:22px 24px}header img{height:30px;display:block;margin:0 auto}
+main{max-width:560px;margin:26px auto 40px;padding:0 14px}
+.card{background:#fff;border-radius:18px;padding:26px 24px;margin-bottom:14px}
+.hero{background:#0f1a14;color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(0,204,102,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(0,204,102,.09) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.hero>*{position:relative}
+.kick{font-size:13px;font-weight:700;color:#2ee887;margin:0 0 6px}
+h1{font-size:28px;line-height:1.18;margin:0 0 10px}
+.hero p{color:#c7d8cd}
+p{font-size:16px;color:#3d4a42;margin:0 0 12px}
+h2{font-size:18px;margin:0 0 4px}
+.sub{font-size:14px;color:#6b766f;margin:0 0 14px}
+.map{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px}
+.pin{display:inline-flex;align-items:center;gap:6px;background:#e6f9ef;color:#08804a;border-radius:999px;padding:7px 12px;font-size:14px;font-weight:700;text-decoration:none}
+.pin.q{background:#f1f4f2;color:#3d4a42;font-weight:600}
+.pin svg{width:14px;height:14px}
+.add{display:flex;gap:8px;margin:4px 0 8px}
+input,textarea{width:100%;font:inherit;font-size:16px;border:1px solid #d5ddd8;border-radius:12px;padding:13px;background:#fff;color:#1f2b24}
+input:focus,textarea:focus{outline:2px solid #00cc66;border-color:#00cc66}
+.addb{flex:none;border:0;border-radius:12px;background:#1f2b24;color:#fff;font:inherit;font-weight:700;padding:0 18px;cursor:pointer}
+.sug{display:flex;flex-direction:column;border:1px solid #e1e7e3;border-radius:12px;overflow:hidden;margin:-2px 0 10px}
+.sug button{border:0;border-top:1px solid #eef2ef;background:#fff;text-align:left;font:inherit;font-size:15px;padding:11px 13px;cursor:pointer}
+.sug button:first-child{border-top:0}.sug button:hover{background:#f3faf6}
+.list{display:flex;flex-direction:column;gap:6px;margin:8px 0 4px}
+.it{display:flex;align-items:center;gap:10px;background:#f6f8f7;border-radius:12px;padding:10px 12px}
+.it b{width:24px;height:24px;flex:none;border-radius:50%;background:#00cc66;color:#05130b;font-size:12px;display:flex;align-items:center;justify-content:center}
+.it span{flex:1;font-size:15px;font-weight:600}
+.it button{border:0;background:none;color:#8a948e;font-size:20px;cursor:pointer;line-height:1;padding:0 4px}
+.it .mv{font-size:14px}
+.meter{height:8px;background:#eef1ef;border-radius:8px;overflow:hidden;margin:12px 0 4px}.meter i{display:block;height:100%;background:linear-gradient(90deg,#00cc66,#2ee887);border-radius:8px;transition:width .3s}
+.mtxt{font-size:13px;color:#6b766f}
+.go{width:100%;border:0;border-radius:999px;background:#00cc66;color:#05130b;font:inherit;font-size:17px;font-weight:700;padding:16px;cursor:pointer;margin-top:6px}
+.go:disabled{opacity:.5}
+.err{color:#b42318;font-size:14px;margin:10px 0 0;min-height:1em}
+.tip{font-size:13.5px;color:#3d4a42;background:#fffbea;border-radius:12px;padding:11px 13px;margin:10px 0 0}
+.done{text-align:center}.done .ck{width:68px;height:68px;border-radius:50%;background:#00cc66;color:#05130b;font-size:36px;line-height:68px;margin:4px auto 14px}
+.hide{display:none}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style></head><body>
+<header><img src="/email/logo-white.png" alt="Brand Builders"></header>
+<main>
+<div id="load" class="card"><p>Loading…</p></div>
+<div id="bad" class="card hide"><h1>Hmm, that link didn't work</h1><p id="badmsg"></p><p>Reply to the message we sent and we'll get you a fresh one.</p></div>
+
+<div id="form" class="hide">
+ <div class="card hero">
+  <div class="kick">Your city pages</div>
+  <h1 id="hi">Where do you want to win next?</h1>
+  <p id="intro"></p>
+ </div>
+
+ <div class="card" id="liveCard">
+  <h2>Already working for you</h2>
+  <div class="sub">These city pages are live on your website now.</div>
+  <div class="map" id="live"></div>
+  <div id="nextWrap" class="hide"><div class="sub" style="margin-top:14px">Already on deck:</div><div class="map" id="next"></div></div>
+ </div>
+
+ <div class="card">
+  <h2>Add your next cities</h2>
+  <div class="sub">Start typing and pick from the list. Put the ones you want most first. Aim for 10 or more.</div>
+  <div class="add"><input id="q" placeholder="Type a city, like Ocean Springs" autocomplete="off" oninput="sug(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();addTyped()}"><button class="addb" onclick="addTyped()">Add</button></div>
+  <div class="sug hide" id="sug"></div>
+  <div class="list" id="list"></div>
+  <div class="meter"><i id="bar" style="width:0%"></i></div>
+  <div class="mtxt" id="mtxt"></div>
+  <div class="tip">Think about where your best jobs come from, where you want more of them, and the towns your crews already drive through.</div>
+  <label style="display:block;font-size:13px;font-weight:700;color:#5b665f;margin:16px 0 5px">Anything we should know? <span style="font-weight:400">(optional)</span></label>
+  <textarea id="note" rows="2" placeholder="e.g. Charlotte is big for us, skip anything south of I-85"></textarea>
+  <button class="go" id="go" onclick="save()">Send my cities</button>
+  <div class="err" id="err"></div>
+ </div>
+</div>
+
+<div id="ok" class="card done hide"><div class="ck">✓</div><h1>Got them. Thank you!</h1><p id="okmsg"></p><p>We'll start building them in the order you picked. You'll see each one go live on your website.</p></div>
+</main>
+<script>
+const FN="https://kkbdneocxikgilizbtbo.supabase.co/functions/v1/cities";
+const C=new URLSearchParams(location.search).get("c")||"";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+const ST={Alabama:"AL",Alaska:"AK",Arizona:"AZ",Arkansas:"AR",California:"CA",Colorado:"CO",Connecticut:"CT",Delaware:"DE",Florida:"FL",Georgia:"GA",Hawaii:"HI",Idaho:"ID",Illinois:"IL",Indiana:"IN",Iowa:"IA",Kansas:"KS",Kentucky:"KY",Louisiana:"LA",Maine:"ME",Maryland:"MD",Massachusetts:"MA",Michigan:"MI",Minnesota:"MN",Mississippi:"MS",Missouri:"MO",Montana:"MT",Nebraska:"NE",Nevada:"NV","New Hampshire":"NH","New Jersey":"NJ","New Mexico":"NM","New York":"NY","North Carolina":"NC","North Dakota":"ND",Ohio:"OH",Oklahoma:"OK",Oregon:"OR",Pennsylvania:"PA","Rhode Island":"RI","South Carolina":"SC","South Dakota":"SD",Tennessee:"TN",Texas:"TX",Utah:"UT",Vermont:"VT",Virginia:"VA",Washington:"WA","West Virginia":"WV",Wisconsin:"WI",Wyoming:"WY"};
+let D=null,L=[],per=1,stHint="";
+async function call(b){const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({c:C,...b})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Something went wrong.");return j}
+(async()=>{try{D=await call({action:"get"});per=D.per||1;
+ const st=[...D.live,...D.next.map(n=>({n}))].map(x=>(String(x.n).match(/,\s*([A-Z]{2})$/)||[])[1]).filter(Boolean);stHint=st[0]||"";
+ $("hi").textContent=`${D.name}, where do you want to win next?`;
+ $("intro").textContent=D.live.length?`You've got ${D.live.length} city page${D.live.length>1?"s":""} working for you. Each one helps you show up when people nearby search for a fence. Pick the next towns you want to own and we'll keep building, ${per} a month.`:`Every city page helps you show up when people nearby search for a fence. Pick the towns you want to own and we'll build them, ${per} a month.`;
+ $("live").innerHTML=D.live.length?D.live.map(x=>x.url?`<a class="pin" href="${esc(x.url)}" target="_blank" rel="noopener">${PIN}${esc(x.n)}</a>`:`<span class="pin">${PIN}${esc(x.n)}</span>`).join(""):'<span class="sub">None live yet. Your first ones are coming.</span>';
+ if(D.next.length){$("nextWrap").classList.remove("hide");$("next").innerHTML=D.next.map(n=>`<span class="pin q">${esc(n)}</span>`).join("")}
+ $("load").classList.add("hide");$("form").classList.remove("hide");draw()}
+ catch(e){$("load").classList.add("hide");$("badmsg").textContent=e.message;$("bad").classList.remove("hide")}})();
+function draw(){$("list").innerHTML=L.map((n,i)=>`<div class="it"><b>${i+1}</b><span>${esc(n)}</span>${i?`<button class="mv" onclick="mv(${i},-1)" aria-label="Move up">▲</button>`:""}<button onclick="L.splice(${i},1);draw()" aria-label="Remove">×</button></div>`).join("");
+ const goal=10,p=Math.min(100,L.length/goal*100);$("bar").style.width=p+"%";
+ $("mtxt").textContent=L.length?`${L.length} cit${L.length>1?"ies":"y"} added. That's about ${Math.ceil(L.length/per)} month${Math.ceil(L.length/per)>1?"s":""} of new city pages.${L.length<goal?` ${goal-L.length} more to hit 10.`:" Nice!"}`:"No cities added yet.";
+ $("go").disabled=!L.length}
+function mv(i,d){const t=L[i];L[i]=L[i+d];L[i+d]=t;draw()}
+function add(n){n=n.trim().replace(/\s+/g," ");if(!n)return;if(!/,\s*[A-Za-z]{2}$/.test(n)&&stHint)n+=", "+stHint;
+ const have=[...L,...D.live.map(x=>x.n),...D.next].map(x=>x.toLowerCase());if(have.includes(n.toLowerCase())){$("err").textContent=`${n} is already on your list.`;return}
+ $("err").textContent="";L.push(n);$("q").value="";$("sug").classList.add("hide");draw();$("q").focus()}
+function addTyped(){const b=$("sug").querySelector("button");add(b&&!$("sug").classList.contains("hide")?b.dataset.v:$("q").value)}
+let t=null;function sug(v){clearTimeout(t);v=v.trim();if(v.length<2){$("sug").classList.add("hide");return}
+ t=setTimeout(async()=>{try{const r=await fetch("https://photon.komoot.io/api/?limit=10&lang=en&q="+encodeURIComponent(v+(stHint?" "+stHint:"")));const j=await r.json();const seen=new Set();
+  const o=(j.features||[]).map(f=>f.properties).filter(p=>p.countrycode==="US"&&p.name&&ST[p.state]&&/city|town|village|hamlet|suburb|locality/.test(p.osm_value||p.type||"")).map(p=>`${p.name}, ${ST[p.state]}`).filter(x=>!seen.has(x)&&seen.add(x)).slice(0,6);
+  $("sug").innerHTML=o.map(x=>`<button data-v="${esc(x)}" onclick="add(this.dataset.v)">${esc(x)}</button>`).join("");$("sug").classList.toggle("hide",!o.length)}catch(_){}},220)}
+async function save(){$("go").disabled=true;$("err").textContent="";try{const r=await call({action:"save",cities:L,note:$("note").value});
+ $("form").classList.add("hide");$("ok").classList.remove("hide");$("okmsg").textContent=`${r.added} new cit${r.added===1?"y":"ies"} added to your list.`;scrollTo(0,0)}catch(e){$("err").textContent=e.message;$("go").disabled=false}}
+</script>
+</body></html>
