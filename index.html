@@ -1913,7 +1913,7 @@ const phIcon=(ic,on,lbl,dark)=>`<button class="pib ${dark?"dk":""}" onclick="${o
 function phHero(title,kick,acts,tiles){return `<div class="phero"><div class="phtop2"><div><span class="pk">${kick}</span><h1>${title}</h1></div><div class="pacts">${acts}</div></div>
  <div class="phst ${tiles.length>4?"scroll":""}">${tiles.map(([n,l,on,sel,tone])=>`<button class="${sel?"on":""} ${tone||""}" onclick="${on}"><b>${n}</b><span>${l}</span></button>`).join("")}</div></div>`}
 function phLeadSets(L){const open=L.filter(l=>!["Won","Lost"].includes(l.step)),notR=open.filter(l=>!l.call&&!l.em&&!l.welcomedAt&&!l.tx);
- return [["todo","To reach",notR],["work","Working",open.filter(l=>!notR.includes(l))],["calls","Calls",open.filter(l=>l.call)],["all","All",L]]}
+ return [["todo","To reach",notR],["work","Active",open.filter(l=>!notR.includes(l))],["calls","Calls",open.filter(l=>l.call)],["all","All",L]]}
 function phLeadRows(L,raw){const T=phLeadSets(L),f=LD.pf||"todo",A=(raw?L:(T.find(t=>t[0]===f)||T[0])[2]).slice().sort((a,b)=>(a.days||0)-(b.days||0));
  if(!A.length)return `<div class="pempty">${f==="todo"?"Everyone's been reached. Nice.":"Nothing here."}</div>`;
  return A.map(l=>{const src=(l.src&&l.src[0])||"",e=l.em||l.welcomedAt,t=l.tx;
