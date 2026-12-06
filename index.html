@@ -891,6 +891,25 @@ header #role{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,2
 .lmg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px}@media(max-width:900px){.lmg{grid-template-columns:1fr}}
 .lmfr{width:100%;height:560px;border:1px solid var(--line);border-radius:14px;background:#eef1ef}.lmsubj{font-weight:700;font-size:14px;margin:2px 0 8px;padding:8px 12px;background:#f6f8f7;border-radius:10px}
 .sheet:has(.lmg){max-width:1100px!important;width:min(1100px,94vw)!important}
+.phf{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.phfr{display:flex;gap:12px;align-items:center}.phfr>span{width:78px;flex:none;font-size:12.5px;font-weight:700;color:var(--mut)}.phfr .phch{align-items:center}
+.phsel{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;background:#fff;max-width:280px}
+.phf .phtools{justify-content:flex-end;border-top:1px solid var(--line);padding-top:10px}
+.phtag{position:absolute;left:6px;top:6px;background:rgba(255,255,255,.92);color:#1f2b24;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px}
+.phbk{display:inline-flex;align-items:center;gap:8px;border:0;background:#1f2b24;color:#fff;font:inherit;font-weight:700;font-size:15px;border-radius:999px;padding:10px 18px 10px 14px;cursor:pointer;margin-bottom:14px}.phbk span{font-size:20px;line-height:1}
+.adh{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px}.adh span{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.adbiz{margin-bottom:8px}.adsum{background:#0f1a14;color:#fff;border-radius:18px;padding:22px;margin-bottom:12px}.adsum h2{margin:0 0 6px;color:#fff}.adsum p{color:#c7d8cd;margin:0 0 14px;line-height:1.6}
+.adn{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.adn div{background:rgba(255,255,255,.06);border-radius:12px;padding:10px 12px}.adn span{display:block;font-size:12px;color:#9fb7a8}.adn b{font-size:20px;color:#fff}
+.adgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.adcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}.adcard h3{margin:0 0 8px;font-size:16px}.adcard ul,.adcard ol{margin:0;padding-left:18px}.adcard li{margin-bottom:6px;line-height:1.5;font-size:14.5px}.adcard p{margin:0 0 8px;line-height:1.55;font-size:14.5px}.adcard em{font-style:normal;color:var(--grn);font-weight:700}
+.ad1{border-color:#9fd9b8;box-shadow:0 0 0 3px var(--grns);margin-bottom:12px}
+.adimp{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;background:#f1f4f2;color:var(--mut);margin-bottom:6px;text-transform:capitalize}.adimp.high{background:var(--grns);color:var(--grn)}
+.admk li{margin-bottom:8px}.admk a{color:var(--grn);font-weight:700;font-size:13px}
+.adcl{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px}.adc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.adch{display:flex;gap:10px;align-items:center;cursor:pointer;margin-bottom:8px}.adch b{display:block}.adch span{font-size:13px;color:var(--mut)}.adc ul{margin:0;padding-left:18px}.adc li{font-size:14px;line-height:1.5;margin-bottom:5px}
+.adg{flex:none;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px}.adg.g{background:var(--grns);color:var(--grn)}.adg.n{background:#eef3f0;color:#2d4a3b}.adg.a{background:#fbf3e2;color:#8a5a00}.adg.r{background:#f6e7e4;color:#9a3b2b}
+.tmst{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;margin-left:6px;background:#f1f4f2;color:var(--mut)}.tmst:empty{display:none}.tmst.on{background:var(--grns);color:var(--grn)}.tmst.sent{background:#eef3f0;color:#2d4a3b}
+.tmact{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.tmem{width:250px;padding:8px 12px!important;font-size:13.5px!important}
 </style>
 </head>
 <body>
@@ -1295,9 +1314,9 @@ const finTxt=w=>w.fin?` · then ${PEOPLE[w.fin].n} publishes`:"";
 const isOver=w=>!w.done&&w.due<TODAY;
 const me=()=>role==="owner"?"alex":role;
 const seesAll=()=>role!=="masuum";
-const can={leads:()=>role!=="masuum",costs:()=>role==="owner"};
+const can={leads:()=>role!=="masuum",costs:()=>["owner","lead","dom"].includes(role)};
 function go(v,p={}){quietClose();stack.push({v,...p});render();toTop()}
-function back(){quietClose();if(stack.length>1)stack.pop();render();toTop()}
+function back(){if(stack[stack.length-1]&&stack[stack.length-1].v==='studio'&&ST.t==='photos'&&PL.open){PL.open='';render();return}quietClose();if(stack.length>1)stack.pop();render();toTop()}
 function tab(v){quietClose();stack=v==="home"?[{v}]:[{v:"home"},{v}];render();toTop()}
 const ago=d=>d<1?"Today":d<2?"Yesterday":Math.round(d)+" days ago";
 
@@ -1353,7 +1372,7 @@ function home(){if(role==="masuum")return studio();if(ISPH())return phoneHome();
     can.leads()&&hub("cal","Calls","Discovery calls booked","go('calls')",S.calls.length,0,nextCall?`Next: <b>${fmtD(nextCall.day).split(",")[0]} ${nextCall.time}</b>`:""),
     hub("clients","Clients","Live and sponsored","filt='all';tab('clients')",lv+sp,0,`${lv} paying · ${sp} sponsored`),
     hub("onb","Onboarding","New clients getting set up","filt='onboarding';tab('clients')",ob.length,0,ob[0]?`<b>${esc(ob[0].n)}</b>`:""),
-    hub("report","Reports","Client health, business, cost & profit","stack=[{v:'reports'}];render()",null,0,`Updated by Dave daily`),
+    hub("report","Brand Builders","Dave's game plan, clients, money and growth","stack=[{v:'reports'}];render()",null,0,`Updated by Dave daily`),
     can.leads()&&hub("msg","Messages","Texts, calls and voicemails","go('msgs')",null,0,`<b>${unreadTotal()}</b> unread`),
     hub("blog","Content studio","Blogs, city pages, citations and posts","go('studio')",null,0,""),
     hub("chat","Team","Chat and notes","tab('chat')",null,0,(S.chat.length?`Last: <b>${(PEOPLE[S.chat[S.chat.length-1].who]||{n:""}).n}</b>`:"No messages yet")),
@@ -1597,7 +1616,7 @@ function client(p){clEnsureH();const c=C(p.id);if(!c)return `<div class="empty">
  const tel=n=>n?`tel:${n.replace(/[^\d+]/g,"")}`:"";
  const hero=`<div class="clhero"><div class="clid"><!--BACK-->${clLogo(c,"big")}<div class="clnm"><h1>${esc(c.n)}</h1><div class="clkick">${esc(kind)}${c.live?" · since "+esc(c.live):""}${loc?" · "+esc(loc):""}</div>
   <div class="clct">${ct.name?`<span>${esc(ct.name)}</span>`:""}${ct.phone||ct.ophone?`<a href="${tel(ct.phone||ct.ophone)}">${svgI("phone")}${esc(ct.phone||ct.ophone)}</a>`:""}${ct.email?`<a href="mailto:${esc(ct.email)}">${svgI("mail")}${esc(ct.email)}</a>`:""}${dom?`<a href="${esc(c.url.startsWith("http")?c.url:"https://"+c.url)}" target="_blank" rel="noopener">${svgI("globe")}${esc(dom)}</a>`:""}</div></div></div>
-  <div class="clhside"><div class="clhr">${c.kind==="siteonly"?"":`<div><span>Real leads</span><b>${L.now!=null?L.now:"–"}</b>${L.prev!=null?clDelta(L.now,L.prev,1):""}</div><div><span>Cost / lead</span><b>${Cp.now!=null?money(Cp.now):"–"}</b>${Cp.prev!=null?clDelta(Cp.now,Cp.prev,0):""}</div>`}${role==="owner"?`<div><span>Monthly fee</span><b>${money(cost.fee)}</b><em>${money(cost.fee-cost.wl)} profit</em></div>`:""}</div>
+  <div class="clhside"><div class="clhr">${c.kind==="siteonly"?"":`<div><span>Real leads</span><b>${L.now!=null?L.now:"–"}</b>${L.prev!=null?clDelta(L.now,L.prev,1):""}</div><div><span>Cost / lead</span><b>${Cp.now!=null?money(Cp.now):"–"}</b>${Cp.prev!=null?clDelta(Cp.now,Cp.prev,0):""}</div>`}${can.costs()?`<div><span>Monthly fee</span><b>${money(cost.fee)}</b><em>${money(cost.fee-cost.wl)} profit</em></div>`:""}</div>
   <div class="clacts"><button onclick="go('convo',{k:'${c.id}'})">${svgI("text")}Text</button><button onclick="${ct.email?`location.href='mailto:${esc(ct.email)}'`:"toast('No email on file')"}">${svgI("mail")}Email</button><button onclick="go('dlv',{id:'${c.id}'})">${svgI("check")}Deliverables</button><button onclick="CL.tab='content';render()">${svgI("pen")}Content</button></div></div></div>`;
  const T=[["ov","Overview"],["work",`This month`],["content","Content"],["co","Company"],...(can.leads()?[["msgs","Messages"]]:[]),["photos","Photos"],["notes","Notes"],...(role==="owner"?[["bill","Billing"]]:[])];
  if(!T.some(t=>t[0]===CL.tab))CL.tab="ov";
@@ -1659,7 +1678,7 @@ function clCompany(c){const A=clIntake(c),co=blogOf(c.id)||{},BI=co.blogIntake||
   <div id="sec-access">${accessCard(c)}</div>`;
  return `<div class="clg"><div>${about}${svc}${site}</div><div>${right}</div></div>`}
 function clMsgs(c){return `<div class="clg"><div><div id="sec-texts">${msgCard(c)}</div></div><div>${askCard(c)}</div></div>`}
-function clBill(c){setTimeout(()=>billLoad(c.id),0);if(!RPT.biz&&role==="owner")rptLoadBiz();const cost=S.costs[c.id]||{fee:0,wl:0,ads:0};
+function clBill(c){setTimeout(()=>billLoad(c.id),0);if(!RPT.biz&&can.costs())rptLoadBiz();const cost=S.costs[c.id]||{fee:0,wl:0,ads:0};
  return `<div class="clg"><div><div class="clcard"><div class="clch"><h3>Billing</h3></div><div id="billBox"><div class="s">Loading…</div></div></div>${clInv(c)}</div>
  <div><div class="clcard"><div class="clch"><h3>Money</h3><button class="lnk" onclick="RPT.tab='cp';go('reports')">Cost & profit ›</button></div><div class="clkv"><span>Monthly fee</span><b>${money(cost.fee)}</b></div><div class="clkv"><span>Our cost (writing, white label)</span><b>${money(cost.wl)}</b></div>${cost.ads?`<div class="clkv"><span>Ad spend we manage</span><b>${money(cost.ads)}</b></div>`:""}<div class="clkv"><span>Profit</span><b style="color:var(--grn)">${money(cost.fee-cost.wl)}/mo</b></div></div>${clMoneyBar(c)}</div></div>`}
 
@@ -1715,7 +1734,7 @@ function clientOld(p){
     !onb&&["flag","Waiting on client",askOpen(c.id).length?`${askOpen(c.id).length} request${askOpen(c.id).length>1?"s":""} out`:"Nothing","jump('sec-asks')",askOpen(c.id).some(askFell)?"r":""],
     !onb&&["star","Everything we've done",`${actOf(c).length} logged`,"jump('sec-act')"],
     ["note","Team notes",`${notes} note${notes===1?"":"s"}`,"jump('sec-notes')"],
-    role==="owner"?["money","Money",`${money(cost.fee)}/mo · profit ${money(cost.fee-cost.wl)}`,"go('costs')"]:["pen","Package",(PK[c.pkg]||{}).n||"Custom",`go('dlv',{id:'${c.id}'})`]
+    can.costs()?["money","Money",`${money(cost.fee)}/mo · profit ${money(cost.fee-cost.wl)}`,"go('costs')"]:["pen","Package",(PK[c.pkg]||{}).n||"Custom",`go('dlv',{id:'${c.id}'})`]
   ].filter(Boolean);
   const head=headCard({kick:`${kind}${c.pkg&&PK[c.pkg]?" · "+PK[c.pkg].n:""}${c.live?" · Live since "+c.live:""}`,title:esc(c.n),
     sub:[dom?`<a href="#" onclick="return false" style="color:var(--grn)">${esc(dom)}</a>`:"",c.contact?esc(c.contact):"",c.src?"Source: "+esc(c.src):""].filter(Boolean).join(" · "),
@@ -2041,7 +2060,7 @@ function settingsAll(){
   <h2>Automations</h2><div class="list">${S.autos.map((a,i)=>`<div class="item" ${a.msg?`onclick="go('auto',{i:${i}})" style="cursor:pointer"`:a.rules?`onclick="go('daverules')" style="cursor:pointer"`:""}><div class="grow"><div class="t">${a.n}</div><div class="s" style="white-space:normal">${a.d}</div></div><button class="tog ${a.on?"on":""}" onclick="S.autos[${i}].on=!S.autos[${i}].on;render()"></button></div>`).join("")}</div>
   <h2>Notifications</h2><div id="ncard"></div>
   <h2>Connections</h2><div id="gcard"></div>${role==="owner"?'<div id="qbcard"></div>':""}<div id="fbwrap"></div><div class="list">${[["Texting and calls","(205) 545-5378 · waiting on carrier approval","Coming"],["Dave (AI)","Drafts texts, follow-ups and report summaries","Coming"],["AgencyAnalytics","Numbers for the monthly report","Coming"]].map(x=>`<div class="item"><div class="grow"><div class="t">${x[0]}</div><div class="s">${x[1]}</div></div><span class="tag ${x[2]==="Connected"||x[2]==="On"?"g":""}">${x[2]}</span></div>`).join("")}</div>
-  <h2>Team</h2><div class="list">${[["alex","Owner · everything"],["lead","IP Marketing · head of the team · Google Ads, AgencyAnalytics, backlinks (to confirm) · sees every client"],["web","IP Marketing · builds websites, finalizes and publishes blogs, city pages and photo updates"],["dom","IP Marketing · domains, hosting and social media"],["masuum","Overseas · writes blogs and city pages, citations, Google Business posts"],["dave","AI, works in the background: texts, follow-ups, reports, competitor tracking"]].map(x=>`<div class="item">${av(x[0])}<div class="grow"><div class="t">${PEOPLE[x[0]].n}</div><div class="s" style="white-space:normal">${x[1]}</div></div>${["lead","web","dom","masuum"].includes(x[0])?`<button class="btn" style="flex:none;padding:8px 14px" onclick="previewAs('${x[0]}')">See their view</button>`:""}</div>`).join("")}</div>`;
+  <h2>Team</h2><div class="list" id="teamList">${[["alex","Owner · everything, including billing and settings",""],["lead","IP Marketing · Google Ads and AgencyAnalytics · sees everything, including money","jeremy@ipmarketingsolutions.com"],["dom","IP Marketing · domains, social and day to day · sees everything, including money","meredith@ipmarketingsolutions.com"],["web","IP Marketing · builds websites, publishes blogs and city pages · sees everything except money","cody@ipmarketingsolutions.com"],["masuum","Overseas · writes blogs and city pages, citations, Google posts · sees the content studio only",""],["dave","AI, works in the background: texts, follow-ups, reports, game plans",""]].map(x=>`<div class="item">${av(x[0])}<div class="grow"><div class="t">${PEOPLE[x[0]].n} <span class="tmst" data-r="${x[0]}"></span></div><div class="s" style="white-space:normal">${x[1]}</div></div>${["lead","web","dom","masuum"].includes(x[0])?`<div class="tmact"><input class="fi tmem" id="tm_${x[0]}" placeholder="Their email" value="${x[2]}"><button class="btn p" style="padding:8px 14px" onclick="tmInvite('${x[0]}')">Send login</button><button class="btn" style="padding:8px 14px" onclick="previewAs('${x[0]}')">See their view</button></div>`:""}</div>`).join("")}</div>`;
 }
 function more(){return `<h1>More</h1><div class="list"><div class="item" onclick="tab('chat')"><div class="grow"><div class="t">Team chat</div><div class="s">You, IP Marketing and Masum</div></div><span class="chev">›</span></div>${can.costs()?`<div class="item" onclick="go('costs')"><div class="grow"><div class="t">Costs & profit</div><div class="s">Owner only</div></div><span class="chev">›</span></div>`:""}${can.costs()?`<div class="item" onclick="go('settings')"><div class="grow"><div class="t">Settings</div><div class="s">Packages, automations, connections, team</div></div><span class="chev">›</span></div>`:""}<div class="item" ${can.costs()?"":'style="display:none"'} onclick="filt='sponsored';tab('clients')"><div class="grow"><div class="t">Lost clients</div><div class="s">29 from JobNimbus · import TBD</div></div><span class="chev">›</span></div></div>`}
 
@@ -2211,7 +2230,7 @@ function render(){
   const cur=stack[stack.length-1];
   const V={reports,writer,studio,dlv,daverules,msgs,convo,phone,auto,packet,pkg,cedit,calls,book,home,leads,lead,clients,client,work,chat,costs,settings,more}[cur.v];
   let H=V(cur);
-  if(stack.length>1){const pv2=stack[stack.length-2],NM={home:"Home",clients:"Clients",client:"Client",leads:"Leads",lead:"Lead",work:"Deliverables",reports:"Reports",msgs:"Messages",studio:"Planner",settings:"Settings",more:"More",costs:"Costs"};const lbl=pv2.v==="client"&&C(pv2.id)?C(pv2.id).n:(NM[pv2.v]||"Back");
+  if(stack.length>1){const pv2=stack[stack.length-2],NM={home:"Home",clients:"Clients",client:"Client",leads:"Leads",lead:"Lead",work:"Deliverables",reports:role==="owner"?"Brand Builders":"Insight",msgs:"Messages",studio:"Planner",settings:"Settings",more:"More",costs:"Costs"};const lbl=pv2.v==="client"&&C(pv2.id)?C(pv2.id).n:(NM[pv2.v]||"Back");
    const btn=`<button class="pgback" onclick="back()" aria-label="Back to ${esc(lbl)}" title="Back to ${esc(lbl)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>`;window.__pgbtn=btn;H=H.replace("<!--BACK-->",btn)}else window.__pgbtn="";
   const _rs=document.querySelector("#app .str"),_rst=_rs?_rs.scrollTop:0;
   $("#app").innerHTML=H;try{pgTop()}catch(e){console.warn(e)}
@@ -2284,7 +2303,7 @@ async function loadAll(){const all=[];for(let f=0;;f+=1000){const {data,error}=a
  S.msgs={};rows.filter(r=>r.kind==="thread").forEach(r=>S.msgs[r.id]=r.data);S.email={};rows.filter(r=>r.kind==="email").forEach(r=>S.email[r.id]=r.data);
  S.chat=one("doc","chat",{a:[]}).a;S.calls=one("doc","calls",{a:[]}).a;S.lost=one("setting","lost",{a:[]}).a;
  const au=one("setting","autos",null);if(au)S.autos=au.a;const pk=one("config","pk",null);if(pk)Object.keys(pk).forEach(k=>PK[k]=pk[k]);
- S.costs={};if(role==="owner"){const {data}=await sb.from("costs").select("*");(data||[]).forEach(c=>S.costs[c.client_id]={fee:+c.fee,ads:+c.ads,wl:+c.wl})}
+ S.costs={};if(can.costs()){const {data}=await sb.from("costs").select("*");(data||[]).forEach(c=>S.costs[c.client_id]={fee:+c.fee,ads:+c.ads,wl:+c.wl})}
  S.clients.forEach(c=>S.costs[c.id]=S.costs[c.id]||{fee:0,ads:0,wl:0});
  S.leads.forEach(l=>{l.days=(Date.now()-new Date(l.at))/864e5});S.leads.sort((a,b)=>a.days-b.days);
  // new month: set up this month's deliverables once
@@ -2507,9 +2526,26 @@ function rptMasum(R){const y=RPT.biz.y,ms=[];for(let i=R.a;i<=R.b;i++)ms.push(y*
  return `<div class="dsec">By client (work logged in the Hub)</div>${rows.map(r=>`<div class="rpw"><div class="rpwt"><span>${esc(r.n)}<em>${[r.b?r.b+" blog"+(r.b>1?"s":""):"",r.p?r.p+" page"+(r.p>1?"s":""):""].filter(Boolean).join(" · ")}</em></span><b>${money2(r.v)}</b></div><span class="rplb"><i style="width:${r.v/rows[0].v*100}%"></i></span></div>`).join("")}<div class="rpdl tot"><span>Total from the Hub</span><b>${money2(t)}</b></div>`}
 
 function reports(){
- const own=role==="owner";if(!own)RPT.tab="health";
- const tabs=own?`<div class="seg" style="display:inline-flex;background:#eef1ef;border-radius:12px;padding:4px;margin:4px 0 16px">${[["health","Client health"],["biz","Business"],["cp","Cost & profit"]].map(([k,l])=>`<button onclick="RPT.tab='${k}';render()" style="border:0;font:inherit;font-weight:700;padding:9px 18px;border-radius:9px;cursor:pointer;background:${RPT.tab===k?"#fff":"transparent"};color:${RPT.tab===k?"var(--ink)":"var(--mut)"};box-shadow:${RPT.tab===k?"0 1px 3px rgba(0,0,0,.08)":"none"}">${l}</button>`).join("")}</div>`:"";
- return `<h1>Reports</h1>${tabs}`+(RPT.tab==="biz"?rptBiz():RPT.tab==="cp"?costs().replace('<h1>Costs & profit</h1>',''):rptHealth())}
+ const own=role==="owner",money=can.costs();
+ const T=[["plan","Dave's game plan"],["health","Client health"],...(money?[["biz","Business"],["cp","Cost & profit"]]:[])];if(!T.some(t=>t[0]===RPT.tab))RPT.tab="plan";
+ const tabs=`<div class="seg" style="display:inline-flex;background:#eef1ef;border-radius:12px;padding:4px;margin:4px 0 16px">${T.map(([k,l])=>`<button onclick="RPT.tab='${k}';render()" style="border:0;font:inherit;font-weight:700;padding:9px 18px;border-radius:9px;cursor:pointer;background:${RPT.tab===k?"#fff":"transparent"};color:${RPT.tab===k?"var(--ink)":"var(--mut)"};box-shadow:${RPT.tab===k?"0 1px 3px rgba(0,0,0,.08)":"none"}">${l}</button>`).join("")}</div>`;
+ return `<h1>${own?"Brand Builders":"Insight"}</h1><div class="s" style="margin:-6px 0 12px">${own?"Everything about the business in one place: what to do for each client, what's working and how to grow.":"What to do for every client this week, and how each one is doing."}</div>${tabs}`+(RPT.tab==="plan"?rptPlan():RPT.tab==="biz"?rptBiz():RPT.tab==="cp"?costs().replace('<h1>Costs & profit</h1>',''):rptHealth())}
+const AD={c:null,b:null,st:null,loading:0};
+async function adLoad(){if(AD.loading)return;AD.loading=1;try{const {data}=await sb.from("records").select("kind,id,data").in("kind",["insight","setting"]).in("id",["clients","status","advisor"]);(data||[]).forEach(r=>{if(r.id==="clients")AD.c=r.data;if(r.id==="status")AD.st=r.data;if(r.id==="advisor")AD.b=r.data})}catch(e){}AD.loading=0;AD.at=Date.now();if(stack[stack.length-1].v==="reports")render()}
+async function adRun(){try{const {data:{session}}=await sb.auth.getSession();const r=await fetch(SB_URL+"/functions/v1/advisor",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:"{}"});const j=await r.json();if(j.error)return toast(j.error);AD.st={running:true,started:new Date().toISOString()};render();toast("Dave is looking at everything. Give it 1 to 2 minutes.");adPoll()}catch(e){toast("Couldn't start Dave")}}
+function adPoll(){setTimeout(async()=>{await adLoad();if(AD.st&&AD.st.running&&Date.now()-Date.parse(AD.st.started)<5*60e3)adPoll()},8000)}
+function rptPlan(){if(!AD.at){adLoad();return `<div class="card"><div class="s">Loading Dave's game plan…</div></div>`}
+ const own=role==="owner",run=AD.st&&AD.st.running&&Date.now()-Date.parse(AD.st.started)<5*60e3,G={fix:["Fix now","r"],watch:["Keep an eye on","a"],good:["Doing good","n"],great:["Crushing it","g"]};
+ const when=AD.c&&AD.c.at?new Date(AD.c.at):null;
+ const head=`<div class="adh"><div><b>Dave looked at every client, lead and deliverable${own?", plus the money and the market":""}.</b><span>${when?`Last updated ${fmtS(when)} at ${when.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}`:"Not run yet"}${AD.st&&AD.st.err&&AD.st.err.length?` · <i>${esc(AD.st.err[0])}</i>`:""}</span></div><button class="btn p" ${run?"disabled":""} onclick="adRun()">${run?"Dave is thinking…":"Update now"}</button></div>`;
+ const B=AD.b,biz=own&&B?`<div class="adbiz"><div class="adsum"><h2>The business</h2><p>${esc(B.summary||"")}</p>${B.numbers?`<div class="adn">${[["Monthly revenue",B.numbers.monthly_revenue,1],["Monthly cost",B.numbers.monthly_cost,1],["Monthly profit",B.numbers.monthly_profit,1],["Margin",B.numbers.margin_pct,0],["Paying clients",B.numbers.paying_clients,0]].map(([l,v,m])=>`<div><span>${l}</span><b>${v==null?"–":m?money(v):l==="Margin"?Math.round(v)+"%":v}</b></div>`).join("")}</div>`:""}</div>
+  ${B.this_month&&B.this_month.length?`<div class="adcard ad1"><h3>Do this month</h3><ol>${B.this_month.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`:""}
+  <div class="adgrid"><div class="adcard"><h3>What's working</h3><ul>${(B.working||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="adcard"><h3>Risks</h3><ul>${(B.risks||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+  <div class="adcard"><h3>Most profitable</h3><ul>${(B.most_profitable||[]).map(x=>`<li><b>${esc(x.name)}</b> ${esc(x.why)}</li>`).join("")}</ul></div><div class="adcard"><h3>Offers that sell</h3><ul>${(B.most_attractive_offers||[]).map(x=>`<li><b>${esc(x.offer)}</b>${x.price_idea?` <em>${esc(x.price_idea)}</em>`:""} ${esc(x.why)}</li>`).join("")}</ul></div></div>
+  <h2 style="margin-top:22px">How to grow</h2><div class="adgrid">${(B.grow||[]).map(g=>`<div class="adcard"><div class="adimp ${g.impact}">${esc(g.impact||"")} impact</div><h3>${esc(g.title)}</h3><p>${esc(g.why)}</p>${(g.how||[]).length?`<ol>${g.how.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}</div>`).join("")}</div>
+  ${(B.market||[]).length?`<h2 style="margin-top:22px">What other agencies are doing</h2><div class="adcard"><ul class="admk">${B.market.map(m=>`<li>${esc(m.insight)}${m.url?` <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source_title||"source")}</a>`:""}</li>`).join("")}</ul></div>`:""}</div>`:own&&!B?`<div class="adcard"><h3>The business</h3><p class="s">Click Update now and Dave will look at the numbers, research agencies across the country and tell you how to grow.</p></div>`:"";
+ const C2=AD.c,cl=C2?`${(C2.team_focus||[]).length?`<div class="adcard ad1"><h3>Team focus this week</h3><ol>${C2.team_focus.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`:""}<h2 style="margin-top:18px">Every client</h2><div class="adcl">${(C2.clients||[]).map(x=>{const c=C(x.id)||{n:x.id},g=G[x.grade]||G.good;return `<div class="adc"><div class="adch" onclick="go('client',{id:'${x.id}'})">${clLogo(c,"gsl")}<div class="grow"><b>${esc(c.n)}</b><span>${esc(x.headline||"")}</span></div><span class="adg ${g[1]}">${g[0]}</span></div><ul>${(x.actions||[]).map(a=>`<li>${esc(a)}</li>`).join("")}</ul></div>`}).join("")}</div>`:`<div class="adcard"><p class="s">Dave hasn't made a game plan yet. Click Update now.</p></div>`;
+ return head+(own?biz:"")+cl}
 function rptHealth(){if(!RPT.health){rptLoadHealth();return `<div class="card"><div class="s">Loading client health…</div></div>`}
  const H=RPT.health,rank={red:0,yellow:1,green:2,none:3},lbl={red:"Needs attention",yellow:"Watch",green:"Healthy",none:"Not connected"};
  const cnt=k=>H.filter(h=>h.status===k).length,last=H.map(h=>h.updated_at).filter(Boolean).sort().pop();
@@ -2643,9 +2679,15 @@ function teamHome(){const nm=PEOPLE[role].n.split(" ")[0],g=(h=>h<12?"Good morni
   t("onb","Onboarding","New clients getting set up","filt='onboarding';tab('clients')",ob.length,0,ob[0]?`<b>${esc(ob[0].n)}</b>`:""),
   t("cal","Calls","Discovery calls booked","go('calls')",S.calls.length,0,nextCall?`Next: <b>${fmtD(nextCall.day).split(",")[0]} ${nextCall.time}</b>`:""),
   t("msg","Messages","Texts, calls and voicemails","go('msgs')",null,0,`<b>${u}</b> unread`),
-  t("report","Reports","Client health & business","stack=[{v:'reports'}];render()",null,0,"Updated by Dave daily"),
+  t("report","Insight","What to do for every client, and how they're doing","stack=[{v:'reports'}];render()",null,0,"Updated by Dave daily"),
   t("blog","Content studio","Blogs, city pages, citations and posts","go('studio')",null,0,""),t("chat","Team","Chat and notes","tab('chat')",null,0,"")].join("");
  return head+`<h2>Everything</h2><div class="hubs wide">${hubs}</div>`}
+
+async function tmCall(body){const {data:{session}}=await sb.auth.getSession();const r=await fetch(SB_URL+"/functions/v1/team",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify(body)});return r.json()}
+async function tmFill(){const el=document.getElementById("teamList");if(!el||el.dataset.done)return;el.dataset.done=1;try{const j=await tmCall({action:"list"});(j.people||[]).concat([]).forEach(()=>{});
+ document.querySelectorAll(".tmst").forEach(sp=>{const r=sp.dataset.r,p=(j.people||[]).find(x=>x.role===r),i=(j.invites||[]).find(x=>x.role===r);sp.className="tmst "+(p?"on":i?"sent":"");sp.textContent=p?"Has a login":i?"Invite sent "+fmtS(new Date(i.created_at)):r==="alex"||r==="dave"?"":"No login yet";if(p||i){const inp=document.getElementById("tm_"+r);if(inp&&(p||i).email)inp.value=(p||i).email}})}catch(e){}}
+async function tmInvite(r){const em=(document.getElementById("tm_"+r)||{}).value||"";if(!/\S+@\S+\.\S+/.test(em))return toast("Add their email first");if(!confirm(`Send ${PEOPLE[r].n} a Hub login at ${em}?`))return;const j=await tmCall({action:"invite",role:r,email:em,name:PEOPLE[r].n});if(j.error)return toast(j.error);toast("Login sent to "+em);const el=document.getElementById("teamList");if(el){delete el.dataset.done;tmFill()}}
+const _render5=render;render=function(){_render5();if(loaded&&role==="owner"&&document.getElementById("teamList"))setTimeout(tmFill,0)};
 // ===== STUDIO START =====
 // ===================== CONTENT STUDIO =====================
 // Masum's workspace (and anyone's): blogs, city pages, landing pages, citations, Google posts, photos.
@@ -2893,7 +2935,8 @@ function stRmGp(k,M,i){const co=BCO(k);co.gp[M].splice(i,1);stGpSync(co,M);rende
 function stGpSync(co,M){if(M!==NOWM)return;const w=S.work.find(x=>x.cid===co.cid&&x.m===NOWM&&/google business/i.test(x.t));if(w)w.done=(co.gp[M]||[]).length>=pkN(co,/google business/i,4)}
 
 // ---------- Client photo library (Drive behind the scenes; nobody but the owner ever gets a Drive link) ----------
-const PL={c:{},cid:"",type:"all",unused:0,lb:null,open:"",sum:null,sumAt:0,lim:60};
+const PL={c:{},cid:"",type:"all",unused:0,lb:null,open:"",sum:null,sumAt:0,lim:60,mat:"",scn:"",best:1};
+const PHM=[["wood","Wood"],["vinyl","Vinyl"],["aluminum","Aluminum"],["chain link","Chain link"],["steel","Steel / iron"],["composite","Composite"]],PHS=[["finished","Finished jobs"],["in progress","In progress"],["gate","Gates"],["pool","Pool fence"],["deck","Decks"],["before after","Before & after"],["crew","Crew"],["truck","Trucks"]];
 const PHT=["Finished jobs","Work in progress","Crew & team","Trucks & equipment","Before & after"];
 const PHU=[["web","Website"],["gbp","Google post"],["blog","Blog"],["social","Social"]];
 async function phcall(body){const {data:{session}}=await sb.auth.getSession();const r=await fetch(SB_URL+"/functions/v1/photos",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw new Error(j.error||"Photos didn't load");return j}
@@ -2906,23 +2949,30 @@ function phInner(cid){const o=PL.c[cid]||{loading:1},c=C(cid)||{};
  if(o.err){const dr=/connect|Settings/i.test(o.err);return `<div class="phe"><b>${dr?"Photos aren't hooked up yet":"Photos didn't load"}</b><span>${dr?(role==="owner"?"Connect Google Drive in Settings → Client photos and every client's photos show up here.":"Alex is finishing the photo setup. They'll show up here soon."):esc(o.err)}</span>${dr&&role==="owner"?`<button class="btn p" onclick="go('settings',{sec:'Connections'})">Open Settings</button>`:`<button class="btn" onclick="phLoad('${cid}',1)">Try again</button>`}</div>`}
  if(o.loading&&!o.files)return `<div class="phgrid">${Array.from({length:8},()=>'<div class="pht sk"></div>').join("")}</div>`;
  const F=o.files||[],used=o.used||{},cnt={};F.forEach(f=>{const t=phType(f);cnt[t]=(cnt[t]||0)+1});
- const types=(cnt["Earlier photos"]?["Earlier photos"]:[]).concat(PHT);let L=PL.type==="all"?F:F.filter(f=>phType(f)===PL.type);if(PL.unused)L=L.filter(f=>!(used[f.id]||[]).length);
+ const types=(cnt["Earlier photos"]?["Earlier photos"]:[]).concat(PHT);let L=phList(cid);
+ const tg=F.filter(f=>f.tag).length,mc={},sc={};F.forEach(f=>{if(f.tag){mc[f.tag.m]=(mc[f.tag.m]||0)+1;sc[f.tag.s]=(sc[f.tag.s]||0)+1}});const fd={};F.forEach(f=>{const k=f.folder||"Main folder";fd[k]=(fd[k]||0)+1});
  const nU=F.filter(f=>!(used[f.id]||[]).length).length,last=F[0]?new Date(F[0].at):null;
  const own=role==="owner";
- const bar=`<div class="phbar"><div class="phch"><button class="${PL.type==="all"?"on":""}" onclick="PL.type='all';phDraw('${cid}')">All <em>${F.length}</em></button>${types.map(t=>`<button class="${PL.type===t?"on":""}" onclick="PL.type='${t}';phDraw('${cid}')">${t} <em>${cnt[t]||0}</em></button>`).join("")}</div>
-  <div class="phtools"><label class="phun"><input type="checkbox" ${PL.unused?"checked":""} onchange="PL.unused=this.checked?1:0;phDraw('${cid}')"> Not used yet <em>${nU}</em></label>
-  <button class="btn" onclick="phLoad('${cid}',1)" title="Check for new photos">${o.loading?"Checking…":"Refresh"}</button>
+ const chip=(on,click,lbl,n)=>`<button class="${on?"on":""}" onclick="${click};PL.lim=60;phDraw('${cid}')">${lbl}${n!=null?` <em>${n}</em>`:""}</button>`;
+ const bar=`<div class="phf"><div class="phfr"><span>Fence type</span><div class="phch">${chip(!PL.mat,"PL.mat=''","All")}${PHM.filter(([k])=>mc[k]).map(([k,l])=>chip(PL.mat===k,`PL.mat='${k}'`,l,mc[k])).join("")}${!tg?'<em class="s">Sorting photos with AI. Fence types show up in a few minutes.</em>':""}</div></div>
+  ${tg?`<div class="phfr"><span>Shows</span><div class="phch">${chip(!PL.scn,"PL.scn=''","Everything")}${PHS.filter(([k])=>sc[k]).map(([k,l])=>chip(PL.scn===k,`PL.scn='${k}'`,l,sc[k])).join("")}</div></div>`:""}
+  <div class="phfr"><span>Folder</span><div class="phch"><select class="phsel" onchange="PL.type=this.value;PL.lim=60;phDraw('${cid}')"><option value="all">All folders (${F.length})</option>${Object.entries(fd).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<option value="${esc(k)}" ${PL.type===k?"selected":""}>${esc(k)} (${n})</option>`).join("")}</select>
+  <label class="phun"><input type="checkbox" ${PL.best?"checked":""} onchange="PL.best=this.checked?1:0;PL.lim=60;phDraw('${cid}')"> Best first, hide screenshots</label>
+  <label class="phun"><input type="checkbox" ${PL.unused?"checked":""} onchange="PL.unused=this.checked?1:0;phDraw('${cid}')"> Not used yet <em>${nU}</em></label></div></div>
+  <div class="phtools"><button class="btn" onclick="phLoad('${cid}',1)" title="Check for new photos">${o.loading?"Checking…":"Refresh"}</button>
   ${own?`<button class="btn" onclick="phLink('${cid}')">Copy upload link</button><button class="btn" onclick="phAsk('${cid}')">Ask for photos now</button>${o.folder?`<a class="btn" href="${esc(o.folder)}" target="_blank" rel="noopener">Drive folder</a>`:""}`:""}</div></div>`;
  const sum=`<div class="phsum"><span><b>${F.length}</b> photo${F.length===1?"":"s"}</span><span><b>${nU}</b> not used yet</span><span>Last added <b>${last?fmtS(last):"never"}</b></span>${(c.pq||{}).sent?`<span>Last asked <b>${fmtS(new Date(c.pq.sent))}</b></span>`:""}</div>`;
  if(!F.length)return sum+bar+`<div class="phe"><b>No photos yet</b><span>${esc(c.n||"This client")} adds photos from the link in their Thursday photo email. They land here, sorted by type.</span></div>`;
  if(!L.length)return sum+bar+`<div class="phe"><b>Nothing here</b><span>No ${PL.unused?"unused ":""}photos in ${PL.type==="all"?"this library":esc(PL.type)} yet.</span></div>`;
- const more=L.length-PL.lim;L=L.slice(0,PL.lim);return sum+bar+`<div class="phgrid">${L.map(f=>{const u=used[f.id]||[],v=/^video/.test(f.mime);return `<button class="pht" onclick="phOpen('${cid}','${f.id}')" aria-label="Open ${esc(f.name)}"><img src="${esc(f.thumb)}" loading="lazy" alt="">${v?'<i class="phv">▶</i>':""}${u.length?`<span class="phu">${u.map(k=>(PHU.find(x=>x[0]===k)||[k,k])[1]).join(" · ")}</span>`:""}</button>`}).join("")}</div>${more>0?`<button class="btn phmore" onclick="PL.lim+=120;phDraw('${cid}')">Show ${Math.min(more,120)} more of ${more}</button>`:""}`}
-function phList(cid){const o=PL.c[cid]||{},F=o.files||[],used=o.used||{};let L=PL.type==="all"?F:F.filter(f=>phType(f)===PL.type);if(PL.unused)L=L.filter(f=>!(used[f.id]||[]).length);return L}
+ const more=L.length-PL.lim;L=L.slice(0,PL.lim);return sum+bar+`<div class="phgrid">${L.map(f=>{const u=used[f.id]||[],v=/^video/.test(f.mime);return `<button class="pht" onclick="phOpen('${cid}','${f.id}')" aria-label="Open ${esc(f.name)}"><img src="${esc(f.thumb)}" loading="lazy" alt="${esc((f.tag||{}).d||"")}">${v?'<i class="phv">▶</i>':""}${f.tag&&f.tag.m&&f.tag.m!=="other"?`<span class="phtag">${esc((PHM.find(x=>x[0]===f.tag.m)||[0,f.tag.m])[1])}</span>`:""}${u.length?`<span class="phu">${u.map(k=>(PHU.find(x=>x[0]===k)||[k,k])[1]).join(" · ")}</span>`:""}</button>`}).join("")}</div>${more>0?`<button class="btn phmore" onclick="PL.lim+=120;phDraw('${cid}')">Show ${Math.min(more,120)} more of ${more}</button>`:""}`}
+function phList(cid){const o=PL.c[cid]||{},F=o.files||[],used=o.used||{};let L=PL.type==="all"?F:F.filter(f=>(f.folder||"Main folder")===PL.type);
+ if(PL.mat)L=L.filter(f=>f.tag&&f.tag.m===PL.mat);if(PL.scn)L=L.filter(f=>f.tag&&f.tag.s===PL.scn);if(PL.unused)L=L.filter(f=>!(used[f.id]||[]).length);
+ if(PL.best){L=L.filter(f=>!f.tag||f.tag.q>1);L=L.slice().sort((a,b)=>((b.tag||{}).q||2.5)-((a.tag||{}).q||2.5))}return L}
 function phOpen(cid,id){PL.lb={cid,id};phLb()}
 function phLb(){const z=PL.lb;let el=document.getElementById("phlb");if(!z){if(el)el.remove();document.removeEventListener("keydown",phKey);return}
  const o=PL.c[z.cid]||{},L=phList(z.cid),i=L.findIndex(f=>f.id===z.id),f=L[i];if(!f){PL.lb=null;return phLb()}const u=(o.used||{})[f.id]||[],v=/^video/.test(f.mime);
  if(!el){el=document.createElement("div");el.id="phlb";el.className="phlb";el.onclick=e=>{if(e.target===el)phClose()};document.body.appendChild(el);document.addEventListener("keydown",phKey)}
- el.innerHTML=`<div class="phlbi"><div class="phlbt"><div><b>${esc((C(z.cid)||{}).n||"")}</b><span>${esc(phType(f)==="Earlier photos"?(f.folder||"Earlier photos"):phType(f))} · added ${fmtS(new Date(f.at))}${f.w?` · ${f.w}×${f.h}`:""} · ${i+1} of ${L.length}</span></div><button class="phx" onclick="phClose()" aria-label="Close">×</button></div>
+ el.innerHTML=`<div class="phlbi"><div class="phlbt"><div><b>${esc((C(z.cid)||{}).n||"")}</b><span>${f.tag&&f.tag.d?esc(f.tag.d)+" · ":""}${esc(f.folder||"Main folder")} · added ${fmtS(new Date(f.at))}${f.w?` · ${f.w}×${f.h}`:""} · ${i+1} of ${L.length}</span></div><button class="phx" onclick="phClose()" aria-label="Close">×</button></div>
  <div class="phlbm">${i>0?`<button class="phnav l" onclick="phStep(-1)" aria-label="Previous">‹</button>`:""}${v?`<div class="phvid"><img src="${esc(f.big)}" alt=""><span>Video. Download it to watch.</span></div>`:`<img src="${esc(f.big)}" alt="">`}${i<L.length-1?`<button class="phnav r" onclick="phStep(1)" aria-label="Next">›</button>`:""}</div>
  <div class="phlbf"><div class="phuse"><span>Used for</span>${PHU.map(([k,l])=>`<button class="${u.includes(k)?"on":""}" onclick="phUse('${z.cid}','${f.id}','${k}',${u.includes(k)?0:1})">${u.includes(k)?"✓ ":""}${l}</button>`).join("")}</div>
  <a class="btn p" href="${esc(f.dl)}" download>Download</a></div></div>`}
@@ -2937,7 +2987,7 @@ function phPicker(){const cs=S.clients.filter(c=>c.kind==="live");if(!PL.cid||!c
  return `<div class="phpick">${cs.map(c=>`<button class="${PL.cid===c.id?"on":""}" onclick="PL.cid='${c.id}';PL.type='all';render()">${clLogo(c,"gsl")}<span>${esc(c.n)}</span></button>`).join("")}</div>`}
 function stLib(){const c=C(PL.cid);return `<div class="phwrap"><div class="phh"><div><h2>Client photos</h2><div class="s">Real job photos from each client. Download what you need for blogs, Google posts and city pages, then mark what you used it for.</div></div></div>${phPicker()}${PL.cid?phGal(PL.cid):'<div class="phe"><b>No clients yet</b></div>'}</div>`}
 // ---------- Library photos ----------
-function stPhotos(){if(PL.open&&C(PL.open)){const c=C(PL.open);return `<div class="phwrap"><button class="lnk phback" onclick="PL.open='';render()">‹ All clients</button><div class="phoh">${clLogo(c,"wsl")}<div><h2>${esc(c.n)}</h2><div class="s">Download what you need, then mark what you used it for.</div></div></div>${phGal(c.id)}</div>`}
+function stPhotos(){if(PL.open&&C(PL.open)){const c=C(PL.open);return `<div class="phwrap"><button class="phbk" onclick="PL.open='';render()"><span>‹</span> All clients</button><div class="phoh">${clLogo(c,"wsl")}<div><h2>${esc(c.n)}</h2><div class="s">Download what you need, then mark what you used it for.</div></div></div>${phGal(c.id)}</div>`}
  const M=stM(),cs=S.clients.filter(c=>c.kind==="live"||c.kind==="onboarding");
  if(!PL.sum||Date.now()-PL.sumAt>5*60e3)phSum();const Sm={};((PL.sum||{}).clients||[]).forEach(x=>Sm[x.cid]=x);const err=(PL.sum||{}).err;
  if(err)return `<div class="phe"><b>${/connect|Settings|API/i.test(err)?"Photos aren't hooked up yet":"Photos didn't load"}</b><span>${role==="owner"?esc(err):"Alex is finishing the photo setup. They'll show up here soon."}</span><button class="btn" onclick="PL.sum=null;render()">Try again</button></div>`;
