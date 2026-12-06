@@ -3,7 +3,7 @@
 <head>
 <script>if(/^book\./.test(location.hostname)){var c=location.pathname.replace(/^\/+/,"").split("/")[0];location.replace("/book"+(location.search||(c?"?l="+encodeURIComponent(c):"")))}</script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" href="/icon-192.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="BB Hub"><title>Brand Builders Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
@@ -972,11 +972,11 @@ header #role{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,2
 /* ================= PHONE ================= */
 @media(max-width:700px){
 body{background:#f4f6f4}
-#app{padding:14px 14px calc(92px + env(safe-area-inset-bottom))!important}
+#app{padding:14px 14px calc(110px + env(safe-area-inset-bottom))!important}
 header #gear{display:none!important}
-nav{display:flex!important;position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+nav{display:flex!important;position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:30;padding:4px 6px max(18px,calc(env(safe-area-inset-bottom) + 8px))!important;box-shadow:0 -6px 20px rgba(10,30,20,.06)}
 nav .in{max-width:none}
-nav button{padding:9px 0 7px;font-size:11px;gap:4px}
+nav button{padding:8px 0 6px;font-size:11.5px;gap:4px;min-height:52px}
 nav button svg{width:24px;height:24px}
 nav button.on{color:var(--grn)}
 nav button.on svg{stroke-width:2.2}
@@ -1015,6 +1015,15 @@ nav .nb.g{background:var(--acc)}
 /* lists and cards breathe */
 .list .item{padding:14px 16px!important;min-height:52px}
 .card,.clcard{border-radius:18px}
+
+@media(max-width:700px){
+.phello{margin:4px 2px 14px}.phello>span{display:block;font-size:13px;font-weight:650;color:var(--mut);margin-bottom:2px}
+.phello .ptitle{margin:0!important;font-size:28px!important}
+.pgtop:has(.ptitle){background:none!important}
+.phub{border-radius:20px!important;padding:16px!important;box-shadow:0 1px 2px rgba(20,40,30,.05),0 6px 18px rgba(20,40,30,.05);border:1px solid var(--line)!important;background:#fff!important}
+.phsec{display:flex;justify-content:space-between;align-items:baseline;margin:22px 4px 8px}.phsec b{font-size:17px}
+.phsec button{border:0;background:none;color:var(--grn);font:inherit;font-weight:700;font-size:14px}
+}
 /* team talk */
 .tttop{margin-bottom:10px}.tttop .s{display:none}
 .tttop .btn{padding:9px 14px;font-size:14px}
@@ -1025,7 +1034,7 @@ nav .nb.g{background:var(--acc)}
 .ttfind input{font-size:16px;padding:11px 12px}
 .tti{padding:14px}.ttsn{max-width:none}
 .ttr .ttmsgs{min-height:40vh}
-.ttr .ttcomp{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));background:#fff;border-radius:0 0 18px 18px;z-index:4}
+.ttr .ttcomp{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom));background:#fff;border-radius:0 0 18px 18px;z-index:4}
 .tttags,.tthint{display:none!important}
 .ttcomp textarea{font-size:16px}
 .ttctl{overflow-x:auto;flex-wrap:nowrap}
@@ -1553,14 +1562,15 @@ function phoneHome(){const all=S.work,done=all.filter(w=>w.done).length,over=all
   const nx=S.calls.slice().sort((a,b)=>a.day-b.day)[0];
   const pt=(ic,n,num,s,on,red,wide)=>`<button class="phub ${wide?"w":""}" onclick="${on}"><span class="pht"><span class="pic">${svgI(ic)}</span><span class="pnum ${red?"red":""} ${String(num).replace(/<[^>]+>/g,"").length>5?"sm":""}">${num}</span></span><b>${n}</b><span class="psub ${red?"red":""}">${s}</span></button>`;
   if(role==="owner"){if(!INV.at&&!INV.busy)setTimeout(invLoad,0);const k=ttCounts(),nxc=nx?"Next call "+fmtD(nx.day).split(",")[0]+" "+nx.time:"";
-   return `<h1 class="ptitle">${(h=>h<12?"Good morning":h<17?"Good afternoon":"Good evening")(new Date().getHours())}, <span class="hname">Alex</span></h1>
+   const nxt=S.leads.filter(l=>!["Won","Lost"].includes(l.step)&&!l.call&&!l.em&&!l.welcomedAt&&!l.tx).sort((a,b)=>(a.days||0)-(b.days||0)).slice(0,3);
+   return `<div class="phello"><span>${new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})}</span><h1 class="ptitle">${(h=>h<12?"Good morning":h<17?"Good afternoon":"Good evening")(new Date().getHours())}, <span class="hname">Alex</span></h1></div>
    <div class="phubs">${[
     pt("flag","Leads",newL,newL?`${newL} not contacted yet${u?` · ${u} unread`:""}`:(u?`${u} unread messages`:"All caught up"),"tab('leads')",newL||u,1),
     pt("doc","Invoices",INV.err?"–":INV.at?money(INV.owed):"…",INV.at&&!INV.err?(INV.late?`${INV.late} past due`:INV.n?`${INV.n} open`:"All paid"):"From QuickBooks","go('invoices')",INV.late),
     pt("check","Deliverables",over,over?"Overdue":"On track","tab('work')",over),
     nxc&&pt("cal","Calls",nc,nxc,"go('calls')"),
     pt("text","Team talk",k.any,k.any?"New for you":"All caught up","tab('chat')",0,!nxc)
-   ].filter(Boolean).join("")}</div>`}
+   ].filter(Boolean).join("")}</div>${nxt.length?`<div class="phsec"><b>Reach these next</b><button onclick="LD.pf='todo';tab('leads')">See all</button></div><div class="plist">${phLeadRows(nxt,1)}</div>`:""}`}
   return `<h1 class="ptitle">${(h=>h<12?"Good morning":h<17?"Good afternoon":"Good evening")(new Date().getHours())}${role==="owner"?', <span class="hname">Alex</span>':""}</h1>
   <div class="phubs">${[
     can.leads()&&pt("flag","Leads",newL,newL?"Not contacted yet":"All caught up","tab('leads')",newL),
@@ -1654,7 +1664,7 @@ function leads(){
 function ldRefresh(){if(innerWidth<=700){const pl=document.getElementById("plist");if(pl){pl.innerHTML=phLeadRows((S.leads||[]).filter(l=>!LD.q.trim()||[l.n,l.biz,l.phone,l.email,l.city].join(" ").toLowerCase().includes(LD.q.trim().toLowerCase())));return}}const b=document.getElementById("ldbody");if(!b)return;const L=S.leads||[],q=LD.q.trim().toLowerCase();b.innerHTML=ldBody(L.filter(l=>(!q||[l.n,l.biz,l.phone,l.email,l.city].join(" ").toLowerCase().includes(q))&&(!LD.src||((l.src&&l.src[0])||"Not tagged")===LD.src)),["New","Contacted","Discovery","Proposal","Won"])}
 function phLeadSets(L){const open=L.filter(l=>!["Won","Lost"].includes(l.step)),notR=open.filter(l=>!l.call&&!l.em&&!l.welcomedAt&&!l.tx);
  return [["todo","To reach",notR],["work","Working",open.filter(l=>!notR.includes(l))],["calls","Calls",open.filter(l=>l.call)],["all","All",L]]}
-function phLeadRows(L){const T=phLeadSets(L),f=LD.pf||"todo",A=((T.find(t=>t[0]===f)||T[0])[2]).slice().sort((a,b)=>(a.days||0)-(b.days||0));
+function phLeadRows(L,raw){const T=phLeadSets(L),f=LD.pf||"todo",A=(raw?L:(T.find(t=>t[0]===f)||T[0])[2]).slice().sort((a,b)=>(a.days||0)-(b.days||0));
  if(!A.length)return `<div class="pempty">${f==="todo"?"Everyone's been reached. Nice.":"Nothing here."}</div>`;
  return A.map(l=>{const src=(l.src&&l.src[0])||"",e=l.em||l.welcomedAt,t=l.tx;
   const st=l.step==="Won"?`<em class="g">Won</em>`:l.call?`<em class="g">Call ${fmtD(l.call.day).split(",")[0]} ${l.call.time}</em>`:(e||t)?`<em>${t?"Texted":"Emailed"} ${fmtS(new Date(t||e))}</em>`:`<em class="r">Not reached</em>`;
