@@ -1025,6 +1025,19 @@ nav .nb.g{background:var(--acc)}
 .phsec button{border:0;background:none;color:var(--grn);font:inherit;font-weight:700;font-size:14px}
 }
 .wsg2.own{display:block!important}.wsg2.own .stcg{grid-template-columns:repeat(3,minmax(0,1fr))!important}@media(max-width:1100px){.wsg2.own .stcg{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:700px){.wsg2.own .stcg{grid-template-columns:1fr!important}}
+
+@media(max-width:700px){
+.pcount{font-size:14px;font-weight:700;color:var(--mut)}
+.pcr{display:flex;align-items:center;gap:12px;padding:13px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.pcr:last-child{border-bottom:0}.pcr:active{background:var(--bg)}
+.pcr .cllogo{width:44px!important;height:44px!important;border-radius:12px!important;flex:none;font-size:14px}
+.pcr .grow{min-width:0}.pcr b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcr .grow>span{display:block;font-size:13px;color:var(--mut);margin-top:1px}.pcr i.r{font-style:normal;color:var(--red);font-weight:700}
+.pcb{height:5px;border-radius:9px;background:#e7ece9;margin-top:7px;overflow:hidden}.pcb i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.pcr em{flex:none;font-style:normal;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--bg);color:var(--mut);white-space:nowrap}
+.pcr em.r{background:var(--reds);color:var(--red)}.pcr em.a{background:var(--ambs);color:var(--amb)}.pcr em.g{background:var(--grns);color:var(--grn)}
+nav button{font-size:10.5px!important}
+}
 /* team talk */
 .tttop{margin-bottom:10px}.tttop .s{display:none}
 .tttop .btn{padding:9px 14px;font-size:14px}
@@ -1571,7 +1584,7 @@ function phoneHome(){const all=S.work,done=all.filter(w=>w.done).length,over=all
     pt("check","Deliverables",over,over?"Overdue":"On track","tab('work')",over),
     nxc&&pt("cal","Calls",nc,nxc,"go('calls')"),
     pt("text","Team talk",k.any,k.any?"New for you":"All caught up","tab('chat')",0,!nxc)
-   ].filter(Boolean).join("")}</div>${nxt.length?`<div class="phsec"><b>Reach these next</b><button onclick="LD.pf='todo';tab('leads')">See all</button></div><div class="plist">${phLeadRows(nxt,1)}</div>`:""}`}
+   ].filter(Boolean).join("")}</div>${(()=>{clEnsureH();const cl=S.clients.filter(c=>c.kind==="live").map(c=>({c,o:S.work.filter(w=>w.cid===c.id&&isOver(w)).length,h:HOF(c.id)})).sort((a,b)=>((b.h&&b.h.status==="red")-(a.h&&a.h.status==="red"))||b.o-a.o||a.c.n.localeCompare(b.c.n)).slice(0,4).map(x=>x.c);return cl.length?`<div class="phsec"><b>Your clients</b><button onclick="CL.pf='all';tab('clients')">See all</button></div><div class="plist">${phClRows(cl)}</div>`:""})()}${nxt.length?`<div class="phsec"><b>Reach these next</b><button onclick="LD.pf='todo';tab('leads')">See all</button></div><div class="plist">${phLeadRows(nxt,1)}</div>`:""}`}
   return `<h1 class="ptitle">${(h=>h<12?"Good morning":h<17?"Good afternoon":"Good evening")(new Date().getHours())}${role==="owner"?', <span class="hname">Alex</span>':""}</h1>
   <div class="phubs">${[
     can.leads()&&pt("flag","Leads",newL,newL?"Not contacted yet":"All caught up","tab('leads')",newL),
@@ -1823,7 +1836,21 @@ function clWatch(c){const W=[],h=HOF(c.id),d=(h&&h.data)||{};
  if(RPT.biz&&typeof rptAR==="function"){try{const r=rptAR().find(x=>x.n.toLowerCase().replace(/[^a-z]/g,"").startsWith(c.n.toLowerCase().replace(/[^a-z]/g,"").slice(0,8)));if(r&&r.late>0)W.push([r.late>30?"red":"yellow",`${money(r.t)} past due (${r.late} days)`,"Alex",`CL.tab='bill';render()`])}catch(e){}}
  const rank={red:0,yellow:1,blue:2};return W.sort((a,b)=>rank[a[0]]-rank[b[0]])}
 // ---------- list ----------
-function clients(){clEnsureH();if(filt!=="all"){CL.f=filt;filt="all"}
+function phClRows(L){const st={red:["Needs help","r"],yellow:["Keep an eye on","a"],green:["Winning","g"]};
+ return L.map(c=>{const h=HOF(c.id),items=S.work.filter(w=>w.cid===c.id),dn=items.filter(w=>w.done).length,ov=items.filter(isOver).length,s=st[(h&&h.status)||""],pct=items.length?dn/items.length*100:0;
+  return `<div class="pcr" onclick="CL.tab='ov';go('client',{id:'${c.id}'})">${clLogo(c)}<div class="grow"><b>${esc(c.n)}</b><span>${items.length?`${dn} of ${items.length} done this month${ov?` · <i class="r">${ov} overdue</i>`:""}`:esc(c.kind==="siteonly"?"Website build":"No deliverables yet")}</span>${items.length?`<div class="pcb"><i style="width:${pct}%"></i></div>`:""}</div>${s?`<em class="${s[1]}">${s[0]}</em>`:`<em>No data</em>`}</div>`}).join("")}
+function phClSets(){const all=S.clients.filter(c=>c.kind!=="parked");
+ const att=c=>{const h=HOF(c.id);return h&&h.status==="red"?2:h&&h.status==="yellow"?1:0},ov=c=>S.work.filter(w=>w.cid===c.id&&isOver(w)).length;
+ const sets=[["all","All",all],["att","Needs attention",all.filter(c=>att(c)||ov(c))],["onb","Onboarding",all.filter(c=>c.kind==="onboarding")]];
+ const q=(CL.q||"").trim().toLowerCase();let L=(sets.find(x=>x[0]===(CL.pf||"all"))||sets[0])[2];if(q)L=L.filter(c=>(c.n+" "+(c.contact||"")).toLowerCase().includes(q));
+ L=L.slice().sort((a,b)=>att(b)-att(a)||ov(b)-ov(a)||a.n.localeCompare(b.n));return {all,sets,L}}
+function phClSearch(v){CL.q=v;const e=document.getElementById("pclist");if(e){const {L}=phClSets();e.innerHTML=L.length?phClRows(L):'<div class="pempty">No clients here.</div>'}}
+function phClients(){const {all,sets,L}=phClSets(),f=CL.pf||"all";
+ return `<div class="ptop"><h1>Clients</h1><span class="pcount">${all.filter(c=>c.kind==="live").length} live</span></div>
+ <div class="pseg">${sets.map(([k,n,a])=>`<button class="${f===k?"on":""}" onclick="CL.pf='${k}';render()">${n}<b>${a.length}</b></button>`).join("")}</div>
+ <input class="psearch" placeholder="Search clients" value="${esc(CL.q||"")}" oninput="phClSearch(this.value)">
+ <div class="plist" id="pclist">${L.length?phClRows(L):'<div class="pempty">No clients here.</div>'}</div>`}
+function clients(){if(innerWidth<=700){clEnsureH();if(filt!=="all"){CL.pf=filt==="onboarding"?"onb":"all";filt="all"}return phClients()}clEnsureH();if(filt!=="all"){CL.f=filt;filt="all"}
  const all=S.clients,att=c=>{if(c.kind==="parked")return 0;const h=HOF(c.id);return (h&&h.status==="red"?3:h&&h.status==="yellow"?2:0)+(clWatch(c).filter(w=>w[0]==="red").length?1:0)};
  const F=[["all","All"],["att","Needs attention"],["live","Live"],["onboarding","Onboarding"],["other","Sponsored & site only"]].concat(all.some(c=>c.kind==="parked")?[["parked","On hold"]]:[]);
  const fit=c=>CL.f==="all"?c.kind!=="parked":(CL.f==="att"?att(c)>0:CL.f==="other"?(c.kind==="sponsored"||c.kind==="siteonly"):c.kind===CL.f);
@@ -2611,7 +2638,7 @@ function render(){
   const cur=stack[stack.length-1];
   const V={invoices,reports,writer,studio,dlv,daverules,msgs,convo,phone,auto,packet,pkg,cedit,calls,book,home,leads,lead,clients,client,work,chat,costs,settings,more}[cur.v];
   let H=V(cur);
-  window.__pgbtn="";if(stack.length>1&&!(innerWidth<=700&&stack.length===2&&["leads","msgs","chat","more"].includes(cur.v))){const pv2=stack[stack.length-2],NM={home:"Home",clients:"Clients",client:"Client",leads:"Leads",lead:"Lead",work:"Deliverables",reports:role==="owner"?"Brand Builders":"Insight",msgs:"Messages",studio:"Planner",settings:"Settings",more:"More",costs:"Costs"};const lbl=pv2.v==="client"&&C(pv2.id)?C(pv2.id).n:(NM[pv2.v]||"Back");
+  window.__pgbtn="";if(stack.length>1&&!(innerWidth<=700&&stack.length===2&&["leads","msgs","chat","more","clients"].includes(cur.v))){const pv2=stack[stack.length-2],NM={home:"Home",clients:"Clients",client:"Client",leads:"Leads",lead:"Lead",work:"Deliverables",reports:role==="owner"?"Brand Builders":"Insight",msgs:"Messages",studio:"Planner",settings:"Settings",more:"More",costs:"Costs"};const lbl=pv2.v==="client"&&C(pv2.id)?C(pv2.id).n:(NM[pv2.v]||"Back");
    const btn=`<button class="pgback" onclick="back()" aria-label="Back to ${esc(lbl)}" title="Back to ${esc(lbl)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>`;window.__pgbtn=btn;H=H.replace("<!--BACK-->",btn)}else window.__pgbtn="";
   const _rs=document.querySelector("#app .str"),_rst=_rs?_rs.scrollTop:0;
   $("#app").innerHTML=H;try{pgTop()}catch(e){console.warn(e)}
@@ -2623,7 +2650,7 @@ function render(){
   closeDD();setTimeout(()=>upgradeSelects(),0);
   if(cur.v==="packet")setTimeout(initSig,0);
   document.body.classList.toggle("cv",cur.v==="packet"||cur.v==="book");
-  const tabs=role==="owner"?[["home","Home"],["leads","Leads"],["msgs","Messages"],["chat","Team"],["more","More"]]:[["home","Home"],...(can.leads()?[["leads","Leads"]]:[]),["clients","Clients"],["work","Deliverables"],...(can.leads()?[["msgs","Messages"]]:[]),["chat","Team"],["more","More"]];
+  const tabs=role==="owner"?[["home","Home"],["leads","Leads"],["clients","Clients"],["msgs","Messages"],["chat","Team"],["more","More"]]:[["home","Home"],...(can.leads()?[["leads","Leads"]]:[]),["clients","Clients"],["work","Deliverables"],...(can.leads()?[["msgs","Messages"]]:[]),["chat","Team"],["more","More"]];
   const root=stack[0].v;
   const cv=cur.v, act=v=>root===v||cv===v;
   const ov=S.work.filter(isOver).length, nl=S.leads.filter(l=>l.step==='New').length;
