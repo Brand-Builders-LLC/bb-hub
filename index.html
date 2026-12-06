@@ -710,6 +710,7 @@ button.wsk{cursor:pointer}button.wsk:hover:not(:disabled){border-color:#a9bdb1}b
 .cllogo{width:64px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;overflow:visible;background:none;border:0;padding:0}.cllogo b{width:44px;height:44px;border-radius:12px;background:var(--grns);display:flex;align-items:center;justify-content:center}.cllogo img{max-width:100%;max-height:100%;object-fit:contain}.cllogo b{font-size:15px;color:var(--grn)}.cllogo.big{width:auto;min-width:56px;max-width:200px;height:64px;padding:0}.cllogo.big img{max-height:64px}.cllogo.big b{width:64px;height:64px;border-radius:16px;background:var(--grns);color:var(--grn)}.cllogo.big b{font-size:24px}.clhn{display:flex;align-items:center;gap:16px;margin:10px 0 12px}.clhn h1{margin:0!important}.clh .hd{margin-top:0}
 .pgbackrow{margin:-4px 0 10px}.pgback{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;font:inherit;font-size:13.5px;font-weight:650;color:var(--ink);padding:5px 13px 5px 10px;cursor:pointer}.pgback:hover{background:#f1f5f2}.pgback b{font-size:18px;line-height:12px;font-weight:600}.clhl .pgback{margin-bottom:12px}
 .cltop{background:linear-gradient(135deg,#ffffff 0%,#f3faf6 60%,#e6f6ed 100%);border:1px solid var(--line);border-radius:22px;padding:18px 18px 8px;margin-bottom:14px;box-shadow:0 8px 26px rgba(10,30,20,.06)}.cltoph{display:flex;align-items:center;gap:14px;padding:0 6px 6px}.cltoph h1{margin:0}.cltop .clsum{background:none;border:0;box-shadow:none;margin:0;padding:0}.cltop .clsum>div{padding:10px 12px}
+.pgtop,.hc.pgblk{background:linear-gradient(135deg,#ffffff 0%,#f3faf6 60%,#e6f6ed 100%);border:1px solid var(--line);border-radius:22px;padding:18px 20px;margin-bottom:14px;box-shadow:0 8px 26px rgba(10,30,20,.06)}.pgtop>*:last-child{margin-bottom:0!important}.pgtop .sth{margin:0 0 4px}.pgtop .stf,.pgtop .wskr,.pgtop .seg,.pgtop .stst{margin-top:12px}.pgtl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.pgtl h1{margin:0!important}.pgtop>h1,.pgtop>.row h1{margin-top:0}
 .rphero{display:flex;justify-content:space-between;align-items:stretch;gap:24px;flex-wrap:wrap;background:#0f1a14;border-radius:22px;padding:26px 28px;margin-bottom:14px;color:#e8f3ec;position:relative;overflow:hidden;box-shadow:0 14px 40px rgba(10,30,20,.2)}
 .rphero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 220px at 12% 0%,rgba(0,204,102,.22),transparent 70%),linear-gradient(rgba(0,204,102,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,204,102,.06) 1px,transparent 1px);background-size:auto,24px 24px,24px 24px;pointer-events:none}
 .rphero>*{position:relative}.rph-l{display:flex;flex-direction:column;justify-content:center;min-width:260px}
@@ -1949,13 +1950,30 @@ function openDD(s,b){const had=document.querySelector(".ddm");closeDD();if(had&&
 addEventListener("scroll",e=>{if(!(e.target.closest&&e.target.closest(".ddm")))closeDD()},true);addEventListener("resize",closeDD);
 function toTop(){try{window.scrollTo(0,0)}catch(e){};document.documentElement.scrollTop=0;document.body.scrollTop=0;const m=document.querySelector('main');if(m)m.scrollTop=0}
 let lastView='';
+// every page: title area becomes one light block, with the back button inside it
+function pgTop(){const app=$("#app");if(app.querySelector(".clhero,.cltop,.pgtop"))return;const btn=window.__pgbtn||"";
+ const mk=()=>{const d=document.createElement("div");d.className="pgtop";return d};
+ const addBack=(blk,h)=>{if(!btn)return;const t=document.createElement("div");t.className="pgtl";t.innerHTML=btn;h.parentNode.insertBefore(t,h);t.appendChild(h)};
+ const h=[...app.querySelectorAll("h1")].find(x=>!x.closest(".sheet,.card,.clcard,.cblk,.list"));
+ if(!h){if(btn){const r=document.createElement("div");r.className="pgbackrow";r.innerHTML=btn;app.prepend(r)}return}
+ const hc=h.closest(".hc");if(hc){hc.classList.add("pgblk");addBack(hc,h);return}
+ const sth=h.closest(".sth");
+ if(sth){const blk=mk();sth.parentNode.insertBefore(blk,sth);blk.appendChild(sth);
+  let n=blk.nextElementSibling;while(n&&/(^| )(stf|stst|stm|seg)( |$)/.test(n.className)){const x=n.nextElementSibling;blk.appendChild(n);n=x}
+  const sb=document.getElementById("stbody");const f=sb&&sb.firstElementChild;if(f&&/(^| )(wskr|stf)( |$)/.test(f.className))blk.appendChild(f);
+  addBack(blk,h);return}
+ let anchor=h.parentElement&&h.parentElement.classList.contains("row")&&h.parentElement.parentElement===app?h.parentElement:h;
+ if(anchor.parentElement!==app){addBack(null,h);return}
+ const blk=mk();app.insertBefore(blk,anchor);blk.appendChild(anchor);
+ let n=blk.nextElementSibling,k=0;while(n&&k<3&&/(^| )(s|sub|seg|ptitle|row|stf)( |$)/.test(n.className)&&n.offsetHeight<90){const x=n.nextElementSibling;blk.appendChild(n);n=x;k++}
+ addBack(blk,h)}
 function render(){
   const cur=stack[stack.length-1];
   const V={reports,writer,studio,dlv,daverules,msgs,convo,phone,auto,packet,pkg,cedit,calls,book,home,leads,lead,clients,client,work,chat,costs,settings,more}[cur.v];
   let H=V(cur);
   if(stack.length>1){const pv2=stack[stack.length-2],NM={home:"Home",clients:"Clients",client:"Client",leads:"Leads",lead:"Lead",work:"Deliverables",reports:"Reports",msgs:"Messages",studio:"Planner",settings:"Settings",more:"More",costs:"Costs"};const lbl=pv2.v==="client"&&C(pv2.id)?C(pv2.id).n:(NM[pv2.v]||"Back");
-   const btn=`<button class="pgback" onclick="back()"><b>‹</b>${esc(lbl)}</button>`;H=H.includes("<!--BACK-->")?H.replace("<!--BACK-->",btn):`<div class="pgbackrow">${btn}</div>`+H}
-  $("#app").innerHTML=H;
+   const btn=`<button class="pgback" onclick="back()"><b>‹</b>${esc(lbl)}</button>`;window.__pgbtn=btn;H=H.replace("<!--BACK-->",btn)}else window.__pgbtn="";
+  $("#app").innerHTML=H;try{pgTop()}catch(e){console.warn(e)}
   $("#back").style.display="none";
   $("#gear").style.display=can.costs()?"grid":"none";
   const vk=[stack.length,cur.v,cur.id||'',cur.k||'',cur.sec||'',pv.step,pv.acc||'',JSON.stringify(fs),bk.step].join('|');
