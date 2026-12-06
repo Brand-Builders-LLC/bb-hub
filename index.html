@@ -1193,7 +1193,7 @@ function client(p){
   const kind=onb?"Onboarding":c.kind==="sponsored"?"Sponsored":c.kind==="siteonly"?"Site only · one-time build, no monthly deliverables":"Client";
   const tiles=[
     onb?["doc","Onboarding packet",P&&P.sent?`${pdn} of ${DOCS.length} done`:"Not sent yet","jump('sec-packet')"]:["check","Deliverables",`${d} of ${items.length} done${ov?` · ${ov} overdue`:""}`,`go('dlv',{id:'${c.id}'})`,ov?"r":""],
-    can.leads()&&["text","Messages",(()=>{const n=((S.email||{})[l.id]||{items:[]}).items.length;return `${T.items.length} text${T.items.length===1?"":"s"} · ${n} email${n===1?"":"s"}`})(),"jump('sec-texts')"],
+    can.leads()&&["text","Messages",(()=>{const n=((S.email||{})[c.id]||{items:[]}).items.length;return `${T.items.length} text${T.items.length===1?"":"s"} · ${n} email${n===1?"":"s"}`})(),"jump('sec-texts')"],
     ["key","Access",`${inPortal} of ${ACCESS.length} in portal`,"jump('sec-access')"],
     onb?["flag","Checklist",`${c.onb.filter(x=>x.d).length} of ${c.onb.length} done`,"jump('sec-onb')"]:["report","Report","Next send: Dec 3","toast('Reports: AgencyAnalytics numbers + Dave\\'s summary + proof links, sent on the 3rd')"],
     !onb&&["flag","Waiting on client",askOpen(c.id).length?`${askOpen(c.id).length} request${askOpen(c.id).length>1?"s":""} out`:"Nothing","jump('sec-asks')",askOpen(c.id).some(askFell)?"r":""],
