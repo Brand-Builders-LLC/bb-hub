@@ -1702,7 +1702,7 @@ function billDraw(cid){const box=document.getElementById("billBox");if(!box)retu
   <div><div class="s">Management</div><b>${pct}% of spend</b></div><div><div class="s">Plan</div><b>${plan?money(plan):"Separate"}</b></div><div><div class="s">Bills on</div><b>Day ${b.day}</b></div></div>
   <div class="row" style="margin-top:10px;gap:8px;align-items:center"><span class="s" style="white-space:normal">${m?`<span style="color:var(--grn)">●</span> Autopay: ${m.t==="bank"?"bank":"card"} ending ${esc(m.last4)}`:`<span style="color:#b42318">●</span> No payment method saved yet`}</span></div>
   <div style="margin:12px 0 4px;padding:12px;border-radius:12px;background:var(--bg2,#f6f8f7)">
-   <div class="s">${esc(per.label||"")} Google spend ${auto?"(pulled automatically)":"(enter from Google)"}</div>
+   <div class="s">${esc(per.label||"")} Google spend ${d.ip?`(from ${d.ip.inv.startsWith("email")?"Jeremy's "+d.ip.inv:"IP invoice #"+d.ip.inv}${d.ip.lsa?` · Search ${money(d.ip.search)} + LSA ${money(d.ip.lsa)}`:""})`:"(waiting on IP's invoice; you can type it in)"}</div>
    ${done?`<b>Billed: ${money(done.total)}</b>`:`<div class="row" style="gap:8px;margin-top:6px"><input id="billSpend" inputmode="decimal" value="${sp!=null?sp:""}" placeholder="0.00" style="flex:1;font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px"><button class="btn p" onclick="billRun('${cid}')">${m?"Charge":"Send bill"}</button></div>
    <div class="s" id="billEst" style="margin-top:6px">${est!=null?`Total ${money(est)} (spend + ${pct}% fee${plan?" + plan":""})`:"Total shows once spend is in"}</div>`}
   </div>
@@ -1711,10 +1711,10 @@ function billDraw(cid){const box=document.getElementById("billBox");if(!box)retu
  const inp=document.getElementById("billSpend");if(inp)inp.oninput=()=>{const v=parseFloat(inp.value);document.getElementById("billEst").textContent=isNaN(v)?"Total shows once spend is in":`Total ${money(plan+v+v*pct/100)} (spend + ${pct}% fee${plan?" + plan":""})`}}
 function billEdit(cid,turnOn){const d=BILL[cid]||{},b=d.billing||{},c=C(cid);const box=document.getElementById("billBox");
  const f=(id,l,v,ph)=>`<div class="fl">${l}</div><input class="fi" id="${id}" value="${v??""}" placeholder="${ph||""}" style="margin-bottom:8px">`;
- box.innerHTML=f("bfEmail","Billing email",b.email||"","client@company.com")+f("bfPct","Management %",b.pct??15,"15")+f("bfPlan","Monthly plan on this bill ($, 0 if billed separately)",b.plan??0,"0")+f("bfDay","Bill on day of month",b.day??3,"3")+f("bfAA","AgencyAnalytics account IDs for Google spend (comma separated)",(b.aa||[]).join(", "),"1855663")+
+ box.innerHTML=f("bfEmail","Billing email",b.email||"","client@company.com")+f("bfPct","Management %",b.pct??15,"15")+f("bfPlan","Monthly plan on this bill ($, 0 if billed separately)",b.plan??0,"0")+f("bfDay","Bill on day of month",b.day??3,"3")+f("bfIP","Name on IP's invoice / Jeremy's spend email",b.ip_name||"","e.g. Veterans")+
   `<label class="row" style="gap:8px;margin:6px 0 10px"><input type="checkbox" id="bfOn" ${b.on_||turnOn?"checked":""} style="width:20px;height:20px"><span>Usage billing on</span></label><div class="btns"><button class="btn p" onclick="billSave('${cid}')">Save</button><button class="btn" onclick="billDraw('${cid}')">Cancel</button></div>`}
 async function billSave(cid){const v=id=>document.getElementById(id).value.trim();const c=C(cid);
- const set={name:(BILL[cid]?.billing?.name)||c.n,email:v("bfEmail"),pct:Number(v("bfPct"))||0,plan:Number(v("bfPlan"))||0,day:Math.min(28,Math.max(1,parseInt(v("bfDay"))||3)),aa:v("bfAA").split(/[,\s]+/).filter(Boolean).map(Number).filter(n=>n>0),on_:document.getElementById("bfOn").checked};
+ const set={name:(BILL[cid]?.billing?.name)||c.n,email:v("bfEmail"),pct:Number(v("bfPct"))||0,plan:Number(v("bfPlan"))||0,day:Math.min(28,Math.max(1,parseInt(v("bfDay"))||3)),ip_name:v("bfIP"),on_:document.getElementById("bfOn").checked};
  set.start=(BILL[cid]?.billing?.start)||new Date().toISOString().slice(0,10);
  const r=await billcall({action:"set",cid,set});if(r.error){toast(r.error);return}toast("Billing saved");billLoad(cid)}
 async function billInvite(cid){const r=await billcall({action:"invite",cid});toast(r.ok?"Autopay setup link emailed":(r.error||"Couldn't send"))}
