@@ -599,6 +599,7 @@ button.wsk{cursor:pointer}button.wsk:hover:not(:disabled){border-color:#a9bdb1}b
 @media(max-width:1000px){.rptr{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){.rptr{grid-template-columns:1fr 1fr}.rpg2{grid-template-columns:1fr}}
 .wspv{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff7e6;border:1px solid #f1d9a6;border-radius:14px;padding:12px 16px;margin-bottom:16px;font-size:14px}.wspv .btn{padding:8px 14px;white-space:nowrap}
 .rpdk.five{grid-template-columns:repeat(5,minmax(0,1fr))}.rpdk.five b{font-size:14px}
+.hub[draggable=true]{cursor:pointer}.hub.dsrc{opacity:.45}.hub.dov{outline:2px dashed var(--acc);outline-offset:3px}.hubtip{font-size:13px;color:var(--mut);margin:10px 2px 0}.hubtip a{color:var(--grn)}
 </style>
 </head>
 <body>
@@ -1066,10 +1067,11 @@ function home(){if(role==="masuum")return studio();if(ISPH())return phoneHome();
     hub("chat","Team","Chat and notes","tab('chat')",null,0,(S.chat.length?`Last: <b>${(PEOPLE[S.chat[S.chat.length-1].who]||{n:""}).n}</b>`:"No messages yet")),
     can.costs()&&hub("money","Costs & profit","Only you see this","go('costs')",null,0,`Profit: <b style="color:var(--grn)">${money(t.p)}</b> / mo`),
     false
-  ].filter(Boolean).join("");
+  ].filter(Boolean);
+  const ord=hubOrder(),kOf=h=>(h.match(/data-k="([^"]+)"/)||[])[1]||"";tiles.sort((a,b)=>{const ia=ord.indexOf(kOf(a)),ib=ord.indexOf(kOf(b));return (ia<0?99:ia)-(ib<0?99:ib)});
   return `<h1>${(h=>h<12?"Good morning":h<17?"Good afternoon":"Good evening")(new Date().getHours())}${role==="owner"?', <span class="hname">Alex</span>':""}</h1>
   ${overview()}
-  ${AIFEED.length&&role==="owner"?`<div class="homegrid"><div><div class="hubs">${tiles}</div></div><div><div style="height:10px"></div>${aiPanel()}</div></div>`:`<div class="hubs wide">${tiles}</div>`}
+  ${AIFEED.length&&role==="owner"?`<div class="homegrid"><div><div class="hubs">${tiles.join("")}</div></div><div><div style="height:10px"></div>${aiPanel()}</div></div>`:`<div class="hubs wide">${tiles.join("")}</div>`}<div class="hubtip">Drag the squares to put them where you want them.${hubOrder().length?` <a href="#" onclick="hubReset();return false">Reset order</a>`:""}</div>
   <div class="proto">Prototype: leads and clients are your real JobNimbus records. Tasks, chat, Dave's activity and dollar amounts are sample.</div>`;
 }
 const HIC={blog:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>',msg:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',phone:'<path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',leads:'<path d="M12 3v18M3 12h18"/>',onb:'<path d="M4 12l5 5L20 6"/>',clients:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.3-5 6.5-5s5.7 1.5 6.5 5M16 4.5a3.5 3.5 0 0 1 0 7"/>',work:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9l2 2 4-4M8 16h8"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',report:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',money:'<path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>'};
@@ -1080,7 +1082,18 @@ function headCard(o){return `<div class="hc"><div class="hcl">${o.kick?`<div cla
   ${o.acts?`<div class="acts">${o.acts.map(a=>`<button class="act ${a[3]?"p":""}" onclick="${a[2]}"><i>${svgI(a[1])}</i>${a[0]}</button>`).join("")}</div>`:""}${o.extra||""}</div>
   ${o.tiles?`<div class="htiles">${o.tiles.map(t=>`<button class="ht ${t[4]||""}" onclick="${t[3]}"><span class="ic">${svgI(t[0])}</span><b>${t[1]}</b><span>${t[2]}</span></button>`).join("")}</div>`:""}</div>`}
 function jump(id){const e=document.getElementById(id);if(e)window.scrollTo({top:e.getBoundingClientRect().top+scrollY-80,behavior:"smooth"})}
-function hub(ic,n,s,on,cnt,red,ex){return `<button class="hub" onclick="${on}"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${HIC[ic]}</svg></div>${cnt!=null?`<div class="cnt">${cnt}</div>`:""}${red?`<div class="rdb">${red} overdue</div>`:""}<div><div class="hn">${n}</div><div class="hs">${s}</div></div>${ex?`<div class="ex">${ex}</div>`:""}</button>`}
+
+// ---- home squares: drag to reorder, saved per person on this device ----
+const HUBK=()=>"bbHubOrder_"+role;
+function hubOrder(){try{return JSON.parse(localStorage.getItem(HUBK())||"[]")}catch(_){return []}}
+let hubSrc=null;
+function hubDrag(e){hubSrc=e.currentTarget.dataset.k;e.currentTarget.classList.add("dsrc");try{e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",hubSrc)}catch(_){}}
+function hubOver(e){e.preventDefault();if(hubSrc&&e.currentTarget.dataset.k!==hubSrc)e.currentTarget.classList.add("dov")}
+function hubDrop(e){e.preventDefault();const to=e.currentTarget.dataset.k;if(!hubSrc||to===hubSrc)return;
+ const keys=[...document.querySelectorAll(".hubs .hub")].map(x=>x.dataset.k).filter(k=>k!==hubSrc);keys.splice(keys.indexOf(to),0,hubSrc);
+ try{localStorage.setItem(HUBK(),JSON.stringify(keys))}catch(_){}hubSrc=null;render()}
+function hubReset(){try{localStorage.removeItem(HUBK())}catch(_){}render()}
+function hub(ic,n,s,on,cnt,red,ex){return `<button class="hub" draggable="true" data-k="${n}" ondragstart="hubDrag(event)" ondragover="hubOver(event)" ondragleave="this.classList.remove('dov')" ondrop="hubDrop(event)" ondragend="document.querySelectorAll('.hub').forEach(x=>x.classList.remove('dov','dsrc'))" onclick="${on}"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${HIC[ic]}</svg></div>${cnt!=null?`<div class="cnt">${cnt}</div>`:""}${red?`<div class="rdb">${red} overdue</div>`:""}<div><div class="hn">${n}</div><div class="hs">${s}</div></div>${ex?`<div class="ex">${ex}</div>`:""}</button>`}
 function need(c,t,s,on){return `<div class="need" onclick="${on}"><span class="dot" style="background:${c}"></span><div class="grow"><div class="t">${esc(t)}</div><div class="s">${esc(s)}</div></div><span class="chev">›</span></div>`}
 function overByClient(){const m={};S.work.filter(isOver).forEach(w=>{const n=C(w.cid).n;m[n]=(m[n]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
 function totals(){let fee=0,wl=0,ads=0;S.clients.forEach(c=>{fee+=+S.costs[c.id].fee||0;wl+=+S.costs[c.id].wl||0;ads+=+S.costs[c.id].ads||0});return{fee,wl,ads,p:fee-wl-ads}}
