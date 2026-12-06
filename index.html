@@ -2103,7 +2103,9 @@ function render(){
   let H=V(cur);
   if(stack.length>1){const pv2=stack[stack.length-2],NM={home:"Home",clients:"Clients",client:"Client",leads:"Leads",lead:"Lead",work:"Deliverables",reports:"Reports",msgs:"Messages",studio:"Planner",settings:"Settings",more:"More",costs:"Costs"};const lbl=pv2.v==="client"&&C(pv2.id)?C(pv2.id).n:(NM[pv2.v]||"Back");
    const btn=`<button class="pgback" onclick="back()" aria-label="Back to ${esc(lbl)}" title="Back to ${esc(lbl)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>`;window.__pgbtn=btn;H=H.replace("<!--BACK-->",btn)}else window.__pgbtn="";
+  const _rs=document.querySelector("#app .str"),_rst=_rs?_rs.scrollTop:0;
   $("#app").innerHTML=H;try{pgTop()}catch(e){console.warn(e)}
+  const _rn=document.querySelector("#app .str");if(_rn&&_rst)_rn.scrollTop=_rst;
   $("#back").style.display="none";
   $("#gear").style.display=can.costs()?"grid":"none";
   const vk=[stack.length,cur.v,cur.id||'',cur.k||'',cur.sec||'',pv.step,pv.acc||'',JSON.stringify(fs),bk.step].join('|');
