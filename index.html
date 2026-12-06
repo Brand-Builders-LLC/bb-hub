@@ -917,6 +917,21 @@ header #role{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,2
 .mhw{display:flex;align-items:center;gap:18px;width:100%;margin-top:18px;background:#0f1a14;color:#fff;border:0;border-radius:20px;padding:22px 26px;text-align:left;font:inherit;cursor:pointer;box-shadow:0 10px 30px rgba(10,30,20,.18);transition:transform .15s}.mhw:hover{transform:translateY(-2px)}
 .mhwi{width:56px;height:56px;border-radius:16px;background:#00cc66;color:#05130b;display:flex;align-items:center;justify-content:center;flex:none}.mhwi svg{width:28px;height:28px}
 .mhw b{display:block;font-size:22px}.mhw em{display:block;font-style:normal;color:#b9cdc1;font-size:14.5px;margin-top:4px;max-width:640px}.mhwb{flex:none;background:#00cc66;color:#05130b;font-weight:800;border-radius:999px;padding:12px 24px;font-size:16px}
+.mis{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;background:#0f1a14;color:#fff;border-radius:22px;padding:28px 30px;margin-bottom:8px;position:relative;overflow:hidden}
+.mis::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(0,204,102,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(0,204,102,.08) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}.mis>*{position:relative}
+.misk{font-size:13px;font-weight:700;color:#2ee887;margin-bottom:6px}.mis h1{color:#fff;margin:0 0 10px;font-size:34px;line-height:1.1}.mis p{color:#b9cdc1;margin:0;line-height:1.6;max-width:600px}
+.misn{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:center}.misn div{background:rgba(255,255,255,.06);border-radius:14px;padding:12px 14px}.misn b{display:block;font-size:26px}.misn span{font-size:12.5px;color:#9fb7a8}
+.rptabs{margin-top:14px}
+.rcw{background:#fff;border:1px solid #f0d4cd;border-radius:16px;padding:14px 16px;margin-bottom:16px;display:flex;flex-direction:column;gap:8px}.rcw>b{color:#9a3b2b}.rcw button{display:flex;gap:10px;align-items:center;border:0;background:#fbf4f2;border-radius:12px;padding:8px 12px;text-align:left;font:inherit;cursor:pointer}.rcw button span b{display:block}.rcw button em{font-style:normal;font-size:13px;color:var(--mut)}
+.rch2{display:flex;align-items:baseline;gap:12px;margin:4px 0 10px}.rch2 h2{margin:0}
+.rcg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:1100px){.rcg3{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.rcg3{grid-template-columns:1fr}}
+.rc{display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;text-align:left;font:inherit;cursor:pointer;transition:box-shadow .15s,transform .15s;border-top:4px solid #dfe5e1}.rc:hover{box-shadow:0 10px 26px rgba(10,30,20,.09);transform:translateY(-2px)}
+.rc.g{border-top-color:var(--grn)}.rc.a{border-top-color:#e0a63a}.rc.r{border-top-color:#c8553f}
+.rch{display:flex;gap:10px;align-items:flex-start}.rch .grow{min-width:0}.rch b{display:block;font-size:16px}.rch em{display:block;font-style:normal;font-size:13px;color:var(--mut);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
+.rcm{display:grid;grid-template-columns:1fr 1fr;gap:6px}.rcm div{background:#f6f8f7;border-radius:12px;padding:9px 11px}.rcm span{display:block;font-size:11.5px;color:var(--mut)}.rcm b{font-size:19px;margin-right:6px}.rcm i{font-style:normal;font-size:12px;font-weight:700}.rcm i.up{color:var(--grn)}.rcm i.dn{color:#c8553f}.rcz{color:var(--mut)!important}
+.rcl{display:flex;flex-direction:column;gap:4px;min-height:44px}.rcg{font-size:13px;color:#1d6b43;line-height:1.4}.rcf{font-size:13px;color:#8a5a00;line-height:1.4}.rcf.n{color:var(--mut)}
+.rcd{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}.rcd .wstb{margin:0}.rcd b{color:#111}
+.mistop{display:flex;align-items:center;gap:12px;margin-bottom:12px}.mistop .misk{margin:0}.mis .pgback{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff}
 </style>
 </head>
 <body>
@@ -2543,10 +2558,30 @@ function rptMasum(R){const y=RPT.biz.y,ms=[];for(let i=R.a;i<=R.b;i++)ms.push(y*
  return `<div class="dsec">By client (work logged in the Hub)</div>${rows.map(r=>`<div class="rpw"><div class="rpwt"><span>${esc(r.n)}<em>${[r.b?r.b+" blog"+(r.b>1?"s":""):"",r.p?r.p+" page"+(r.p>1?"s":""):""].filter(Boolean).join(" · ")}</em></span><b>${money2(r.v)}</b></div><span class="rplb"><i style="width:${r.v/rows[0].v*100}%"></i></span></div>`).join("")}<div class="rpdl tot"><span>Total from the Hub</span><b>${money2(t)}</b></div>`}
 
 function reports(){
- const own=role==="owner",money=can.costs();
- const T=[["plan","Dave's game plan"],["health","Client health"],...(money?[["biz","Business"]]:[]),...(own?[["cp","Cost & profit"]]:[])];if(!T.some(t=>t[0]===RPT.tab))RPT.tab="plan";
- const tabs=`<div class="seg" style="display:inline-flex;background:#eef1ef;border-radius:12px;padding:4px;margin:4px 0 16px">${T.map(([k,l])=>`<button onclick="RPT.tab='${k}';render()" style="border:0;font:inherit;font-weight:700;padding:9px 18px;border-radius:9px;cursor:pointer;background:${RPT.tab===k?"#fff":"transparent"};color:${RPT.tab===k?"var(--ink)":"var(--mut)"};box-shadow:${RPT.tab===k?"0 1px 3px rgba(0,0,0,.08)":"none"}">${l}</button>`).join("")}</div>`;
- return `<h1>${own?"Brand Builders":"Insight"}</h1><div class="s" style="margin:-6px 0 12px">${own?"Everything about the business in one place: what to do for each client, what's working and how to grow.":"What to do for every client this week, and how each one is doing."}</div>${tabs}`+(RPT.tab==="plan"?rptPlan():RPT.tab==="biz"?rptBiz():RPT.tab==="cp"?costs().replace('<h1>Costs & profit</h1>',''):rptHealth())}
+ const own=role==="owner",money=can.costs();if(!AD.at)setTimeout(adLoad,0);if(!RPT.health)setTimeout(rptLoadHealth,0);
+ const T=[["health","How clients are doing"],["plan","Dave's game plan"],...(money?[["biz","Business"]]:[]),...(own?[["cp","Cost & profit"]]:[])];if(!T.some(t=>t[0]===RPT.tab))RPT.tab="health";
+ const H=RPT.health||[],cnt=k=>H.filter(h=>h.status===k).length,sum=f=>H.reduce((a,h)=>a+(+f(h.data||{})||0),0);
+ const leads=sum(d=>(d.leads||{}).now),calls=sum(d=>(d.gbp||{}).calls);
+ const hero=`<div class="mis"><div class="misl"><div class="mistop"><!--BACK--><div class="misk">${own?"Brand Builders":"Insight"}</div></div><h1>We only win when they win.</h1><p>Every client that trusts us is a family business betting on us. This page is about one thing: are they getting more calls and more jobs because of us? If they're winning, we earned our money. If they're not, we fix it.</p></div>
+  <div class="misn"><div><b>${cnt("green")}</b><span>Winning</span></div><div><b>${cnt("yellow")}</b><span>Keep an eye on</span></div><div><b>${cnt("red")}</b><span>Need help now</span></div><div><b>${leads?leads.toLocaleString():"–"}</b><span>Leads we sent them, last 28 days</span></div></div></div>`;
+ const tabs=`<div class="cltabs rptabs">${T.map(([k,l])=>`<button class="${RPT.tab===k?"on":""}" onclick="RPT.tab='${k}';render()">${l}</button>`).join("")}</div>`;
+ return hero+tabs+(RPT.tab==="plan"?rptPlan():RPT.tab==="biz"?rptBiz():RPT.tab==="cp"?costs().replace('<h1>Costs & profit</h1>',''):rptCards())}
+function rptCards(){if(!RPT.health)return `<div class="card"><div class="s">Loading how every client is doing…</div></div>`;
+ const H=RPT.health,AC=(AD.c&&AD.c.clients)||[],per=(H.find(h=>h.data&&h.data.period)||{}).data?.period||"last 28 days";
+ const cl=S.clients.filter(c=>c.kind==="live"||c.kind==="onboarding");
+ const ST={green:["Winning","g"],yellow:["Keep an eye on","a"],red:["Needs help","r"],none:["No data yet","n"]},rank={red:0,yellow:1,none:2,green:3};
+ const chg=(a,b,inv)=>{if(a==null||b==null||!b)return "";const p=Math.round((a-b)/b*100);if(!p)return `<i class="rcz">same</i>`;const good=inv?p<0:p>0;return `<i class="${good?"up":"dn"}">${p>0?"▲":"▼"}${Math.abs(p)}%</i>`};
+ const n=(v,f)=>v==null?"–":f?money(Math.round(v)):Math.round(v).toLocaleString();
+ const rows=cl.map(c=>{const h=H.find(x=>x.cid===c.id)||{status:"none",data:{}},a=AC.find(x=>x.id===c.id);return {c,h,a}}).sort((x,y)=>(rank[x.h.status]??2)-(rank[y.h.status]??2)||x.c.n.localeCompare(y.c.n));
+ const urgent=rows.filter(r=>r.h.status==="red"||(r.a&&r.a.grade==="fix"));
+ const warn=urgent.length?`<div class="rcw"><b>${urgent.length} client${urgent.length>1?"s need":" needs"} help this week</b>${urgent.map(r=>`<button onclick="go('client',{id:'${r.c.id}'})">${clLogo(r.c,"gsl")}<span><b>${esc(r.c.n)}</b><em>${esc((r.a&&r.a.headline)||((r.h.data.flags||[])[0]||{}).text||r.h.summary||"")}</em></span></button>`).join("")}</div>`:"";
+ const cards=rows.map(({c,h,a})=>{const d=h.data||{},L=d.leads||{},C=d.cpl||{},G=d.gbp||{},st=ST[h.status]||ST.none,wins=(d.wins||[]).slice(0,2),flag=((d.flags||[])[0]||{}).text;
+  const w=S.work.filter(x=>x.cid===c.id&&x.m===NOWM),wd=w.filter(x=>x.done).length;
+  return `<button class="rc ${st[1]}" onclick="go('client',{id:'${c.id}'})"><div class="rch">${clLogo(c,"gsl")}<div class="grow"><b>${esc(c.n)}</b><em>${esc((a&&a.headline)||h.summary||"Waiting on their dashboard data")}</em></div><span class="adg ${st[1]}">${st[0]}</span></div>
+   <div class="rcm"><div><span>Real leads</span><b>${n(L.now)}</b>${chg(L.now,L.prev)}</div><div><span>Cost per lead</span><b>${n(C.now,1)}</b>${chg(C.now,C.prev,1)}</div><div><span>Google calls</span><b>${n(G.calls)}</b></div><div><span>Reviews</span><b>${d.reviews!=null?d.reviews:"–"}</b>${d.rating?`<i class="rcz">★ ${d.rating}</i>`:""}</div></div>
+   <div class="rcl">${wins.length?wins.map(x=>`<div class="rcg">✓ ${esc(typeof x==="string"?x:x.text||"")}</div>`).join(""):""}${flag?`<div class="rcf">● ${esc(flag)}</div>`:""}${!wins.length&&!flag?`<div class="rcf n">No wins or warnings yet. Connect their dashboard to see them.</div>`:""}</div>
+   <div class="rcd"><span>${MN[NOWM%12]} deliverables</span><div class="wstb"><i style="width:${w.length?Math.round(wd/w.length*100):0}%"></i></div><b>${wd} of ${w.length}</b></div></button>`}).join("");
+ return warn+`<div class="rch2"><h2>Every client</h2><span class="s">${esc(per)} vs the 28 days before · worst first</span></div><div class="rcg3">${cards}</div>`}
 const AD={c:null,b:null,st:null,loading:0};
 async function adLoad(){if(AD.loading)return;AD.loading=1;try{const {data}=await sb.from("records").select("kind,id,data").in("kind",["insight","setting"]).in("id",["clients","status","advisor"]);(data||[]).forEach(r=>{if(r.id==="clients")AD.c=r.data;if(r.id==="status")AD.st=r.data;if(r.id==="advisor")AD.b=r.data})}catch(e){}AD.loading=0;AD.at=Date.now();if(stack[stack.length-1].v==="reports")render()}
 async function adRun(){try{const {data:{session}}=await sb.auth.getSession();const r=await fetch(SB_URL+"/functions/v1/advisor",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:"{}"});const j=await r.json();if(j.error)return toast(j.error);AD.st={running:true,started:new Date().toISOString()};render();toast("Dave is looking at everything. Give it 1 to 2 minutes.");adPoll()}catch(e){toast("Couldn't start Dave")}}
