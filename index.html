@@ -1666,7 +1666,7 @@ button.pgti{cursor:pointer;transition:transform .08s,background .12s}button.pgti
 }
 .ttr .tthd h2,.ttl h2{color:#121212!important}.ttr .tthd h2::before{display:none!important}
 #app,main{position:relative;z-index:1}
-.emr{background:#f5f5f5;border-radius:16px;padding:12px 14px;margin-bottom:10px}.emr.me{background:#eefaf2}
+.emr{background:#f5f5f5;border-radius:16px;padding:12px 14px;margin-bottom:10px;display:block;position:static}.emr.emme{background:#eefaf2}
 .emrh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}.emrh b{font-size:15px}.emrh span{font-size:12.5px;color:#777}
 .emrb{font-size:15px;line-height:1.5;color:#121212;word-break:break-word}.emrb a{color:#14833b}
 </style>
@@ -3469,7 +3469,7 @@ let NU={};
 async function emRead(tid){openSheet(`<h2 style="margin:4px 0 10px">Email</h2><div class="s">Opening…</div>`);
  try{const {data:{session}}=await sb.auth.getSession();const r=await (await fetch(SB_URL+"/functions/v1/mailsearch",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify({tid})})).json();
   if(!r.items)throw new Error(r.error||"Couldn't open that email");const M=r.items;
-  openSheet(`<h2 style="margin:4px 0 14px">${esc(M[0].subject.replace(/^(re|fw|fwd):\s*/i,""))}</h2>${M.map(m=>{const mine=/gobrandbuilders\.com/i.test(m.from);return `<div class="emr ${mine?"me":""}"><div class="emrh"><b>${esc(m.from.replace(/<.*>/,"").replace(/"/g,"").trim()||m.from)}</b><span>${fmtD(new Date(m.date))} · ${new Date(m.date).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}</span></div><div class="emrb">${esc(m.text.trim()).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/\r?\n/g,"<br>")}</div></div>`}).join("")}
+  openSheet(`<h2 style="margin:4px 0 14px">${esc(M[0].subject.replace(/^(re|fw|fwd):\s*/i,""))}</h2>${M.map(m=>{const mine=/gobrandbuilders\.com/i.test(m.from);return `<div class="emr ${mine?"emme":""}"><div class="emrh"><b>${esc(m.from.replace(/<.*>/,"").replace(/"/g,"").trim()||m.from)}</b><span>${fmtD(new Date(m.date))} · ${new Date(m.date).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}</span></div><div class="emrb">${esc(m.text.trim()).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/\r?\n/g,"<br>")}</div></div>`}).join("")}
   <div class="row" style="gap:8px;margin-top:14px"><a class="lxbtn p" href="mailto:${esc((M.find(m=>!/gobrandbuilders\.com/i.test(m.from))||{}).from?.match(/<(.+)>/)?.[1]||"")}?subject=${encodeURIComponent("Re: "+M[0].subject.replace(/^(re):\s*/i,""))}">${svgI("mail")}Reply</a><button class="lxbtn" onclick="closeSheet()">Close</button></div>`)}
  catch(e){openSheet(`<h2 style="margin:4px 0 10px">Email</h2><div class="s">${esc(e.message)}</div>`)}}
 async function nucall(body){const {data:{session}}=await sb.auth.getSession();const r=await fetch(SB_URL+"/functions/v1/nurture",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify(body)});return r.json()}
