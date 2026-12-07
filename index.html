@@ -1680,6 +1680,24 @@ button.pgti{cursor:pointer;transition:transform .08s,background .12s}button.pgti
 .stw .str .sr.on{color:#121212!important;border-bottom-color:#1DB954!important}
 .stw .str .sr .sri,.stw .str .sr .src,.stw .str .sr i{display:none!important}
 }
+@media(max-width:700px){
+.phdv{grid-column:1/-1;background:#fff;border-radius:20px;padding:14px 16px 14px;border-top:4px solid #1DB954}
+.phdvt{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.phdv h1{margin:0!important;font-size:26px!important;line-height:1.1}
+.phdvm{display:flex;align-items:center;gap:4px;margin-top:4px}
+.phdvm button{border:0;background:#f1f1f1;width:28px;height:28px;border-radius:50%;font-size:18px;line-height:1;color:#121212;padding:0}
+.phdvm span{font-size:14px;font-weight:700;color:#444;min-width:72px;text-align:center}
+.phdvp{text-align:right}.phdvp b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1}.phdvp b.g{color:#14833b}.phdvp span{font-size:12.5px;color:#666;font-weight:600}
+.phdv>i{display:block;height:6px;background:#eee;border-radius:6px;margin-top:12px;overflow:hidden}.phdv>i u{display:block;height:100%;background:#1DB954;border-radius:6px}
+}
+@media(max-width:700px){
+.wskr{gap:8px!important;margin-top:4px}
+.wskr .wsk{padding:10px 12px!important;min-height:0!important;border-radius:16px!important}
+.wskr .wsk em{display:none!important}
+.wskr .wsk span{font-size:12.5px!important}
+.wskr .wsk b{font-size:22px!important;margin:2px 0 0!important}
+.stw .stc{padding-top:6px!important}
+}
 </style>
 </head>
 <body><div id="bgtopo" aria-hidden="true"></div>
@@ -3926,7 +3944,7 @@ function studio0(){stEnsure();const M=stM(),its=ST.t in COLS?stItems():[];
  const L=invLines(),tot=L.reduce((s,x)=>s+x[2],0);
  if(isWS()){const L2=invLines(),t2=L2.reduce((s,x)=>s+x[2],0);
   const mn=`<div class="stm"><button onclick="ST.m=Math.max(-3,ST.m-1);render()" aria-label="Previous month">‹</button><b>${mLbl(M)}</b><button onclick="ST.m=Math.min(11,ST.m+1);render()" aria-label="Next month">›</button>${ST.m!==0?`<button class="stmt" onclick="ST.m=0;render()">This month</button>`:""}</div>`;
-  const hd=ST.t==="co"?"":`<div class="sth"><div><h1>${({ov:isW()?"Hi Masum":role==="owner"?"Deliverables":"Overview",cl:"Clients",cal:"Due dates",ap:"Approvals",plans:"12-month plans"})[ST.t]}</h1><div class="s">${({ov:role==="owner"&&!isW()?"Where every client stands this month.":"Where every client's plan stands, and what needs you this month.",cl:"Every client in one list. Click a client to open their workspace.",cal:"What's late, what's due this week, and what's next. Click anything to open it.",ap:isW()?"Plans you sent to Alex, and anything he sent back.":"Masum's plans waiting for your OK. Check single topics or approve the whole plan.",plans:"Every client's next 12 months at a glance. Click a client to open their plan."})[ST.t]}</div></div><div class="sthr">${mn}</div></div>`;
+  const hd=ST.t==="co"||(ST.t==="ov"&&innerWidth<=700)?"":`<div class="sth"><div><h1>${({ov:isW()?"Hi Masum":role==="owner"?"Deliverables":"Overview",cl:"Clients",cal:"Due dates",ap:"Approvals",plans:"12-month plans"})[ST.t]}</h1><div class="s">${({ov:role==="owner"&&!isW()?"Where every client stands this month.":"Where every client's plan stands, and what needs you this month.",cl:"Every client in one list. Click a client to open their workspace.",cal:"What's late, what's due this week, and what's next. Click anything to open it.",ap:isW()?"Plans you sent to Alex, and anything he sent back.":"Masum's plans waiting for your OK. Check single topics or approve the whole plan.",plans:"Every client's next 12 months at a glance. Click a client to open their plan."})[ST.t]}</div></div><div class="sthr">${mn}</div></div>`;
   return `<div class="stw"><div class="str"><div class="strh"><div class="strk">${isW()?"Masum's studio":role==="owner"?"Deliverables":"Content studio"}</div><div class="strs">${role==="owner"&&!isW()?"Every client's monthly work":"Everything we write and publish for clients"}</div></div>${rail}
   <button class="srinv" onclick="wInv()"><span>${MN[NOWM%12]} invoice</span><b>$${t2}</b></button>${isW()?`<button class="srinv" onclick="tab('chat')"><span>Team talk</span><b>›</b></button>`:""}<button class="srinv" onclick="stGuide()"><span>How this works</span><b>?</b></button><button class="srinv fb" onclick="stFeedback()"><span>Send feedback</span><b>✎</b></button></div>
   <section class="stc">${hd}<div id="stbody">${ST.t==="ov"?stOverview(M):ST.t==="cl"?stDir(M):ST.t==="cal"?stCal(M):ST.t==="ap"?stApprovals():ST.t==="plans"?stPlans():stClient(M)}</div></section></div>`}
@@ -4356,7 +4374,7 @@ function stOverview(M){const cos=wCos(),P=cos.map(co=>({co,p:planStats(co),r:stS
  const mo=x=>x.p.thru<NOWM?"Not planned":mLbl(x.p.thru);
  const rows=P.filter(x=>x.co.per||x.co.cid).sort((a,b)=>(a.p.thru-b.p.thru)||a.co.n.localeCompare(b.co.n));
  return `<div class="wskr">
-  <div class="wsk dark"><span>${mLbl(M)} progress</span><b>${pct}%</b><em>${done} of ${tot} deliverables done</em><i style="width:${pct}%"></i></div>
+  ${innerWidth<=700?`<div class="phdv"><div class="phdvt"><div><h1>${isW()?"Hi Masum":role==="owner"?"Deliverables":"Overview"}</h1><div class="phdvm"><button onclick="ST.m=Math.max(-3,ST.m-1);render()" aria-label="Previous month">‹</button><span>${mLbl(M)}</span><button onclick="ST.m=Math.min(11,ST.m+1);render()" aria-label="Next month">›</button></div></div><div class="phdvp"><b class="${pct>=100?"g":""}">${pct}%</b><span>${done} of ${tot} done</span></div></div><i><u style="width:${pct}%"></u></i></div>`:`<div class="wsk dark"><span>${mLbl(M)} progress</span><b>${pct}%</b><em>${done} of ${tot} deliverables done</em><i style="width:${pct}%"></i></div>`}
   ${kpi("Planned 12 months",`${full} / ${blog.length}`,"Clients with every blog topic set","")}
   ${kpi(isW()?"Waiting on Alex":"Plans to approve",waitAp,isW()?"Plans you sent for approval":"Masum sent these for your OK","stGo('ap')",waitAp&&!isW()?"r":"")}
   ${kpi("Changes asked",chg,"Plans sent back with notes",chg?"stGo('ap')":"",chg?"r":"")}
