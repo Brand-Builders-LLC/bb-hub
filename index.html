@@ -1552,6 +1552,117 @@ header{padding-left:max(24px,calc((100vw - 1880px)/2 + 24px))!important;padding-
 .cltop .clf button.on{background:#121212!important;color:#fff!important;box-shadow:inset 0 -3px 0 #1DB954}
 .cltop .clsum span{color:#444!important;font-weight:600}
 }
+/* ===== shared computer page header ===== */
+.pgh{background:#fff;border-radius:22px;padding:20px 24px 22px;margin-bottom:14px;border-top:4px solid #1DB954;color:#121212}
+.pgh1{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.pgk{font-size:13px;font-weight:700;color:#14833b;display:block;min-height:4px}
+.pgtt{display:flex;align-items:center;gap:12px;margin:2px 0 4px}
+.pgh h1{margin:0!important;font-size:34px!important;color:#121212!important;letter-spacing:-.02em}
+.pgh h1::after{display:none!important}
+.pgs{font-size:15px;color:#4a4a4a;display:block;max-width:760px;line-height:1.45}
+.pga{display:flex;gap:8px;flex-wrap:wrap}
+.pghtl{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px;margin-top:18px}
+.pgti{background:#f4f4f4;border:0;border-radius:16px;padding:14px 16px;text-align:left;font:inherit;color:#121212;position:relative;min-width:0}
+button.pgti{cursor:pointer;transition:transform .08s,background .12s}button.pgti:hover{background:#ebebeb}
+.pgti b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.pgti span{display:block;font-size:13.5px;font-weight:700;color:#555;margin-top:2px}
+.pgti em{display:block;font-style:normal;font-size:12.5px;color:#777;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pgti.g b{color:#14833b}.pgti.r b{color:#c8402b}.pgti.a b{color:#b26b00}
+.pgti.on{background:#121212}.pgti.on b{color:#1DB954}.pgti.on span{color:#fff}.pgti.on em{color:#bbb}
+@media(max-width:1000px){.pghtl{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+/* Brand Builders page: tiles, not long cards */
+.rcg3.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.rct{background:#fff;border:0;border-radius:18px;padding:14px 16px;text-align:left;font:inherit;color:#121212;cursor:pointer;display:flex;flex-direction:column;gap:10px;border-top:4px solid #e3e3e3}
+.rct:hover{box-shadow:0 0 0 2px #1DB954}
+.rct.g{border-top-color:#1DB954}.rct.a{border-top-color:#f0a500}.rct.r{border-top-color:#c8402b}
+.rcth{display:flex;gap:10px;align-items:center}.rcth b{font-size:15.5px;line-height:1.2}.rcth .grow{min-width:0}
+.rcth em{display:block;font-style:normal;font-size:12.5px;font-weight:700;color:#777}
+.rct.g .rcth em{color:#14833b}.rct.r .rcth em{color:#c8402b}.rct.a .rcth em{color:#b26b00}
+.rctn{display:grid;grid-template-columns:1fr 1fr;gap:6px}.rctn div{background:#f4f4f4;border-radius:12px;padding:8px 10px}
+.rctn span{display:block;font-size:12px;color:#666;font-weight:600}.rctn b{font-size:19px}.rctn i{font-style:normal;font-size:12px;font-weight:700;margin-left:5px}.rctn i.up{color:#14833b}.rctn i.dn{color:#c8402b}
+.rctd{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#666}.rctd i{flex:1;height:6px;background:#eee;border-radius:6px;overflow:hidden}.rctd u{display:block;height:100%;background:#1DB954}.rctd b{color:#121212}
+.rctf{font-size:13px;color:#c8402b;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(min-width:701px){.rch2 h2,.rch2 .s{color:#fff!important}}
+.rcw.tiles{background:#fff;border-radius:18px;padding:16px;margin-bottom:14px;border-left:5px solid #c8402b}
+.rcw.tiles>b{display:block;font-size:16px;margin-bottom:10px;color:#121212}
+.rcw.tiles .rcwg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.rcw.tiles button{display:flex;gap:10px;align-items:center;background:#fdf1ef;border:0;border-radius:14px;padding:10px 12px;text-align:left;font:inherit;cursor:pointer;width:100%}
+.rcw.tiles button b{display:block;font-size:14px;color:#121212}.rcw.tiles button em{display:block;font-style:normal;font-size:12.5px;color:#8a3a2b;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* Dave's game plan: short */
+.adtop{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-bottom:14px}
+.adtop div{background:#fff;border-radius:18px;padding:16px;border-top:4px solid #1DB954}
+.adtop i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#121212;color:#1DB954;font-weight:800;font-size:14px;margin-bottom:8px}
+.adtop p{margin:0;font-size:15px;line-height:1.45;color:#121212;font-weight:600}
+.admore{background:#fff;border-radius:18px;padding:4px 18px;margin-bottom:14px}
+.admore>summary{cursor:pointer;font-weight:800;font-size:15px;padding:12px 0;color:#121212;list-style:none}.admore>summary::after{content:"  +";color:#14833b}.admore[open]>summary::after{content:"  −"}
+.adct{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.adct>div{background:#fff;border-radius:18px;padding:14px 16px;border-top:4px solid #e3e3e3}
+.adct>div.r{border-top-color:#c8402b}.adct>div.a{border-top-color:#f0a500}.adct>div.g,.adct>div.n{border-top-color:#1DB954}
+.adct .adch{display:flex;gap:10px;align-items:center;cursor:pointer}.adct .adch b{display:block;font-size:15px}.adct .adch .grow{min-width:0}
+.adct .adg{font-size:11.5px}
+.adct p{margin:10px 0 0;font-size:14px;line-height:1.45;color:#222}.adct p b{color:#14833b}
+.adct details{margin-top:6px;font-size:13.5px}.adct details summary{cursor:pointer;color:#14833b;font-weight:700}.adct details ul{margin:6px 0 0;padding-left:18px;line-height:1.5}
+.adhl{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:12px 16px;margin-bottom:14px}
+.adhl span{font-size:14px;color:#555}.adhl b{color:#121212}
+.rptsec{color:#fff!important;font-size:17px;margin:18px 0 10px!important}
+/* Business tab hero: white, not black */
+@media(min-width:701px){
+.rphero{background:#fff!important;color:#121212!important;box-shadow:none!important;border-top:4px solid #1DB954}
+.rphero::before{display:none!important}
+.rphero .rph-k{color:#14833b!important}.rphero .rph-big{color:#14833b!important}.rphero .rph-big.neg{color:#c8402b!important}
+.rphero .rph-sub,.rphero .rph-sub b{color:#333!important}
+.rphero .rpper{background:#f1f1f1!important}.rphero .rpper button{color:#121212!important}.rphero .rpper button.on{background:#121212!important;color:#fff!important}
+.rphero .rph-mini>*{background:#f4f4f4!important;color:#121212!important;border:0!important}.rphero .rph-mini span,.rphero .rph-mini em{color:#555!important}.rphero .rph-mini b{color:#121212!important}
+.rphero select{background:#fff!important;color:#121212!important;border:1px solid #ddd!important}
+.cltabs.rptabs button{color:#cfcfcf}.cltabs.rptabs button.on{color:#fff}
+}
+/* Messages: wide list */
+.mlist2{background:#fff;border-radius:20px;overflow:hidden}
+.mlist2 .lrow{border-radius:0!important;border-bottom:1px solid #f0f0f0!important;padding:14px 18px!important;background:#fff!important}
+.mlist2 .lrow:hover{background:#f7f7f7!important}
+.cwhite .empty{background:#fff!important;border:0!important;color:#555!important;border-radius:18px}
+.mstart{margin-left:auto;align-self:center;font-size:13px;font-weight:700;color:#14833b;white-space:nowrap}
+/* Team talk on a computer */
+@media(min-width:861px){
+.ttwrap{grid-template-columns:360px minmax(0,1fr)!important;gap:14px!important;align-items:stretch!important}
+.ttl,.ttr{background:#fff!important;border:0!important;border-radius:20px!important}
+.ttl{position:relative!important;top:0!important;height:calc(100vh - 330px);min-height:460px;max-height:none!important}
+.ttr{height:calc(100vh - 330px);min-height:460px;display:flex;flex-direction:column}
+.ttr>.ttconv{display:flex;flex-direction:column;height:100%}
+.ttr .ttmsgs{flex:1;max-height:none!important;background:#f7f8f7}
+.ttfind{padding:12px!important;grid-template-columns:1fr 150px!important}
+.ttfind input,.ttfind select{font-size:14px!important;padding:10px 12px!important;border:1.5px solid #d6d6d6!important}
+.tti{padding:14px 16px!important}.tti.on{background:#eefaf2!important;box-shadow:inset 4px 0 0 #1DB954}
+.ttit b{font-size:15px!important}.ttsn{font-size:13.5px!important;max-width:none!important}
+.tthd{padding:18px 20px 8px!important}.tthd h2{font-size:22px!important}
+.ttempty.big{display:grid;place-items:center;height:100%;font-size:15px;color:#666}
+}
+/* Team talk: modern chat bubbles */
+@media(min-width:861px){
+.ttr .ttmsgs{padding:10px 22px 14px!important}
+.ttr .ttmsg{display:flex;gap:10px;margin:10px 0 0;align-items:flex-end}
+.ttr .ttmsg.cont{margin-top:3px}
+.ttr .ttmsg .grow{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.ttr .ttwho{display:flex;gap:8px;align-items:baseline;margin:0 0 3px 4px;font-size:12.5px}.ttr .ttwho b{font-size:13px}.ttr .ttwho span{color:#888}
+.ttr .tttx{display:inline-block;background:#fff;border-radius:18px 18px 18px 6px;padding:10px 14px;box-shadow:0 1px 2px rgba(0,0,0,.07);max-width:min(640px,80%);font-size:15px;line-height:1.45;color:#121212}
+.ttr .ttmsg.mine{flex-direction:row-reverse}
+.ttr .ttmsg.mine .grow{align-items:flex-end}
+.ttr .ttmsg.mine .ttwho{margin:0 4px 3px 0}
+.ttr .ttmsg.mine .tttx{background:#1DB954;color:#0b2414;border-radius:18px 18px 6px 18px;box-shadow:none}
+.ttr .ttmsg.mine .tttx a,.ttr .ttmsg.mine .tttx .ttme{color:#0b2414;font-weight:800}
+.ttr .ttg{width:36px;flex:none}
+.ttr .ttday{justify-content:center}.ttr .ttday span{background:#e9ece9;border-radius:999px;padding:3px 12px;color:#555}
+.ttr .ttday::before,.ttr .ttday::after{display:none}
+.ttr .ttev{text-align:center;font-size:12.5px;color:#777;margin:10px 0}
+.ttr .ttcomp{border-top:1px solid #eee;padding:12px 16px!important;background:#fff}
+.ttr .ttcomp textarea{border:1.5px solid #d6d6d6!important;border-radius:22px!important;padding:11px 16px!important;font-size:15px!important;background:#fff}
+.ttr .ttcomp textarea:focus{border-color:#1DB954!important;outline:none;box-shadow:0 0 0 3px rgba(29,185,84,.18)}
+.ttr .ttsend{background:#121212!important;color:#fff!important;border-radius:999px!important;padding:9px 20px!important;font-weight:800!important;border:0!important}
+.ttr .ttsend:hover{background:#1DB954!important;color:#121212!important}
+.ttr .tttags button{border-radius:999px!important;background:#f1f1f1!important;border:0!important;color:#121212!important;font-weight:700!important}
+.ttr .ttctl{background:#fff}
+}
+.ttr .tthd h2,.ttl h2{color:#121212!important}.ttr .tthd h2::before{display:none!important}
 </style>
 </head>
 <body>
@@ -2071,6 +2182,12 @@ const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 function headCard(o){return `<div class="hc"><div class="hcl">${o.kick?`<div class="kick">${o.kick}</div>`:""}<h1>${o.title}</h1>${o.sub?`<div class="hsub">${o.sub}</div>`:""}
   ${o.acts?`<div class="acts">${o.acts.map(a=>`<button class="act ${a[3]?"p":""}" onclick="${a[2]}"><i>${svgI(a[1])}</i>${a[0]}</button>`).join("")}</div>`:""}${o.extra||""}</div>
   ${o.tiles?`<div class="htiles${o.clean?" clean":""}">${o.tiles.map(t=>`<button class="ht ${t[4]||""}" onclick="${t[3]}"><span class="ic">${svgI(t[0])}</span><b>${t[1]}</b>${t[2]?`<span>${t[2]}</span>`:""}${t[5]&&t[5].n?`<i class="htb ${t[5].c||"r"}">${t[5].n>99?"99+":t[5].n}</i>`:""}</button>`).join("")}</div>`:""}</div>`}
+// ===== one page header for every computer page =====
+// o={kick,title,sub,acts:[[label,icon,onclick,primary]],tiles:[[n,label,onclick,on,cls,sub]]}
+function pgHead(o){const T=o.tiles||[];
+ return `<div class="pgh"><div class="pgh1"><div class="pghl"><span class="pgk">${o.kick||""}</span><div class="pgtt"><!--BACK--><h1>${o.title}</h1></div>${o.sub?`<span class="pgs">${o.sub}</span>`:""}</div>
+ ${(o.acts||[]).length?`<div class="pga">${o.acts.map(a=>`<button class="lxbtn ${a[3]?"p":""}" onclick="${a[2]}">${a[1]?svgI(a[1]):""}${a[0]}</button>`).join("")}</div>`:""}</div>
+ ${T.length?`<div class="pghtl" style="--n:${T.length}">${T.map(t=>`<${t[2]?"button":"div"} class="pgti ${t[3]?"on":""} ${t[4]||""}" ${t[2]?`onclick="${t[2]}"`:""}><b>${t[0]}</b><span>${t[1]}</span>${t[5]?`<em>${t[5]}</em>`:""}</${t[2]?"button":"div"}>`).join("")}</div>`:""}${o.extra||""}</div>`}
 function jump(id){const e=document.getElementById(id);if(e)window.scrollTo({top:e.getBoundingClientRect().top+scrollY-80,behavior:"smooth"})}
 
 // ---- home squares: drag to reorder, saved per person on this device ----
@@ -2224,10 +2341,10 @@ function msgs(){seedMsgs();const allK=Object.keys(S.msgs).filter(k=>S.msgs[k].it
   keys.sort((a,b)=>((S.msgs[b].handoff?2:0)+(S.msgs[b].unread?1:0))-((S.msgs[a].handoff?2:0)+(S.msgs[a].unread?1:0)));
   const ur=allK.filter(k=>S.msgs[k].unread||S.msgs[k].handoff).length;
   const cnt=t=>allK.filter(k=>msgName(k)[1].toLowerCase().startsWith(t)).length;
-  return `${innerWidth<=700?phHero("Messages",ur?`${ur} unread`:"Texts, calls and emails","",[[allK.length,"All","mf='all';render()",mf==="all"],[ur,"Unread","mf='unread';render()",mf==="unread",ur?"r":""],[cnt("lead"),"Leads","mf='lead';render()",mf==="lead"],[cnt("client"),"Clients","mf='client';render()",mf==="client"]]):`<h1>Messages</h1>${seg(mf,[["all","All"],["unread","Unread",ur],["lead","Leads"],["client","Clients"],["new","Callers"]],"mf")}`}
-  <div class="lwrap"><div class="lgroup">${keys.map(k=>{const T=S.msgs[k],m=T.items[T.items.length-1],[n,ty]=msgName(k),un=T.unread||T.handoff;
+  return `${innerWidth<=700?phHero("Messages",ur?`${ur} unread`:"Texts, calls and emails","",[[allK.length,"All","mf='all';render()",mf==="all"],[ur,"Unread","mf='unread';render()",mf==="unread",ur?"r":""],[cnt("lead"),"Leads","mf='lead';render()",mf==="lead"],[S.clients.filter(c=>c.kind!=="parked").length,"Clients","mf='client';render()",mf==="client"]]):pgHead({kick:"Texts, calls and email",title:"Messages",sub:"Everything on your Brand Builders number in one place. Dave answers first and hands it to you when it needs you.",tiles:[[allK.length,"All","mf='all';render()",mf==="all"],[ur,"Unread","mf='unread';render()",mf==="unread",ur?"r":""],[cnt("lead"),"Leads","mf='lead';render()",mf==="lead"],[S.clients.filter(c=>c.kind!=="parked").length,"Clients","mf='client';render()",mf==="client"],[cnt("new"),"Callers","mf='new';render()",mf==="new"]]})}
+  <div class="${innerWidth>700?"mlist2":"lwrap"}"><div class="lgroup">${keys.map(k=>{const T=S.msgs[k],m=T.items[T.items.length-1],[n,ty]=msgName(k),un=T.unread||T.handoff;
     const prev=m.type==="vm"?"🎙 Voicemail · "+esc(m.t):(m.dir==="out"?(m.by==="Dave"?"Dave: ":"You: "):"")+esc(m.t);
-    return `<button class="lrow mrow ${un?"un":""}" onclick="go('convo',{k:'${k}'})">${avl(n,ty,un)}<span class="lmid"><span class="mtop"><span class="lname">${esc(n)}<span class="mty"> · ${ty}</span></span><span class="mtime">${m.at.replace(/ \d+:\d+ [AP]M$/,"")}</span></span>${T.handoff?'<span class="mtags"><span class="pill r">Dave handed this to you · Call them</span></span>':""}<span class="mprev">${prev}</span></span></button>`}).join("")||'<div class="empty">Nothing here</div>'}</div></div>
+    return `<button class="lrow mrow ${un?"un":""}" onclick="go('convo',{k:'${k}'})">${avl(n,ty,un)}<span class="lmid"><span class="mtop"><span class="lname">${esc(n)}<span class="mty"> · ${ty}</span></span><span class="mtime">${m.at.replace(/ \d+:\d+ [AP]M$/,"")}</span></span>${T.handoff?'<span class="mtags"><span class="pill r">Dave handed this to you · Call them</span></span>':""}<span class="mprev">${prev}</span></span></button>`}).join("")}${mf==="client"?S.clients.filter(c=>c.kind!=="parked"&&!keys.includes(c.id)).sort((a,b)=>clLast(a)-clLast(b)||a.n.localeCompare(b.n)).map(c=>`<button class="lrow mrow" onclick="go('convo',{k:'${c.id}'})">${avl(c.n,"Client")}<span class="lmid"><span class="mtop"><span class="lname">${esc(c.n)}<span class="mty"> · Client</span></span></span><span class="mprev">No texts yet</span></span><span class="mstart">Send a text</span></button>`).join(""):""}${!keys.length&&mf!=="client"?'<div class="empty">Nothing here yet.</div>':""}</div></div>
   <div class="proto">Texts and calls on your Brand Builders number. Sample conversations.</div>`}
 let mf="all";
 function convo(p){seedMsgs();const k=p.k,T=thr(k),[n,ty]=msgName(k);T.unread=0;
@@ -2749,15 +2866,17 @@ function ttList(){let a=Object.values(TT.th);const m=ttMe(),q=TT.q.trim().toLowe
 function chat(){if(!TT.loaded)ttLoad();TT.mob=innerWidth<860;const k=ttCounts();
  const F=[["me",`Needs me${k.need?` (${k.need})`:""}`],["unread",`Unread${k.unread?` (${k.unread})`:""}`],["open","Open"],["all","All"],["done","Done"]];
  const cl=S.clients.filter(c=>c.kind!=="parked").sort((a,b)=>a.n.localeCompare(b.n));
- const left=`<div class="ttl"><div class="ttf">${F.map(([v,l])=>`<button class="${TT.f===v?"on":""}" onclick="TT.f='${v}';ttPage()">${l}</button>`).join("")}</div>
+ const left=`<div class="ttl"><div class="ttf" ${TT.mob?"":"style=\"display:none\""}>${F.map(([v,l])=>`<button class="${TT.f===v?"on":""}" onclick="TT.f='${v}';ttPage()">${l}</button>`).join("")}</div>
   <div class="ttfind"><input placeholder="Search conversations" value="${esc(TT.q)}" oninput="TT.q=this.value;ttPaintList()"><select onchange="TT.cf=this.value;ttPaintList()"><option value="">All clients</option>${cl.map(c=>`<option value="${c.id}" ${TT.cf===c.id?"selected":""}>${esc(c.n)}</option>`).join("")}</select></div>
   <div class="ttlist" id="ttlist">${TT.loaded?ttList():`<div class="ttempty">Loading…</div>`}</div></div>`;
  const sel=TT.sel||(TT.mob?null:"general");
- const right=`<div class="ttr" id="ttr">${sel&&TT.loaded?ttConv(sel):`<div class="ttempty">Pick a conversation.</div>`}</div>`;
+ const right=`<div class="ttr" id="ttr">${sel&&TT.loaded?ttConv(sel):`<div class="ttempty big">Pick a conversation on the left, or start a new topic.</div>`}</div>`;
  if(TT.mob){const A=Object.values(TT.th),cnt=f=>A.filter(t=>f==="me"?(t.status==="open"&&t.assignee===ttMe())||(ttInvolved(t)&&ttUnread(t)):f==="unread"?ttInvolved(t)&&ttUnread(t):f==="open"?t.status==="open"&&(t.assignee||t.ref_kind==="topic"):f==="done"?t.status==="done":true).length;
  return phHero("Team talk",k.need?`${k.need} waiting on you`:"Talk about any client or blog",phIcon("search","phQ()","Search")+phIcon("plus","ttNew()","New topic",1),[["me","For me"],["unread","Unread"],["open","Open"],["all","All"],["done","Done"]].map(([f,l])=>[cnt(f),l,`TT.f='${f}';ttPage()`,TT.f===f,f==="me"&&cnt(f)?"g":""]))
  +`<div class="ttwrap ${sel?"showr":"showl"}">${left.replace('<div class="ttfind">',PHQ||TT.q?'<div class="ttfind">':'<div class="ttfind" style="display:none">')}${right}</div>`}
- return `<div class="tttop"><div class="row" style="gap:10px;align-items:center"><div><h1 style="margin:0">Team talk</h1><div class="s">Talk about any client, blog, city page or deliverable. Tag people with @. Set who it's waiting on. Mark it done.</div></div></div><button class="btn p" onclick="ttNew()">New topic</button></div>
+ const A2=Object.values(TT.th),c2=f=>A2.filter(t=>f==="me"?(t.status==="open"&&t.assignee===ttMe())||(ttInvolved(t)&&ttUnread(t)):f==="unread"?ttInvolved(t)&&ttUnread(t):f==="open"?t.status==="open"&&(t.assignee||t.ref_kind==="topic"):f==="done"?t.status==="done":true).length;
+ return pgHead({kick:"Your team",title:"Team talk",sub:"Talk about any client, blog or deliverable. Type @ to tag someone, set who it's waiting on, and mark it done.",acts:[["New topic","plus","ttNew()",1]],
+  tiles:[[TT.loaded?c2("me"):"–","Needs me","TT.f='me';ttPage()",TT.f==="me",c2("me")?"g":""],[TT.loaded?c2("unread"):"–","Unread","TT.f='unread';ttPage()",TT.f==="unread",c2("unread")?"r":""],[TT.loaded?c2("open"):"–","Open","TT.f='open';ttPage()",TT.f==="open"],[TT.loaded?c2("all"):"–","All","TT.f='all';ttPage()",TT.f==="all"],[TT.loaded?c2("done"):"–","Done","TT.f='done';ttPage()",TT.f==="done","g"]]})+`
  <div class="ttwrap ${TT.mob?(sel?"showr":"showl"):""}">${left}${right}</div>`}
 function ttPage(){if(stack[stack.length-1].v==="chat")render();else tab("chat")}
 function ttPaintList(){const l=document.getElementById("ttlist");if(l)l.innerHTML=ttList()}
@@ -2815,10 +2934,13 @@ function embedCard(){return `  <h2>Put it on your website</h2>
 `}
 function calls(){
   const days=bookDays().slice(0,5);
-  return headCard({kick:"Discovery calls",title:"Calls",sub:"Free 30-minute calls · only offered when you're free on all three calendars",
+  const hc=innerWidth>700?pgHead:headCard,open=days.reduce((t,d)=>t+openSlots(d).length,0);
+  return (innerWidth>700?pgHead({kick:"Discovery calls",title:"Calls",sub:"Free 30-minute calls. Only offered when you're free on all three calendars.",
     acts:[["Preview page","cal","bk={step:0};go('book')",1],["Copy link","globe","toast('Link copied: app.gobrandbuilders.com/book')"],["Settings","doc","go('settings',{sec:'Online booking'})"]],
-    tiles:[["cal","Booked",`${S.calls.length} upcoming`,"jump('sec-booked')"],["phone","Phone",(n=>n+(n===1?" call":" calls"))(S.calls.filter(c=>c.kind==="Phone").length),"jump('sec-booked')"],["globe","Zoom",(n=>n+(n===1?" call":" calls"))(S.calls.filter(c=>c.kind==="Zoom").length),"jump('sec-booked')"]]})+
-  `<div class="two"><div id="sec-booked"><h2>Booked calls</h2><div class="list">${S.calls.map(c=>{const l=S.leads.find(x=>x.id===c.lid);return `<div class="item" onclick="go('lead',{id:'${l.id}'})"><div class="ht" style="border:0;padding:0;cursor:pointer"><span class="ic" style="margin:0">${svgI(c.kind==="Zoom"?"globe":"phone")}</span></div><div class="grow"><div class="t">${esc(l.n)}</div><div class="s">${fmtD(c.day)} · ${c.time} · ${c.kind} · ${BK.len} min</div></div><span class="chev">›</span></div>`}).join("")||'<div class="empty">No calls booked yet</div>'}</div></div>
+    tiles:[[S.calls.length,"Booked","jump('sec-booked')",0,S.calls.length?"g":""],[S.calls.filter(c=>c.kind==="Phone").length,"Phone calls"],[S.calls.filter(c=>c.kind==="Zoom").length,"Zoom calls"],[open,"Open times this week",0,0,"g"]]}):headCard({kick:"Discovery calls",title:"Calls",sub:"Free 30-minute calls · only offered when you're free on all three calendars",
+    acts:[["Preview page","cal","bk={step:0};go('book')",1],["Copy link","globe","toast('Link copied: app.gobrandbuilders.com/book')"],["Settings","doc","go('settings',{sec:'Online booking'})"]],
+    tiles:[["cal","Booked",`${S.calls.length} upcoming`,"jump('sec-booked')"],["phone","Phone",(n=>n+(n===1?" call":" calls"))(S.calls.filter(c=>c.kind==="Phone").length),"jump('sec-booked')"],["globe","Zoom",(n=>n+(n===1?" call":" calls"))(S.calls.filter(c=>c.kind==="Zoom").length),"jump('sec-booked')"]]}))+
+  `<div class="two"><div id="sec-booked"><h2>Booked calls</h2><div class="list cwhite">${S.calls.map(c=>{const l=S.leads.find(x=>x.id===c.lid);return `<div class="item" onclick="go('lead',{id:'${l.id}'})"><div class="ht" style="border:0;padding:0;cursor:pointer"><span class="ic" style="margin:0">${svgI(c.kind==="Zoom"?"globe":"phone")}</span></div><div class="grow"><div class="t">${esc(l.n)}</div><div class="s">${fmtD(c.day)} · ${c.time} · ${c.kind} · ${BK.len} min</div></div><span class="chev">›</span></div>`}).join("")||'<div class="empty">No calls booked yet. When a lead books, it shows up here and on your calendar.</div>'}</div></div>
   <div><h2>Open times this week</h2><div class="card">${days.map(d=>{const n=openSlots(d).length;return `<div class="row" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span>${fmtD(d)}</span><span class="s">${n} open</span></div>`}).join("")}<div class="s" style="white-space:normal;margin-top:10px">Booking page, hours, calendars and the website code are in <a href="#" style="color:var(--grn)" onclick="go('settings',{sec:'Online booking'});return false">Settings → Online booking</a>.</div></div></div></div>
   <div class="proto">Sample bookings · busy times are sample until Google is connected</div>`;
 }
@@ -3067,7 +3189,7 @@ addEventListener("scroll",e=>{if(!(e.target.closest&&e.target.closest(".ddm")))c
 function toTop(){try{window.scrollTo(0,0)}catch(e){};document.documentElement.scrollTop=0;document.body.scrollTop=0;const m=document.querySelector('main');if(m)m.scrollTop=0}
 let lastView='';
 // every page: title area becomes one light block, with the back button inside it
-function pgTop(){const app=$("#app");if(app.querySelector(".clhero,.cltop,.pgtop,.mis,.pcid,.pcsub,.ptop,.phello"))return;const btn=window.__pgbtn||"";
+function pgTop(){const app=$("#app");if(app.querySelector(".pgh,.lxhero,.clhero,.cltop,.pgtop,.mis,.pcid,.pcsub,.ptop,.phello"))return;const btn=window.__pgbtn||"";
  const mk=()=>{const d=document.createElement("div");d.className="pgtop";return d};
  const addBack=(blk,h)=>{if(!btn)return;const t=document.createElement("div");t.className="pgtl";t.innerHTML=btn;h.parentNode.insertBefore(t,h);t.appendChild(h)};
  const h=[...app.querySelectorAll("h1")].find(x=>!x.closest(".sheet,.card,.clcard,.cblk,.list"));
@@ -3113,7 +3235,7 @@ function render(){
   const cur=stack[stack.length-1];
   const V={invoices,reports,writer,studio,dlv,daverules,msgs,convo,phone,auto,packet,pkg,cedit,calls,book,home,leads,lead,clients,client,work,chat,costs,settings,more}[cur.v];
   let H=V(cur);
-  window.__pgbtn="";if(stack.length>1&&!(innerWidth<=700&&stack.length===2&&["leads","msgs","chat","more","clients"].includes(cur.v))){const pv2=stack[stack.length-2],NM={home:"Home",clients:"Clients",client:"Client",leads:"Leads",lead:"Lead",work:"Deliverables",reports:role==="owner"?"Brand Builders":"Insight",msgs:"Messages",studio:"Planner",settings:"Settings",more:"More",costs:"Costs"};const lbl=pv2.v==="client"&&C(pv2.id)?C(pv2.id).n:(NM[pv2.v]||"Back");
+  window.__pgbtn="";if(stack.length>1&&!(stack.length===2&&["leads","msgs","chat","more","clients","calls","reports","work","studio","invoices","costs"].includes(cur.v))){const pv2=stack[stack.length-2],NM={home:"Home",clients:"Clients",client:"Client",leads:"Leads",lead:"Lead",work:"Deliverables",reports:role==="owner"?"Brand Builders":"Insight",msgs:"Messages",studio:"Planner",settings:"Settings",more:"More",costs:"Costs"};const lbl=pv2.v==="client"&&C(pv2.id)?C(pv2.id).n:(NM[pv2.v]||"Back");
    const btn=`<button class="pgback" onclick="back()" aria-label="Back to ${esc(lbl)}" title="Back to ${esc(lbl)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>`;window.__pgbtn=btn;H=H.replace("<!--BACK-->",btn)}else window.__pgbtn="";
   const _rs=document.querySelector("#app .str"),_rst=_rs?_rs.scrollTop:0;
   $("#app").innerHTML=H;try{pgTop()}catch(e){console.warn(e)}
@@ -3502,7 +3624,8 @@ function reports(){
  const T=[["health","How clients are doing"],["plan","Dave's game plan"],...(money?[["biz","Business"]]:[]),...(own?[["cp","Cost & profit"]]:[])];if(!T.some(t=>t[0]===RPT.tab))RPT.tab="health";
  const H=RPT.health||[],cnt=k=>H.filter(h=>h.status===k).length,sum=f=>H.reduce((a,h)=>a+(+f(h.data||{})||0),0);
  const leads=sum(d=>(d.leads||{}).now),calls=sum(d=>(d.gbp||{}).calls);
- const hero=`<div class="mis"><div class="misl"><div class="mistop"><!--BACK--><div class="misk">${own?"Brand Builders":"Insight"}</div></div><div class="mish">We only win when they win.</div><p>Every client that trusts us is a family business betting on us. This page is about one thing: are they getting more calls and more jobs because of us? If they're winning, we earned our money. If they're not, we fix it.</p></div>
+ const hero=innerWidth>700?pgHead({kick:own?"Brand Builders":"Insight",title:"We only win when they win.",sub:"Are our clients getting more calls and jobs because of us? If they're winning, we earned our money. If not, we fix it.",
+  tiles:[[cnt("green"),"Winning",0,0,"g"],[cnt("yellow"),"Keep an eye on",0,0,cnt("yellow")?"a":""],[cnt("red"),"Need help now",0,0,cnt("red")?"r":""],[leads?leads.toLocaleString():"–","Leads we sent them",0,0,"","Last 28 days"]]}):phHero(own?"Brand Builders":"Insight","We only win when they win","",[[cnt("green"),"Winning","",0,"g"],[cnt("yellow"),"Watch","",0],[cnt("red"),"Need help","",0,cnt("red")?"r":""]])+"<!--x-->"||`<div class="mis"><div class="misl"><div class="mistop"><!--BACK--><div class="misk">${own?"Brand Builders":"Insight"}</div></div><div class="mish">We only win when they win.</div><p>Every client that trusts us is a family business betting on us. This page is about one thing: are they getting more calls and more jobs because of us? If they're winning, we earned our money. If they're not, we fix it.</p></div>
   <div class="misn"><div><b>${cnt("green")}</b><span>Winning</span></div><div><b>${cnt("yellow")}</b><span>Keep an eye on</span></div><div><b>${cnt("red")}</b><span>Need help now</span></div><div><b>${leads?leads.toLocaleString():"–"}</b><span>Leads we sent them, last 28 days</span></div></div></div>`;
  const tabs=`<div class="cltabs rptabs">${T.map(([k,l])=>`<button class="${RPT.tab===k?"on":""}" onclick="RPT.tab='${k}';render()">${l}</button>`).join("")}</div>`;
  return hero+tabs+(RPT.tab==="plan"?rptPlan():RPT.tab==="biz"?rptBiz():RPT.tab==="cp"?costs().replace('<h1>Costs & profit</h1>',''):rptCards())}
@@ -3515,6 +3638,12 @@ function rptCards(){if(!RPT.health)return `<div class="card"><div class="s">Load
  const rows=cl.map(c=>{const h=H.find(x=>x.cid===c.id)||{status:"none",data:{}},a=AC.find(x=>x.id===c.id);return {c,h,a}}).sort((x,y)=>(rank[x.h.status]??2)-(rank[y.h.status]??2)||x.c.n.localeCompare(y.c.n));
  const urgent=rows.filter(r=>r.h.status==="red"||(r.a&&r.a.grade==="fix"));
  const warn=urgent.length?`<div class="rcw"><b>${urgent.length} client${urgent.length>1?"s need":" needs"} help this week</b>${urgent.map(r=>`<button onclick="go('client',{id:'${r.c.id}'})">${clLogo(r.c,"gsl")}<span><b>${esc(r.c.n)}</b><em>${esc((r.a&&r.a.headline)||((r.h.data.flags||[])[0]||{}).text||r.h.summary||"")}</em></span></button>`).join("")}</div>`:"";
+ if(innerWidth>700){const tl=rows.map(({c,h,a})=>{const d=h.data||{},L=d.leads||{},C=d.cpl||{},st=ST[h.status]||ST.none,flag=((d.flags||[])[0]||{}).text;const w=S.work.filter(x=>x.cid===c.id&&x.m===NOWM),wd=w.filter(x=>x.done).length;
+  return `<button class="rct ${st[1]}" onclick="go('client',{id:'${c.id}'})"><div class="rcth">${clLogo(c,"gsl")}<div class="grow"><b>${esc(c.n)}</b><em>${st[0]}</em></div></div>
+  <div class="rctn"><div><span>Real leads</span><b>${n(L.now)}</b>${chg(L.now,L.prev)}</div><div><span>Cost per lead</span><b>${n(C.now,1)}</b>${chg(C.now,C.prev,1)}</div></div>
+  ${flag?`<div class="rctf">${esc(flag)}</div>`:""}<div class="rctd"><span>${MN[NOWM%12]}</span><i><u style="width:${w.length?Math.round(wd/w.length*100):0}%"></u></i><b>${wd}/${w.length}</b></div></button>`}).join("");
+  const wt=urgent.length?`<div class="rcw tiles"><b>${urgent.length} client${urgent.length>1?"s need":" needs"} help this week</b><div class="rcwg">${urgent.map(r=>`<button onclick="go('client',{id:'${r.c.id}'})">${clLogo(r.c,"gsl")}<span><b>${esc(r.c.n)}</b><em>${esc((r.a&&r.a.headline)||((r.h.data.flags||[])[0]||{}).text||r.h.summary||"")}</em></span></button>`).join("")}</div></div>`:"";
+  return wt+`<h2 class="rptsec">Every client <span style="font-size:13px;font-weight:600;color:#aaa">· ${esc(per)} vs the 28 days before · worst first</span></h2><div class="rcg3 tiles">${tl}</div>`}
  const cards=rows.map(({c,h,a})=>{const d=h.data||{},L=d.leads||{},C=d.cpl||{},G=d.gbp||{},st=ST[h.status]||ST.none,wins=(d.wins||[]).slice(0,2),flag=((d.flags||[])[0]||{}).text;
   const w=S.work.filter(x=>x.cid===c.id&&x.m===NOWM),wd=w.filter(x=>x.done).length;
   return `<button class="rc ${st[1]}" onclick="go('client',{id:'${c.id}'})"><div class="rch">${clLogo(c,"gsl")}<div class="grow"><b>${esc(c.n)}</b><em>${esc((a&&a.headline)||h.summary||"Waiting on their dashboard data")}</em></div><span class="adg ${st[1]}">${st[0]}</span></div>
@@ -3537,6 +3666,13 @@ function rptPlan(){if(!AD.at){adLoad();return `<div class="card"><div class="s">
   <h2 style="margin-top:22px">How to grow</h2><div class="adgrid">${(B.grow||[]).map(g=>`<div class="adcard"><div class="adimp ${g.impact}">${esc(g.impact||"")} impact</div><h3>${esc(g.title)}</h3><p>${esc(g.why)}</p>${(g.how||[]).length?`<ol>${g.how.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}</div>`).join("")}</div>
   ${(B.market||[]).length?`<h2 style="margin-top:22px">What other agencies are doing</h2><div class="adcard"><ul class="admk">${B.market.map(m=>`<li>${esc(m.insight)}${m.url?` <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source_title||"source")}</a>`:""}</li>`).join("")}</ul></div>`:""}</div>`:own&&!B?`<div class="adcard"><h3>The business</h3><p class="s">Click Update now and Dave will look at the numbers, research agencies across the country and tell you how to grow.</p></div>`:"";
  const C2=AD.c,cl=C2?`${(C2.team_focus||[]).length?`<div class="adcard ad1"><h3>Team focus this week</h3><ol>${C2.team_focus.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`:""}<h2 style="margin-top:18px">Every client</h2><div class="adcl">${(C2.clients||[]).map(x=>{const c=C(x.id)||{n:x.id},g=G[x.grade]||G.good;return `<div class="adc"><div class="adch" onclick="go('client',{id:'${x.id}'})">${clLogo(c,"gsl")}<div class="grow"><b>${esc(c.n)}</b><span>${esc(x.headline||"")}</span></div><span class="adg ${g[1]}">${g[0]}</span></div><ul>${(x.actions||[]).map(a=>`<li>${esc(a)}</li>`).join("")}</ul></div>`}).join("")}</div>`:`<div class="adcard"><p class="s">Dave hasn't made a game plan yet. Click Update now.</p></div>`;
+ if(innerWidth>700){const top=(own&&B&&B.this_month||[]).slice(0,3),tf=(C2&&C2.team_focus)||[];
+  const head2=`<div class="adhl"><span><b>Dave's game plan</b> · ${when?`updated ${fmtS(when)}`:"not run yet"}</span><button class="lxbtn p" ${run?"disabled":""} onclick="adRun()">${run?"Dave is thinking…":"Update now"}</button></div>`;
+  const tops=top.length?`<h2 class="rptsec">Do these 3 things this month</h2><div class="adtop">${top.map((x,i)=>`<div><i>${i+1}</i><p>${esc(x)}</p></div>`).join("")}</div>`:"";
+  const team=tf.length?`<h2 class="rptsec">Team focus this week</h2><div class="adtop">${tf.slice(0,3).map((x,i)=>`<div><i>${i+1}</i><p>${esc(x)}</p></div>`).join("")}</div>`:"";
+  const ct=C2&&(C2.clients||[]).length?`<h2 class="rptsec">Every client</h2><div class="adct">${C2.clients.slice().sort((a,b)=>(["fix","watch","good","great"].indexOf(a.grade))-(["fix","watch","good","great"].indexOf(b.grade))).map(x=>{const c=C(x.id)||{n:x.id},g=G[x.grade]||G.good,ac=x.actions||[];return `<div class="${g[1]}"><div class="adch" onclick="go('client',{id:'${x.id}'})">${clLogo(c,"gsl")}<div class="grow"><b>${esc(c.n)}</b></div><span class="adg ${g[1]}">${g[0]}</span></div>${ac[0]?`<p><b>Next:</b> ${esc(ac[0])}</p>`:x.headline?`<p>${esc(x.headline)}</p>`:""}${ac.length>1?`<details><summary>${ac.length-1} more</summary><ul>${ac.slice(1).map(a=>`<li>${esc(a)}</li>`).join("")}</ul></details>`:""}</div>`}).join("")}</div>`:`<div class="adhl"><span>Dave hasn't made a game plan yet. Click Update now.</span></div>`;
+  const more=own&&B?`<details class="admore"><summary>Everything else Dave found (the business, what's working, risks, how to grow)</summary>${biz}</details>`:"";
+  return head2+tops+team+ct+more}
  return head+(own?biz:"")+cl}
 function rptHealth(){if(!RPT.health){rptLoadHealth();return `<div class="card"><div class="s">Loading client health…</div></div>`}
  const H=RPT.health,rank={red:0,yellow:1,green:2,none:3},lbl={red:"Needs attention",yellow:"Watch",green:"Healthy",none:"Not connected"};
