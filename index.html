@@ -1698,6 +1698,14 @@ button.pgti{cursor:pointer;transition:transform .08s,background .12s}button.pgti
 .wskr .wsk b{font-size:22px!important;margin:2px 0 0!important}
 .stw .stc{padding-top:6px!important}
 }
+@media(max-width:700px){
+.phcs{font-size:13.5px;color:#555;font-weight:600;margin-top:4px}
+.phdv .lgroup,.phsec+.lgroup{background:#fff!important;border-radius:16px}
+.phca{display:flex;gap:6px}.phca button{width:36px;height:36px;border-radius:50%;border:0;background:#121212;color:#1DB954;display:grid;place-items:center;padding:0}.phca svg{width:19px;height:19px}
+.phsec{font-size:15px;font-weight:800;color:#121212;margin:18px 4px 8px}
+.phnone{padding:16px;color:#777;font-size:15px;text-align:center;background:#fff;border-radius:16px}
+.phot{display:flex;justify-content:space-between;padding:13px 16px;border-bottom:1px solid #eee;font-size:15.5px;color:#121212}.phot:last-child{border-bottom:0}.phot b{font-weight:700;color:#14833b;font-size:14.5px}
+}
 </style>
 </head>
 <body><div id="bgtopo" aria-hidden="true"></div>
@@ -2976,6 +2984,10 @@ function embedCard(){return `  <h2>Put it on your website</h2>
 function calls(){
   const days=bookDays().slice(0,5);
   const hc=innerWidth>700?pgHead:headCard,open=days.reduce((t,d)=>t+openSlots(d).length,0);
+  if(innerWidth<=700){const nP=S.calls.filter(c=>c.kind==="Phone").length,nZ=S.calls.filter(c=>c.kind==="Zoom").length;
+   return `<div class="phdv"><div class="phdvt"><div><h1>Calls</h1><div class="phcs">${S.calls.length?`${S.calls.length} booked${nZ?` · ${nZ} Zoom`:""}`:"Nothing booked yet"}</div></div><div class="phca"><button onclick="bk={step:0};go('book')" aria-label="Preview booking page">${svgI("cal")}</button><button onclick="toast('Link copied: app.gobrandbuilders.com/book')" aria-label="Copy booking link">${svgI("globe")}</button><button onclick="go('settings',{sec:'Online booking'})" aria-label="Booking settings">${svgI("doc")}</button></div></div></div>
+   <div class="phsec">Booked</div><div class="lgroup">${S.calls.length?S.calls.map(c=>{const l=S.leads.find(x=>x.id===c.lid)||{n:"Lead"};return `<button class="lrow" onclick="go('lead',{id:'${l.id}'})"><span class="ldav">${esc(ini(l.n))}</span><span class="lmid"><span class="lname">${esc(l.n)}</span><span class="mprev">${fmtD(c.day)} · ${c.time} · ${c.kind}</span></span></button>`}).join(""):`<div class="phnone">When a lead books, it shows up here.</div>`}</div>
+   <div class="phsec">Open times this week</div><div class="lgroup">${days.map(d=>`<div class="phot"><span>${fmtD(d)}</span><b>${openSlots(d).length} open</b></div>`).join("")}</div>`}
   return (innerWidth>700?pgHead({kick:"Discovery calls",title:"Calls",sub:"Free 30-minute calls. Only offered when you're free on all three calendars.",
     acts:[["Preview page","cal","bk={step:0};go('book')",1],["Copy link","globe","toast('Link copied: app.gobrandbuilders.com/book')"],["Settings","doc","go('settings',{sec:'Online booking'})"]],
     tiles:[[S.calls.length,"Booked","jump('sec-booked')",0,S.calls.length?"g":""],[S.calls.filter(c=>c.kind==="Phone").length,"Phone calls"],[S.calls.filter(c=>c.kind==="Zoom").length,"Zoom calls"],[open,"Open times this week",0,0,"g"]]}):headCard({kick:"Discovery calls",title:"Calls",sub:"Free 30-minute calls · only offered when you're free on all three calendars",
