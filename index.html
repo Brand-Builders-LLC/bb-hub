@@ -1451,10 +1451,12 @@ header{background:#000!important;box-shadow:0 1px 0 rgba(255,255,255,.06)!import
 
 /* green topo lines background */
 @media(min-width:701px){
-body{background:url(/bg-topo-dark.svg?v=5) center/cover no-repeat fixed,radial-gradient(1200px 500px at 50% -120px,rgba(29,185,84,.16),transparent 70%),#121212!important}
+body{background:#121212!important}
+#bgtopo{position:fixed;inset:0;background:url(/bg-topo-dark.svg?v=5) center/cover no-repeat,radial-gradient(1200px 500px at 50% -120px,rgba(29,185,84,.16),transparent 70%);z-index:0;pointer-events:none}
 }
 @media(max-width:700px){
-body{background:url(/bg-topo-light.svg?v=5) center top/cover no-repeat fixed,#f5f6f5!important}
+body{background:#f5f6f5!important}
+#bgtopo{position:fixed;inset:0;height:100lvh;background:url(/bg-topo-light.svg?v=5) center/cover no-repeat;z-index:0;pointer-events:none}
 }
 @media(min-width:701px){
 .wstabs{background:#fff;border-radius:14px;padding:4px 8px!important;border:0!important}
@@ -1663,9 +1665,10 @@ button.pgti{cursor:pointer;transition:transform .08s,background .12s}button.pgti
 .ttr .ttctl{background:#fff}
 }
 .ttr .tthd h2,.ttl h2{color:#121212!important}.ttr .tthd h2::before{display:none!important}
+#app,main{position:relative;z-index:1}
 </style>
 </head>
-<body>
+<body><div id="bgtopo" aria-hidden="true"></div>
 <div id="login" style="display:none"></div>
 <header>
   <button class="back" id="back" aria-label="Back"><b>‹</b><span class="bt">Back</span></button>
@@ -2336,15 +2339,20 @@ function composer(k){return `<div class="cmp"><textarea class="fi" id="cmp_${k}"
 function sendMsg(k){const el=document.getElementById("cmp_"+k);const v=el.value.trim();if(!v)return;addMsg(k,{dir:"out",by:PEOPLE[me()].n,t:v,at:"Just now"});render()}
 function daveDraft(k){const T=thr(k);const last=[...T.items].reverse().find(m=>m.dir==="in");const el=document.getElementById("cmp_"+k);
   el.value=!last?"Hi! Just checking in. Anything you need from us this week?":/growth|authority|difference/i.test(last.t)?"Great question! I'd love to walk you through it. Do you have 10 minutes for a quick call today?":/website would run|price|cost/i.test(last.t)?"Not sure if you've checked out our website, but our packages and pricing are listed here: gobrandbuilders.com/pricing. Or grab a quick call: app.gobrandbuilders.com/book":/facebook/i.test(last.t)?"Yes, we do! We run Facebook and Instagram ads along with Google, and it all shows up in one monthly report. Easiest way to see if it's a fit is a quick 30-minute call: app.gobrandbuilders.com/book":/homepage|website|add/i.test(last.t)?"Absolutely, we'll get that added. Send over the offer details or a flyer and we'll have it live within 2 business days.":"Sounds good, thank you!";el.focus()}
-function msgs(){seedMsgs();const allK=Object.keys(S.msgs).filter(k=>S.msgs[k].items.length);
+function emRows(){return Object.entries(S.email||{}).filter(([id,E])=>E&&(E.items||[]).some(i=>i.dir==="in")).map(([id,E])=>{const l=(S.leads||[]).find(x=>x.id===id),c=(S.clients||[]).find(x=>x.id===id),last=[...E.items].filter(i=>i.dir==="in").pop();
+ return {id,E,last,n:l?l.n:c?c.n:((last.from||"").replace(/<.*>/,"").trim()||"Email"),ty:l?"Lead":c?"Client":"Email",un:E.unread||0,go:l?`go('lead',{id:'${id}'})`:c?`go('client',{id:'${id}'})`:""}}).sort((a,b)=>(b.un?1:0)-(a.un?1:0)||(b.last.at>a.last.at?1:-1))}
+function emOpen(id,g){emSeen(id);render();if(g)eval(g)}
+function msgs(){seedMsgs();const allK=Object.keys(S.msgs).filter(k=>S.msgs[k].items.length),ER=emRows(),eru=ER.filter(r=>r.un).length;
   const keys=allK.filter(k=>mf==="all"||(mf==="unread"?S.msgs[k].unread||S.msgs[k].handoff:msgName(k)[1].toLowerCase().startsWith(mf)));
   keys.sort((a,b)=>((S.msgs[b].handoff?2:0)+(S.msgs[b].unread?1:0))-((S.msgs[a].handoff?2:0)+(S.msgs[a].unread?1:0)));
-  const ur=allK.filter(k=>S.msgs[k].unread||S.msgs[k].handoff).length;
-  const cnt=t=>allK.filter(k=>msgName(k)[1].toLowerCase().startsWith(t)).length;
-  return `${innerWidth<=700?phHero("Messages",ur?`${ur} unread`:"Texts, calls and emails","",[[allK.length,"All","mf='all';render()",mf==="all"],[ur,"Unread","mf='unread';render()",mf==="unread",ur?"r":""],[cnt("lead"),"Leads","mf='lead';render()",mf==="lead"],[S.clients.filter(c=>c.kind!=="parked").length,"Clients","mf='client';render()",mf==="client"]]):pgHead({kick:"Texts, calls and email",title:"Messages",sub:"Everything on your Brand Builders number in one place. Dave answers first and hands it to you when it needs you.",tiles:[[allK.length,"All","mf='all';render()",mf==="all"],[ur,"Unread","mf='unread';render()",mf==="unread",ur?"r":""],[cnt("lead"),"Leads","mf='lead';render()",mf==="lead"],[S.clients.filter(c=>c.kind!=="parked").length,"Clients","mf='client';render()",mf==="client"],[cnt("new"),"Callers","mf='new';render()",mf==="new"]]})}
-  <div class="${innerWidth>700?"mlist2":"lwrap"}"><div class="lgroup">${keys.map(k=>{const T=S.msgs[k],m=T.items[T.items.length-1],[n,ty]=msgName(k),un=T.unread||T.handoff;
+  const ur=allK.filter(k=>S.msgs[k].unread||S.msgs[k].handoff).length+eru;
+  const cnt=t=>allK.filter(k=>msgName(k)[1].toLowerCase().startsWith(t)).length+ER.filter(r=>r.ty.toLowerCase()===t).length;
+  const ES=ER.filter(r=>mf==="all"||(mf==="unread"?r.un:r.ty.toLowerCase()===mf)),nAll=allK.length+ER.length;
+  const emH=ES.map(r=>`<button class="lrow mrow ${r.un?"un":""}" onclick="emOpen('${r.id}',\`${r.go}\`)">${avl(r.n,r.ty,r.un)}<span class="lmid"><span class="mtop"><span class="lname">${esc(r.n)}<span class="mty"> · ${r.ty} · Email</span></span><span class="mtime">${fmtS(new Date(r.last.at))}</span></span><span class="mprev">${r.un?"Replied: ":"Email: "}${esc(r.last.subj||r.last.snip||"")}</span></span></button>`).join("");
+  return `${innerWidth<=700?phHero("Messages",ur?`${ur} unread`:"Texts, calls and emails","",[[nAll,"All","mf='all';render()",mf==="all"],[ur,"Unread","mf='unread';render()",mf==="unread",ur?"r":""],[cnt("lead"),"Leads","mf='lead';render()",mf==="lead"],[S.clients.filter(c=>c.kind!=="parked").length,"Clients","mf='client';render()",mf==="client"]]):pgHead({kick:"Texts, calls and email",title:"Messages",sub:"Everything on your Brand Builders number in one place. Dave answers first and hands it to you when it needs you.",tiles:[[nAll,"All","mf='all';render()",mf==="all"],[ur,"Unread","mf='unread';render()",mf==="unread",ur?"r":""],[cnt("lead"),"Leads","mf='lead';render()",mf==="lead"],[S.clients.filter(c=>c.kind!=="parked").length,"Clients","mf='client';render()",mf==="client"],[cnt("new"),"Callers","mf='new';render()",mf==="new"]]})}
+  <div class="${innerWidth>700?"mlist2":"lwrap"}"><div class="lgroup">${emH}${keys.map(k=>{const T=S.msgs[k],m=T.items[T.items.length-1],[n,ty]=msgName(k),un=T.unread||T.handoff;
     const prev=m.type==="vm"?"🎙 Voicemail · "+esc(m.t):(m.dir==="out"?(m.by==="Dave"?"Dave: ":"You: "):"")+esc(m.t);
-    return `<button class="lrow mrow ${un?"un":""}" onclick="go('convo',{k:'${k}'})">${avl(n,ty,un)}<span class="lmid"><span class="mtop"><span class="lname">${esc(n)}<span class="mty"> · ${ty}</span></span><span class="mtime">${m.at.replace(/ \d+:\d+ [AP]M$/,"")}</span></span>${T.handoff?'<span class="mtags"><span class="pill r">Dave handed this to you · Call them</span></span>':""}<span class="mprev">${prev}</span></span></button>`}).join("")}${mf==="client"?S.clients.filter(c=>c.kind!=="parked"&&!keys.includes(c.id)).sort((a,b)=>clLast(a)-clLast(b)||a.n.localeCompare(b.n)).map(c=>`<button class="lrow mrow" onclick="go('convo',{k:'${c.id}'})">${avl(c.n,"Client")}<span class="lmid"><span class="mtop"><span class="lname">${esc(c.n)}<span class="mty"> · Client</span></span></span><span class="mprev">No texts yet</span></span><span class="mstart">Send a text</span></button>`).join(""):""}${!keys.length&&mf!=="client"?'<div class="empty">Nothing here yet.</div>':""}</div></div>
+    return `<button class="lrow mrow ${un?"un":""}" onclick="go('convo',{k:'${k}'})">${avl(n,ty,un)}<span class="lmid"><span class="mtop"><span class="lname">${esc(n)}<span class="mty"> · ${ty}</span></span><span class="mtime">${m.at.replace(/ \d+:\d+ [AP]M$/,"")}</span></span>${T.handoff?'<span class="mtags"><span class="pill r">Dave handed this to you · Call them</span></span>':""}<span class="mprev">${prev}</span></span></button>`}).join("")}${mf==="client"?S.clients.filter(c=>c.kind!=="parked"&&!keys.includes(c.id)).sort((a,b)=>clLast(a)-clLast(b)||a.n.localeCompare(b.n)).map(c=>`<button class="lrow mrow" onclick="go('convo',{k:'${c.id}'})">${avl(c.n,"Client")}<span class="lmid"><span class="mtop"><span class="lname">${esc(c.n)}<span class="mty"> · Client</span></span></span><span class="mprev">No texts yet</span></span><span class="mstart">Send a text</span></button>`).join(""):""}${!keys.length&&!ES.length&&mf!=="client"?'<div class="empty">Nothing here yet.</div>':""}</div></div>
   <div class="proto">Texts and calls on your Brand Builders number. Sample conversations.</div>`}
 let mf="all";
 function convo(p){seedMsgs();const k=p.k,T=thr(k),[n,ty]=msgName(k);T.unread=0;
