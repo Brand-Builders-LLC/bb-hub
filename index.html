@@ -1706,6 +1706,18 @@ button.pgti{cursor:pointer;transition:transform .08s,background .12s}button.pgti
 .phnone{padding:16px;color:#777;font-size:15px;text-align:center;background:#fff;border-radius:16px}
 .phot{display:flex;justify-content:space-between;padding:13px 16px;border-bottom:1px solid #eee;font-size:15.5px;color:#121212}.phot:last-child{border-bottom:0}.phot b{font-weight:700;color:#14833b;font-size:14.5px}
 }
+.thteam{margin-top:16px;padding-top:14px;border-top:1px solid #eee}.thteam>b{display:block;font-size:14px;margin-bottom:8px;color:#121212}
+.pgti b small{font-size:18px;color:#888;font-weight:700}
+.thg{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;align-items:start}
+.thc{background:#fff;border-radius:20px;padding:6px 0 8px;overflow:hidden}
+.thch{display:flex;justify-content:space-between;align-items:center;padding:12px 18px 8px}.thch b{font-size:17px;color:#121212}.thch button{border:0;background:none;color:#14833b;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.thr{display:flex;align-items:center;gap:12px;width:100%;border:0;background:#fff;padding:10px 18px;text-align:left;font:inherit;cursor:pointer;border-top:1px solid #f2f2f2;color:#121212}
+.thr:hover{background:#f7f7f7}.thr .grow{min-width:0}.thr b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.thr em{display:block;font-style:normal;font-size:13px;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thr>i{font-style:normal;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px;background:#f2f2f2;color:#555;white-space:nowrap}.thr>i.r{background:#fdeceb;color:#c8402b}.thr>i.g{background:#e9f8ef;color:#14833b}
+.thr .ldav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#121212!important;color:#fff!important;font-weight:800;font-size:13px;flex:none}
+.thck{width:20px;height:20px;border-radius:50%;border:2px solid #cfcfcf;flex:none}.thck.r{border-color:#c8402b}
+.thnone{padding:16px 18px;color:#777;font-size:14.5px;border-top:1px solid #f2f2f2}
+.thr .gsl{width:38px!important;height:38px!important;border-radius:10px;flex:none;display:grid!important;place-items:center;overflow:hidden;font-size:13px;font-weight:800;padding:0!important;line-height:1}.thr .gsl img{width:100%;height:100%;object-fit:contain;background:#fff}
 </style>
 </head>
 <body><div id="bgtopo" aria-hidden="true"></div>
@@ -2145,12 +2157,12 @@ function overview(){const all=S.work,done=all.filter(w=>w.done).length,over=all.
 function phoneHome(){const all=S.work,done=all.filter(w=>w.done).length,over=all.filter(isOver).length,newL=S.leads.filter(l=>l.step==="New").length,ob=S.clients.filter(c=>c.kind==="onboarding").length,lv=S.clients.filter(c=>c.kind!=="onboarding").length,u=unreadTotal(),t=totals(),nc=S.calls.length;
   const nx=S.calls.slice().sort((a,b)=>a.day-b.day)[0];
   const pt=(ic,n,num,s,on,red,wide)=>`<button class="phub ${wide?"w":""}" onclick="${on}"><span class="pht"><span class="pic">${svgI(ic)}</span><span class="pnum ${red?"red":""} ${String(num).replace(/<[^>]+>/g,"").length>5?"sm":""}">${num}</span></span><b>${n}</b><span class="psub ${red?"red":""}">${s}</span></button>`;
-  if(role==="owner"){if(!INV.at&&!INV.busy)setTimeout(invLoad,0);const k=ttCounts(),nxc=nx?"Next call "+fmtD(nx.day).split(",")[0]+" "+nx.time:"";
+  if(role==="owner"||["lead","dom","web"].includes(role)){const own=role==="owner",fn=own?"Alex":PEOPLE[role].n.split(" ")[0],mineA=S.work.filter(w=>w.m===NOWM&&mineW(w)),mineD=mineA.filter(w=>w.done).length;if(own&&!INV.at&&!INV.busy)setTimeout(invLoad,0);const k=ttCounts(),nxc=nx?"Next call "+fmtD(nx.day).split(",")[0]+" "+nx.time:"";
    const nxt=S.leads.filter(l=>!["Won","Lost"].includes(l.step)&&!l.call&&!l.em&&!l.welcomedAt&&!l.tx).sort((a,b)=>(a.days||0)-(b.days||0)).slice(0,3);
-   return `<div class="phtopbar"><span class="phmark">${LOGO}</span><div class="pacts">${phIcon("search","gsOpen()","Search")}${phIcon("user","meSheet()","Account")}</div></div><div class="phello"><span>${new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})}</span><h1 class="ptitle">${(h=>h<12?"Good morning":h<17?"Good afternoon":"Good evening")(new Date().getHours())}, <span class="hname">Alex</span></h1></div>
+   return `<div class="phtopbar"><span class="phmark">${LOGO}</span><div class="pacts">${phIcon("search","gsOpen()","Search")}${phIcon("user","meSheet()","Account")}</div></div><div class="phello"><span>${new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})}</span><h1 class="ptitle">${(h=>h<12?"Good morning":h<17?"Good afternoon":"Good evening")(new Date().getHours())}, <span class="hname">${esc(fn)}</span></h1></div>
    <div class="phubs">${[
     (()=>{const nr=S.leads.filter(l=>!["Won","Lost"].includes(l.step)&&!l.call&&!l.em&&!l.welcomedAt&&!l.tx).length;return pt("flag","Leads",nr,nr?`${nr} not contacted yet${u?` · ${u} unread`:""}`:(u?`${u} unread messages`:"All caught up"),"tab('leads')",nr||u,1)})(),
-    pt("doc","Invoices",INV.err?"–":INV.at?money(INV.owed):"…",INV.at&&!INV.err?(INV.late?`${INV.late} past due`:INV.n?`${INV.n} open`:"All paid"):"From QuickBooks","go('invoices')",INV.late),
+    own?pt("doc","Invoices",INV.err?"–":INV.at?money(INV.owed):"…",INV.at&&!INV.err?(INV.late?`${INV.late} past due`:INV.n?`${INV.n} open`:"All paid"):"From QuickBooks","go('invoices')",INV.late):pt("check","Your work",`${mineD}<small>/${mineA.length}</small>`,mineA.length&&mineD===mineA.length?"All done":"This month",`wTeam('${role}')`),
     pt("check","Deliverables",over,over?"Overdue":"On track","tab('work')",over),
     nxc&&pt("cal","Calls",nc,nxc,"go('calls')"),
     pt("text","Team talk",k.any,k.any?"New for you":"All caught up","tab('chat')",0,!nxc)
@@ -3301,7 +3313,7 @@ function render(){
   closeDD();setTimeout(()=>upgradeSelects(),0);
   if(cur.v==="packet")setTimeout(initSig,0);
   document.body.classList.toggle("cv",cur.v==="packet"||cur.v==="book");
-  const tabs=role==="owner"?[["home","Home"],["leads","Leads"],["clients","Clients"],["msgs","Messages"],["chat","Team"],["more","More"]]:[["home","Home"],...(can.leads()?[["leads","Leads"]]:[]),["clients","Clients"],["work","Deliverables"],...(can.leads()?[["msgs","Messages"]]:[]),["chat","Team"],["more","More"]];
+  const tabs=role==="owner"?[["home","Home"],["leads","Leads"],["clients","Clients"],["msgs","Messages"],["chat","Team"],["more","More"]]:(can.leads()?[["home","Home"],["leads","Leads"],["clients","Clients"],["msgs","Messages"],["chat","Team"],["more","More"]]:[["home","Home"],["work","Deliverables"],["clients","Clients"],["chat","Team"],["more","More"]]);
   const root=stack[0].v;
   const cv=cur.v, act=v=>root===v||cv===v;
   const ov=S.work.filter(isOver).length, nl=S.leads.filter(l=>l.step==='New').length;
@@ -3849,27 +3861,25 @@ function wAds(){const a=S.clients.filter(c=>c.ads);openSheet(`<h1>Google Ads cli
 function teamBar(){const ppl=["lead","web","dom","masuum"];return `<div class="tbar">${ppl.map(k=>{const a=S.work.filter(w=>w.m===NOWM&&(w.who===k||w.fin===k)),d=a.filter(w=>w.done).length,o=a.filter(isOver).length,pc=a.length?Math.round(d/a.length*100):0;
  return `<button class="tb" onclick="wTeam('${k}')"><span class="tbn">${esc(PEOPLE[k].n)}</span><span class="tbt"><i style="width:${pc}%"></i></span><span class="tbs">${d} of ${a.length}${o?` · <b style="color:var(--red)">${o} behind</b>`:""}</span></button>`}).join("")}</div>`}
 function teamHome(){const nm=PEOPLE[role].n.split(" ")[0],g=(h=>h<12?"Good morning":h<17?"Good afternoon":"Good evening")(new Date().getHours());
- const all=S.work.filter(w=>w.m===NOWM),mine=all.filter(mineW),md=mine.filter(w=>w.done).length,over=all.filter(isOver),newL=S.leads.filter(l=>l.step==="New"),ob=S.clients.filter(c=>c.kind==="onboarding"),wk=S.leads.filter(l=>l.at&&(Date.now()-new Date(l.at))<7*864e5).length,ads=S.clients.filter(c=>c.ads),q=wQueue(),u=unreadTotal();
- const leadT=["flag","New leads",`${newL.length} not contacted yet · ${wk} came in this week`,"tab('leads')",newL.length?"r":""];
- const behT=["check","Behind on deliverables",over.length?`${over.length} overdue across the team`:"Nobody is behind","tab('work')",over.length?"r":""];
- const obT=["text","Team talk",(k=>k.need||k.unread?`${k.need} waiting on you · ${k.unread} unread`:"Talk about any client or blog")(ttCounts()),"tab('chat')"];
- const mineT=["check","Your deliverables",`${md} of ${mine.length} done this month`,`wTeam('${role}')`];
- const T={
-  dom:{kick:"Domains, social & keeping everything on track",sub:"You see every lead, client and deliverable. Here's what needs you first.",tiles:[leadT,behT,obT,["globe","Domains, hosting & social",`${md} of ${mine.length} done this month`,`wTeam('dom')`],["text","Messages",`${u} unread`,"go('msgs')",u?"r":""],["cal","Calls booked",`${S.calls.length} discovery call${S.calls.length===1?"":"s"}`,"go('calls')"]]},
-  lead:{kick:"Google Ads & the team",sub:"You see every lead, client and deliverable. Here's what needs you first.",tiles:[["report","Google Ads clients",`${ads.length} client${ads.length===1?"":"s"} running ads`,"wAds()"],mineT,leadT,behT,obT,["text","Messages",`${u} unread`,"go('msgs')",u?"r":""]]},
-  web:{kick:"Websites & publishing",sub:`${PEOPLE.masuum.n} writes it, you put it live and check it off. Nothing counts as done until you do.`,tiles:[["globe","Ready to publish",q.length?`${q.length} waiting on you`:"All caught up","webQueue()",q.length?"r":""],["pen","Content studio","Every blog, page and citation","go('studio')"],obT,mineT,behT,leadT,["text","Team chat",S.chat.length?`Last: ${(PEOPLE[S.chat[S.chat.length-1].who]||{n:""}).n}`:"No messages yet","tab('chat')"]]}}[role];
- const head=headCard({kick:T.kick,title:`${g}, ${esc(nm)}`,sub:T.sub,acts:[["Deliverables","check","tab('work')",1],["Clients","pin","filt='all';tab('clients')"],["Team talk","text","tab('chat')"]],extra:`<div class="s" style="margin:18px 0 6px;font-weight:650;color:var(--ink)">Team this month</div>${teamBar()}`,tiles:T.tiles});
- const t=(ic,n,sub,on,cnt,red,ex)=>hub(ic,n,sub,on,cnt,red,ex);
- const nextCall=S.calls.slice().sort((a,b)=>a.day-b.day)[0];
- const hubs=[t("leads","Leads","Every lead that's come in","tab('leads')",newL.length,0,`Newest: <b>${esc(newL[0]?newL[0].n:"none")}</b>`),
-  t("work","Monthly deliverables",`${all.filter(w=>w.done).length} of ${all.length} done for ${MONTH.split(" ")[0]}`,"tab('work')",null,over.length,bizPickets(all)),
-  t("clients","Clients","Live and sponsored","filt='all';tab('clients')",S.clients.filter(c=>c.kind==="live"||c.kind==="sponsored").length,0,""),
-  t("onb","Onboarding","New clients getting set up","filt='onboarding';tab('clients')",ob.length,0,ob[0]?`<b>${esc(ob[0].n)}</b>`:""),
-  t("cal","Calls","Discovery calls booked","go('calls')",S.calls.length,0,nextCall?`Next: <b>${fmtD(nextCall.day).split(",")[0]} ${nextCall.time}</b>`:""),
-  t("msg","Messages","Texts, calls and voicemails","go('msgs')",null,0,`<b>${u}</b> unread`),
-  t("report","Insight","What to do for every client, and how they're doing","stack=[{v:'reports'}];render()",null,0,"Updated by Dave daily"),
-  t("blog","Content studio","Blogs, city pages, citations and posts","go('studio')",null,0,""),t("chat","Team talk","Conversations on clients, blogs and deliverables","tab('chat')",null,0,"")].join("");
- return head+`<h2>Everything</h2><div class="hubs wide">${hubs}</div>`}
+ const all=S.work.filter(w=>w.m===NOWM),mine=all.filter(mineW),md=mine.filter(w=>w.done).length,over=all.filter(isOver),u=unreadTotal()+emUnread(),k=ttCounts(),q=role==="web"?wQueue():[];
+ const nr=S.leads.filter(l=>!["Won","Lost"].includes(l.step)&&!l.call&&!l.em&&!l.welcomedAt&&!l.tx);
+ const kick={dom:"Domains, social & keeping everyone on track",lead:"Google Ads & the team",web:"Websites & publishing"}[role];
+ const tiles=[
+  role==="web"?[q.length,"Ready to publish","webQueue()",0,q.length?"r":"g"]:[nr.length,"Leads not reached","tab('leads')",0,nr.length?"r":"g"],
+  [over.length,"Overdue deliverables","tab('work')",0,over.length?"r":"g"],
+  [`${md}<small>/${mine.length}</small>`,"Your work this month",`wTeam('${role}')`,0,mine.length&&md===mine.length?"g":""],
+  [k.need,"Waiting on you","TT.f='me';tab('chat')",0,k.need?"r":""],
+  [u,"Unread messages","go('msgs')",0,u?"r":""],
+  [S.calls.length,"Calls booked","go('calls')"]];
+ const hero=pgHead({kick,title:`${g}, ${esc(nm)}`,acts:[["Team talk","text","tab('chat')",1],["Deliverables","check","tab('work')"],["Clients","users","filt='all';tab('clients')"]],tiles,extra:`<div class="thteam"><b>Team this month</b>${teamBar()}</div>`});
+ clEnsureH();
+ const cl=S.clients.filter(c=>c.kind==="live").map(c=>({c,o:S.work.filter(w=>w.cid===c.id&&isOver(w)).length,w:S.work.filter(w=>w.cid===c.id&&w.m===NOWM),h:HOF(c.id)})).sort((a,b)=>((b.h&&b.h.status==="red")-(a.h&&a.h.status==="red"))||b.o-a.o||a.c.n.localeCompare(b.c.n)).slice(0,7);
+ const cRows=cl.map(x=>{const d=x.w.filter(w=>w.done).length,st=x.h&&x.h.status==="red"?["Needs help","r"]:x.o?[`${x.o} late`,"r"]:d===x.w.length&&x.w.length?["All done","g"]:["On track","g"];return `<button class="thr" onclick="go('client',{id:'${x.c.id}'})">${clLogo(x.c,"gsl")}<span class="grow"><b>${esc(x.c.n)}</b><em>${d} of ${x.w.length} done this month</em></span><i class="${st[1]}">${st[0]}</i></button>`}).join("")||`<div class="thnone">No live clients yet.</div>`;
+ const lRows=nr.sort((a,b)=>(a.days||0)-(b.days||0)).slice(0,6).map(l=>`<button class="thr" onclick="go('lead',{id:'${l.id}'})"><span class="ldav">${esc(ini(l.n))}</span><span class="grow"><b>${esc(l.n)}</b><em>${esc([l.biz,[l.city,l.state].filter(Boolean).join(", ")].filter(Boolean).join(" · ")||"No details")}</em></span><i>${l.days!=null?(Math.floor(l.days)<1?"Today":Math.floor(l.days)+"d"):""}</i></button>`).join("")||`<div class="thnone">Everyone's been reached. Nice.</div>`;
+ const myOpen=mine.filter(w=>!w.done).sort((a,b)=>a.due-b.due).slice(0,7);
+ const wRows=myOpen.map(w=>`<button class="thr" onclick="wTeam('${role}')"><span class="thck ${isOver(w)?"r":""}"></span><span class="grow"><b>${esc(w.t)}</b><em>${esc((C(w.cid)||{}).n||"")}</em></span><i class="${isOver(w)?"r":""}">${isOver(w)?"Overdue":"Due "+fmtS(w.due)}</i></button>`).join("")||`<div class="thnone">Your list is done for ${MN[NOWM%12]}.</div>`;
+ const card=(t,more,body)=>`<div class="thc"><div class="thch"><b>${t}</b>${more}</div>${body}</div>`;
+ return hero+`<div class="thg">${card("Clients that need attention",`<button onclick="filt='all';tab('clients')">All clients</button>`,cRows)}${can.leads()?card("Reach these next",`<button onclick="LD.pf='todo';tab('leads')">All leads</button>`,lRows):""}${card("Your list this month",`<button onclick="wTeam('${role}')">See all</button>`,wRows)}</div>`}
 
 async function tmCall(body){const {data:{session}}=await sb.auth.getSession();const r=await fetch(SB_URL+"/functions/v1/team",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify(body)});return r.json()}
 async function tmFill(){const el=document.getElementById("teamList");if(!el||el.dataset.done)return;el.dataset.done=1;try{const j=await tmCall({action:"list"});(j.people||[]).concat([]).forEach(()=>{});
