@@ -1640,7 +1640,7 @@ button.pgti{cursor:pointer;transition:transform .08s,background .12s}button.pgti
 .ttempty.big{display:grid;place-items:center;height:100%;font-size:15px;color:#666}
 }
 /* Team talk: modern chat bubbles */
-@media(min-width:861px){
+@media(min-width:0px){
 .ttr .ttmsgs{padding:10px 22px 14px!important}
 .ttr .ttmsg{display:flex;gap:10px;margin:10px 0 0;align-items:flex-end}
 .ttr .ttmsg.cont{margin-top:3px}
@@ -1740,6 +1740,25 @@ button.pgti{cursor:pointer;transition:transform .08s,background .12s}button.pgti
 .pqg{display:flex;flex-wrap:wrap;gap:8px}
 .pqt{border:1.5px solid #e1e1e1;background:#fff;border-radius:12px;padding:10px 14px;font:inherit;font-size:14.5px;font-weight:700;color:#121212;cursor:pointer}.pqt:hover{border-color:#1DB954}.pqt.on{background:#121212;color:#fff;border-color:#121212;box-shadow:inset 0 -3px 0 #1DB954}
 .pqn{width:100%;box-sizing:border-box;border:1.5px solid #e1e1e1;border-radius:12px;padding:11px 12px;font:inherit;font-size:15px}.pqn:focus{outline:none;border-color:#1DB954}
+@media(max-width:860px){
+.ttfull{position:fixed;left:0;right:0;top:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:30;background:#f5f6f5;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.ttfull .ttr{flex:1;display:flex;flex-direction:column;border:0!important;border-radius:0!important;background:#f5f6f5!important;min-height:0}
+.ttfull .ttconv{display:flex;flex-direction:column;height:100%;min-height:0}
+.ttfull .tthd{background:#fff;padding:10px 14px!important;border-bottom:1px solid #eee}
+.ttfull .ttmsgs{flex:1;overflow:auto;max-height:none!important;padding:8px 14px 12px!important;background:#f5f6f5!important}
+.ttfull .ttcomp{position:static!important;border-top:1px solid #e8e8e8}
+.ttfull .tttx{max-width:82%!important}
+}
+@media(max-width:860px){
+.ttfull .ttcomp{display:grid!important;grid-template-columns:1fr auto;gap:8px;align-items:end;padding:8px 12px calc(8px + env(safe-area-inset-bottom))!important;background:#fff}
+.ttfull .ttcomp .ttpop{grid-column:1/-1}
+.ttfull .ttcomp textarea{grid-column:1;grid-row:2;min-height:44px}
+.ttfull .ttbar{display:contents!important}.ttfull .tttags,.ttfull .tthint{display:none!important}
+.ttfull .ttsend{grid-column:2;grid-row:2;height:44px;border-radius:22px!important;background:#1DB954!important;color:#121212!important}
+.ttfull .tthd{display:flex;align-items:center;gap:10px}.ttfull .tthd h2{font-size:18px!important;margin:0!important}.ttfull .tthd .btn{order:-1;border-radius:50%;width:38px;height:38px;padding:0;font-size:0}.ttfull .tthd .btn::before{content:"‹";font-size:24px;line-height:36px}
+.ttfull .ttctl{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;padding:6px 12px!important;background:#fff;border-bottom:1px solid #eee;overflow-x:auto}
+.ttfull .ttctl>*{flex:none}.ttfull .ttctl input[type=date]{max-width:140px}
+}
 </style>
 </head>
 <body><div id="bgtopo" aria-hidden="true"></div>
@@ -2875,13 +2894,17 @@ function ttSub(){if(ttCh)return;ttCh=sb.channel("talk")
  .on("postgres_changes",{event:"INSERT",schema:"public",table:"team_msgs"},p=>ttGot(p.new))
  .on("postgres_changes",{event:"*",schema:"public",table:"team_threads"},p=>{if(p.eventType==="DELETE"){delete TT.th[p.old.id]}else TT.th[p.new.id]=p.new;ttPaint();ttBadge()})
  .subscribe()}
-function ttGot(m){const a=TT.msgs[m.thread];if(a&&!a.some(x=>x.id===m.id))a.push(m);
+function ttGot(m){let a=TT.msgs[m.thread];if(!a&&m.thread===TT.sel){a=TT.msgs[m.thread]=[]}if(a&&!a.some(x=>x.id===m.id)){a.push(m);a.sort((x,y)=>x.created_at<y.created_at?-1:1)}
  const t=TT.th[m.thread];if(t){t.last_at=m.created_at;t.last_by=m.author;t.last_text=(m.body||"").slice(0,180)}
  if(m.author!==ttMe()){const mine=(m.mentions||[]).includes(ttMe())||(m.mentions||[]).includes("team");
   const open=TT.sel===m.thread&&stack[stack.length-1].v==="chat"||document.querySelector(`[data-ttm="${CSS.escape(m.thread)}"]`);
   if(open)ttRead(m.thread);else if(mine||(t&&t.assignee===ttMe()))toast(`${TTN[m.author]||"Team"}: ${(m.body||"").slice(0,70)}`)}
  ttPaint();ttBadge();setBadge()}
-async function ttMsgs(id){if(TT.msgs[id]||!TT.loaded)return;TT.msgs[id]=null;const {data}=await sb.from("team_msgs").select("*").eq("thread",id).order("created_at").limit(500);TT.msgs[id]=data||[];ttPaint()}
+const TTL={};async function ttMsgs(id,force){if(!TT.loaded||TTL[id])return;if(TT.msgs[id]&&!force&&Date.now()-(TT.msgs[id]._at||0)<4000)return;TTL[id]=1;
+ try{const {data,error}=await sb.from("team_msgs").select("*").eq("thread",id).order("created_at").limit(500);if(error)throw error;
+  const have=TT.msgs[id]||[],byId={};[...(data||[]),...have].forEach(m=>{if(m&&m.id)byId[m.id]=m});const L=Object.values(byId).sort((a,b)=>a.created_at<b.created_at?-1:1);L._at=Date.now();TT.msgs[id]=L}catch(e){}
+ TTL[id]=0;ttPaint()}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&TT.loaded){try{ttLoad()}catch(e){}if(TT.sel)ttMsgs(TT.sel,1)}});
 async function ttRead(id){const now=new Date().toISOString();TT.reads[id]=now;ttBadge();try{await sb.from("team_reads").upsert({person:ttMe(),thread:id,read_at:now})}catch(e){}}
 function ttBody(s){let h=esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
  h=h.replace(/@(Alex|Jeremy|Cody|Meredith|Masum|team)\b/gi,(m,n)=>`<b class="ttmn${TTN[ttMe()].toLowerCase()===n.toLowerCase()||n.toLowerCase()==="team"?" ttme":""}">@${n}</b>`);return h.replace(/\n/g,"<br>")}
@@ -2912,7 +2935,7 @@ function ttPop(o){document.querySelectorAll(".ttpop").forEach(x=>{x.classList.re
 function ttPick(id,k){const el=document.getElementById("tti-"+id);const i=el.selectionStart,pre=el.value.slice(0,i).replace(/@(\w*)$/,"@"+(k==="team"?"team":TTN[k])+" ");el.value=pre+el.value.slice(i);el.focus();el.selectionStart=el.selectionEnd=pre.length;ttPop(null)}
 function ttTag(id,k){const el=document.getElementById("tti-"+id);if(!el)return;const t="@"+TTN[k]+" ";if(!el.value.includes(t))el.value=(el.value&&!/\s$/.test(el.value)?el.value+" ":el.value)+t;el.focus()}
 // --- one conversation (used full-size on the Team talk page and compact inside any item) ---
-function ttMsgsHtml(id){const a=TT.msgs[id];if(a===undefined){ttMsgs(id);return `<div class="ttempty">Loading…</div>`}if(a===null)return `<div class="ttempty">Loading…</div>`;
+function ttMsgsHtml(id){const a=TT.msgs[id];if(a!==undefined&&!TTL[id]&&Date.now()-((a||{})._at||0)>15000)setTimeout(()=>ttMsgs(id,1),0);if(a===undefined){ttMsgs(id);return `<div class="ttempty">Loading…</div>`}if(a===null)return `<div class="ttempty">Loading…</div>`;
  if(!a.length)return `<div class="ttempty">Nothing here yet. Ask a question, tag someone with @, and set who it's waiting on.</div>`;
  let out="",lastDay="",prev=null;
  a.forEach(m=>{const d=ttDay(m.created_at);if(d!==lastDay){out+=`<div class="ttday"><span>${d}</span></div>`;lastDay=d;prev=null}
@@ -2925,7 +2948,7 @@ function ttHeadCtl(id,compact){const t=TT.th[id]||{status:"open"},open=t.status!
  const due=`<label class="ttsel"><span>Due</span><input type="date" value="${t.due||""}" onchange="ttDue('${id}',this.value)"></label>`;
  const done=TT.th[id]?`<button class="ttdone ${open?"":"on"}" onclick="ttDone('${id}',${open?1:0})">${open?"Mark done":"✓ Done · reopen"}</button>`:"";
  return `<div class="ttctl">${wait}${compact?"":due}${done}</div>`}
-function ttComposer(id){return `<div class="ttcomp"><div class="ttpop" id="ttp-${id}"></div><textarea id="tti-${id}" rows="1" placeholder="Write a message… type @ to tag someone" oninput="ttIn(this,'${id}')" onkeydown="ttKey(event,'${id}')" onfocus="ttRead('${id}')"></textarea>
+function ttComposer(id){return `<div class="ttcomp"><div class="ttpop" id="ttp-${id}"></div><textarea id="tti-${id}" rows="1" placeholder="${TT.mob?"Message":"Write a message… type @ to tag someone"}" oninput="ttIn(this,'${id}')" onkeydown="ttKey(event,'${id}')" onfocus="ttRead('${id}')"></textarea>
  <div class="ttbar"><div class="tttags">${TTP.filter(p=>p!==ttMe()).map(p=>`<button onclick="ttTag('${id}','${p}')">@${TTN[p]}</button>`).join("")}</div><button class="ttsend" onclick="ttSend('${id}')">Send</button></div><div class="tthint">Enter to send · Shift+Enter for a new line · tagging someone emails and pings them</div></div>`}
 function ttConv(id,compact){const t=TT.th[id],ctx=t?{title:t.title,label:(t.cid&&C(t.cid)?C(t.cid).n:"")}:ttCtx(id);
  if(TT.loaded&&TT.msgs[id]!==undefined)setTimeout(()=>ttRead(id),0);
@@ -2954,6 +2977,7 @@ function chat(){if(!TT.loaded)ttLoad();TT.mob=innerWidth<860;const k=ttCounts();
   <div class="ttlist" id="ttlist">${TT.loaded?ttList():`<div class="ttempty">Loading…</div>`}</div></div>`;
  const sel=TT.sel||(TT.mob?null:"general");
  const right=`<div class="ttr" id="ttr">${sel&&TT.loaded?ttConv(sel):`<div class="ttempty big">Pick a conversation on the left, or start a new topic.</div>`}</div>`;
+ if(TT.mob&&sel&&TT.loaded)return `<div class="ttfull">${right}</div>`;
  if(TT.mob){const A=Object.values(TT.th),cnt=f=>A.filter(t=>f==="me"?(t.status==="open"&&t.assignee===ttMe())||(ttInvolved(t)&&ttUnread(t)):f==="unread"?ttInvolved(t)&&ttUnread(t):f==="open"?t.status==="open"&&(t.assignee||t.ref_kind==="topic"):f==="done"?t.status==="done":true).length;
  return phHero("Team talk",k.need?`${k.need} waiting on you`:"Talk about any client or blog",phIcon("search","phQ()","Search")+phIcon("plus","ttNew()","New topic",1),[["me","For me"],["unread","Unread"],["open","Open"],["all","All"],["done","Done"]].map(([f,l])=>[cnt(f),l,`TT.f='${f}';ttPage()`,TT.f===f,f==="me"&&cnt(f)?"g":""]))
  +`<div class="ttwrap ${sel?"showr":"showl"}">${left.replace('<div class="ttfind">',PHQ||TT.q?'<div class="ttfind">':'<div class="ttfind" style="display:none">')}${right}</div>`}
