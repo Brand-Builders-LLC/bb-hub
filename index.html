@@ -3453,7 +3453,7 @@ const VAPID="BDBTpMZd05d9R1DNuXa9ruv3VY_xZ0vb-KzHwFNwRKzRx0DFkMrkr7bAoPmbiWliVld
 const NTYPES=[["lead","New leads","Someone fills out a form or a Facebook ad"],["booking","Booked calls","A lead picks a time on your calendar"],["reply","Email replies","A lead writes back to an email"],["text","Text messages","A lead texts the business number (once texting is live)"],["client","New clients","Someone signs up and starts onboarding"]];
 let swReg=null;
 if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").then(r=>{swReg=r}).catch(()=>{});navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.bbOpen&&typeof loaded!=="undefined"&&loaded)loadAll().then(()=>render())})}
-function emUnread(){try{return Object.values(S.email||{}).reduce((a,e)=>a+(e&&e.unread?e.unread:0),0)}catch(e){return 0}}
+function emUnread(){try{return emRows().filter(r=>r.un).length}catch(e){return 0}}
 function setBadge(){try{if(!navigator.setAppBadge)return;const fresh=role==="owner"?(S.leads||[]).filter(l=>!["Won","Lost"].includes(l.step)&&!l.call&&!l.em&&!l.welcomedAt&&!l.tx&&l.at&&Date.now()-new Date(l.at)<864e5).length:0,tt=(()=>{try{return ttCounts().any}catch(e){return 0}})();const n=fresh+unreadTotal()+emUnread()+tt;n>0?navigator.setAppBadge(n):navigator.clearAppBadge()}catch(e){}}
 const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const isStandalone=()=>window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
