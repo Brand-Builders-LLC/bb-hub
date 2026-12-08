@@ -1735,6 +1735,11 @@ button.pgti{cursor:pointer;transition:transform .08s,background .12s}button.pgti
 .phsum2{display:flex;gap:10px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #eee;flex-wrap:wrap}.phsum2>div{background:#f4f4f4;border-radius:14px;padding:10px 14px;min-width:120px}.phsum2 b{display:block;font-size:20px;font-weight:800;color:#121212}.phsum2 span{font-size:12.5px;color:#666;font-weight:600}.phsum2>div.g{background:#e9f8ef}.phsum2>div.g b{color:#14833b}
 .phg.phdz{outline:3px dashed #1DB954;outline-offset:6px;border-radius:14px;background:#eefaf2}
 @media(max-width:700px){.phs2{min-width:calc(50% - 5px);flex:1}.phact{margin-left:0;width:100%}.phact .lxbtn.p{flex:1;justify-content:center}}
+.pqprev{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.pqprev img,.pqprev i,.pqprev b{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#eee;display:grid;place-items:center;font-style:normal;color:#555}
+.pqh{font-size:13px;font-weight:800;color:#121212;margin:14px 0 8px}.pqh span{font-weight:500;color:#888}
+.pqg{display:flex;flex-wrap:wrap;gap:8px}
+.pqt{border:1.5px solid #e1e1e1;background:#fff;border-radius:12px;padding:10px 14px;font:inherit;font-size:14.5px;font-weight:700;color:#121212;cursor:pointer}.pqt:hover{border-color:#1DB954}.pqt.on{background:#121212;color:#fff;border-color:#121212;box-shadow:inset 0 -3px 0 #1DB954}
+.pqn{width:100%;box-sizing:border-box;border:1.5px solid #e1e1e1;border-radius:12px;padding:11px 12px;font:inherit;font-size:15px}.pqn:focus{outline:none;border-color:#1DB954}
 </style>
 </head>
 <body><div id="bgtopo" aria-hidden="true"></div>
@@ -4186,11 +4191,24 @@ async function phLoad(cid,force){const o=PL.c[cid];if(o&&(o.loading||(o.files&&!
  try{const j=await phcall({action:"list",cid});PL.c[cid]={files:j.files||[],used:j.used||{},folder:j.folder||"",at:Date.now()}}catch(e){PL.c[cid]={err:String(e.message||e)}}phDraw(cid)}
 function phDraw(cid){const el=document.getElementById("phg-"+cid);if(el)el.innerHTML=phInner(cid)}
 function phPick(cid){const el=document.getElementById("phin-"+cid);if(el)el.click()}
-async function phUp(cid,files){files=[...(files||[])].filter(f=>/^(image|video)\//.test(f.type)||/\.(heic|heif|jpe?g|png|webp|mov|mp4)$/i.test(f.name));if(!files.length)return toast("Pick photos or videos");
- const c=C(cid)||{};try{if(!(c.pq&&c.pq.code)){const j=await phcall({action:"link",cid});const l=j.results&&j.results[0]&&j.results[0].link;if(!l)throw new Error("Couldn't set up uploads for this client");c.pq=c.pq||{};c.pq.code=l.split("c=")[1]}}catch(e){return toast(e.message)}
- PL.up=PL.up||{};let ok=0,bad=0;for(let i=0;i<files.length;i++){PL.up[cid]=`${i+1} of ${files.length}`;phDraw(cid);const fd=new FormData();fd.append("c",c.pq.code);fd.append("type","Finished jobs");fd.append("file",files[i]);
-  try{const r=await fetch(SB_URL+"/functions/v1/photos",{method:"POST",body:fd});const o=await r.json().catch(()=>({}));if(!r.ok||o.error)throw new Error(o.error||"Upload failed");ok++}catch(e){bad++}}
- delete PL.up[cid];toast(`${ok} uploaded${bad?` · ${bad} didn't go through`:""}`);phLoad(cid,1)}
+function phUp(cid,files){files=[...(files||[])].filter(f=>/^(image|video)\//.test(f.type)||/\.(heic|heif|jpe?g|png|webp|mov|mp4)$/i.test(f.name));if(!files.length)return toast("Pick photos or videos");
+ PL.q={cid,files,type:PL.qt||"Finished jobs",m:"",sc:"",note:""};phQ()}
+function phQ(){const q=PL.q;if(!q)return;const c=C(q.cid)||{};const n=q.files.length;
+ const prev=q.files.slice(0,8).map(f=>/^image/.test(f.type)?`<img src="${URL.createObjectURL(f)}" alt="">`:`<i>▶</i>`).join("");
+ const tile=(on,set,lbl)=>`<button class="pqt ${on?"on":""}" onclick="${set};phQ()">${lbl}</button>`;
+ openSheet(`<h2 style="margin:4px 0 4px">Upload ${n} ${n===1?"photo":"photos"}</h2><div class="s" style="margin-bottom:12px">to ${esc(c.n||"this client")}</div>
+ <div class="pqprev">${prev}${n>8?`<b>+${n-8}</b>`:""}</div>
+ <div class="pqh">Folder</div><div class="pqg">${PHT.map(t=>tile(q.type===t,`PL.q.type='${t}'`,t)).join("")}</div>
+ <div class="pqh">Fence type</div><div class="pqg">${tile(!q.m,"PL.q.m=''","Let AI decide")}${PHM.map(([k,l])=>tile(q.m===k,`PL.q.m='${k}'`,l)).join("")}</div>
+ <div class="pqh">Shows</div><div class="pqg">${tile(!q.sc,"PL.q.sc=''","Let AI decide")}${PHS.map(([k,l])=>tile(q.sc===k,`PL.q.sc='${k}'`,l)).join("")}</div>
+ <div class="pqh">Note <span>(optional)</span></div><input class="pqn" placeholder="e.g. 6' cedar privacy, Hoover job" value="${esc(q.note)}" oninput="PL.q.note=this.value">
+ <div class="row" style="gap:8px;margin-top:16px"><button class="lxbtn p" onclick="phGo()">${svgI("plus")}Upload ${n} ${n===1?"photo":"photos"}</button><button class="lxbtn" onclick="PL.q=null;closeSheet()">Cancel</button></div>`)}
+async function phGo(){const q=PL.q;if(!q)return;PL.q=null;PL.qt=q.type;closeSheet();const cid=q.cid,files=q.files,c=C(cid)||{};
+ try{if(!(c.pq&&c.pq.code)){const j=await phcall({action:"link",cid});const l=j.results&&j.results[0]&&j.results[0].link;if(!l)throw new Error("Couldn't set up uploads for this client");c.pq=c.pq||{};c.pq.code=l.split("c=")[1]}}catch(e){return toast(e.message)}
+ PL.up=PL.up||{};let ok=0,bad=0;const ids=[];for(let i=0;i<files.length;i++){PL.up[cid]=`${i+1} of ${files.length}`;phDraw(cid);const fd=new FormData();fd.append("c",c.pq.code);fd.append("type",q.type);if(q.note)fd.append("note",q.note);fd.append("file",files[i]);
+  try{const r=await fetch(SB_URL+"/functions/v1/photos",{method:"POST",body:fd});const o=await r.json().catch(()=>({}));if(!r.ok||o.error)throw new Error(o.error||"Upload failed");ok++;if(o.id)ids.push(o.id)}catch(e){bad++}}
+ if(ids.length&&(q.m||q.sc)){try{const {data:r}=await sb.from("records").select("data").eq("kind","client").eq("id",cid).single();const d=r.data;d.photoTags=d.photoTags||{};ids.forEach(id=>d.photoTags[id]={m:q.m||"other",s:q.sc||"finished",d:q.note||"",manual:1});await sb.from("records").update({data:d}).eq("kind","client").eq("id",cid)}catch(e){}}
+ delete PL.up[cid];toast(`${ok} uploaded to ${q.type}${bad?` · ${bad} didn't go through`:""}`);phLoad(cid,1)}
 function phDropOn(el,cid){if(el.dataset.dz)return;el.dataset.dz=1;el.addEventListener("dragover",e=>{e.preventDefault();el.classList.add("phdz")});el.addEventListener("dragleave",e=>{if(!el.contains(e.relatedTarget))el.classList.remove("phdz")});el.addEventListener("drop",e=>{e.preventDefault();el.classList.remove("phdz");if(role==="owner")phUp(cid,e.dataTransfer.files)})}
 function phGal(cid){setTimeout(()=>{phLoad(cid);const g=document.getElementById("phg-"+cid);if(g)phDropOn(g,cid)},0);return `<div class="phg" id="phg-${cid}">${phInner(cid)}</div>`}
 function phInner(cid){const o=PL.c[cid]||{loading:1},c=C(cid)||{};
