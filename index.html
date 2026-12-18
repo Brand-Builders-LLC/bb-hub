@@ -2201,10 +2201,10 @@ function phoneHome(){const all=S.work,done=all.filter(w=>w.done).length,over=all
   const nx=S.calls.slice().sort((a,b)=>a.day-b.day)[0];
   const pt=(ic,n,num,s,on,red,wide)=>`<button class="phub ${wide?"w":""}" onclick="${on}"><span class="pht"><span class="pic">${svgI(ic)}</span><span class="pnum ${red?"red":""} ${String(num).replace(/<[^>]+>/g,"").length>5?"sm":""}">${num}</span></span><b>${n}</b><span class="psub ${red?"red":""}">${s}</span></button>`;
   if(role==="owner"||["lead","dom","web"].includes(role)){const own=role==="owner",fn=own?"Alex":PEOPLE[role].n.split(" ")[0],mineA=S.work.filter(w=>w.m===NOWM&&mineW(w)),mineD=mineA.filter(w=>w.done).length;if(own&&!INV.at&&!INV.busy)setTimeout(invLoad,0);const k=ttCounts(),nxc=nx?"Next call "+fmtD(nx.day).split(",")[0]+" "+nx.time:"";
-   const nxt=S.leads.filter(l=>!["Won","Lost"].includes(l.step)&&!l.call&&!l.em&&!l.welcomedAt&&!l.tx).sort((a,b)=>(a.days||0)-(b.days||0)).slice(0,3);
+   const nxt=S.leads.filter(l=>!["Won","Lost"].includes(l.step)&&!l.call&&!l.em&&!l.welcomedAt&&!l.tx&&!txOf(l).tx).sort((a,b)=>(a.days||0)-(b.days||0)).slice(0,3);
    return `<div class="phtopbar"><span class="phmark">${LOGO}</span><div class="pacts">${phIcon("search","gsOpen()","Search")}${phIcon("user","meSheet()","Account")}</div></div><div class="phello"><span>${new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})}</span><h1 class="ptitle">${(h=>h<12?"Good morning":h<17?"Good afternoon":"Good evening")(new Date().getHours())}, <span class="hname">${esc(fn)}</span></h1></div>
    <div class="phubs">${[
-    (()=>{const nr=S.leads.filter(l=>!["Won","Lost"].includes(l.step)&&!l.call&&!l.em&&!l.welcomedAt&&!l.tx).length;return pt("flag","Leads",nr,nr?`${nr} not contacted yet${u?` · ${u} unread`:""}`:(u?`${u} unread messages`:"All caught up"),"tab('leads')",nr||u,1)})(),
+    (()=>{const nr=S.leads.filter(l=>!["Won","Lost"].includes(l.step)&&!l.call&&!l.em&&!l.welcomedAt&&!l.tx&&!txOf(l).tx).length;return pt("flag","Leads",nr,nr?`${nr} not contacted yet${u?` · ${u} unread`:""}`:(u?`${u} unread messages`:"All caught up"),"tab('leads')",nr||u,1)})(),
     own?pt("doc","Invoices",INV.err?"–":INV.at?money(INV.owed):"…",INV.at&&!INV.err?(INV.late?`${INV.late} past due`:INV.n?`${INV.n} open`:"All paid"):"From QuickBooks","go('invoices')",INV.late):pt("check","Your work",`${mineD}<small>/${mineA.length}</small>`,mineA.length&&mineD===mineA.length?"All done":"This month",`wTeam('${role}')`),
     pt("check","Deliverables",over,over?"Overdue":"On track","tab('work')",over),
     nxc&&pt("cal","Calls",nc,nxc,"go('calls')"),
@@ -2243,7 +2243,7 @@ function home(){if(role==="masuum"&&!ISPH())return masumHome();if(role==="masuum
   if(!AD.at)setTimeout(adLoad,0);
   const g=(h=>h<12?"Good morning":h<17?"Good afternoon":"Good evening")(new Date().getHours());
   const paying=S.clients.filter(c=>c.kind==="live"&&(S.costs[c.id]||{}).fee>0),rev=paying.reduce((a,c)=>a+(+S.costs[c.id].fee||0),0),prof=paying.reduce((a,c)=>a+(+S.costs[c.id].fee||0)-(+S.costs[c.id].wl||0),0);
-  const notR=S.leads.filter(l=>!["Won","Lost"].includes(l.step)&&!l.call&&!l.em&&!l.welcomedAt&&!l.tx).length,wk=S.leads.filter(l=>l.at&&(Date.now()-new Date(l.at))<7*864e5).length;
+  const notR=S.leads.filter(l=>!["Won","Lost"].includes(l.step)&&!l.call&&!l.em&&!l.welcomedAt&&!l.tx&&!txOf(l).tx).length,wk=S.leads.filter(l=>l.at&&(Date.now()-new Date(l.at))<7*864e5).length;
   const top=(AD.b&&(AD.b.this_month||[])[0])||(AD.c&&(AD.c.team_focus||[])[0])||"";
   if(!HQ.at&&!HQ.busy)setTimeout(hqLoad,0);
   const qm=HQ.m!=null?MN[HQ.m]:"Last month",qv=v=>HQ.err?"–":HQ.at?mny(v):"…";
@@ -2314,7 +2314,7 @@ function leads(){
   const q=LD.q.trim().toLowerCase(),srcs=[...new Set(L.map(l=>(l.src&&l.src[0])||"Not tagged"))];
   const fit=l=>(!q||[l.n,l.biz,l.phone,l.email,l.city].join(" ").toLowerCase().includes(q))&&(!LD.src||((l.src&&l.src[0])||"Not tagged")===LD.src);
   const open=L.filter(l=>!["Won","Lost"].includes(l.step)),needCall=open.filter(l=>l.step==="New"&&!l.call),booked=L.filter(l=>l.call&&!["Won","Lost"].includes(l.step)),wk=L.filter(l=>l.days<7),won=L.filter(l=>l.step==="Won");
-  const notR=open.filter(l=>!l.call&&!l.em&&!l.welcomedAt&&!l.tx),emd=open.filter(l=>l.em||l.welcomedAt);
+  const notR=open.filter(l=>!l.call&&!l.em&&!l.welcomedAt&&!l.tx&&!txOf(l).tx),emd=open.filter(l=>l.em||l.welcomedAt);
   const bySrc={};L.filter(l=>l.days<30).forEach(l=>{const k=(l.src&&l.src[0])||"Not tagged";bySrc[k]=(bySrc[k]||0)+1});const SB=Object.entries(bySrc).sort((a,b)=>b[1]-a[1]),smx=Math.max(1,...SB.map(x=>x[1]));
   const srcName=k=>k==="Not tagged"?"Source not set":k;
   const top=`<div class="cltop ldtop"><div class="cltoph"><!--BACK--><h1>Leads</h1><div class="hsp"></div></div>
@@ -2330,7 +2330,7 @@ function phQ(){PHQ=!PHQ;render();if(PHQ)setTimeout(()=>{const e=document.querySe
 const phIcon=(ic,on,lbl,dark)=>`<button class="pib ${dark?"dk":""}" onclick="${on}" aria-label="${lbl}">${svgI(ic)}</button>`;
 function phHero(title,kick,acts,tiles){return `<div class="phero"><div class="phtop2"><div><span class="pk">${kick}</span><h1>${title}</h1></div><div class="pacts">${acts}</div></div>
  <div class="phst ${tiles.length>4?"scroll":""}">${tiles.map(([n,l,on,sel,tone])=>`<button class="${sel?"on":""} ${tone||""}" onclick="${on}"><b>${n}</b><span>${l}</span></button>`).join("")}</div></div>`}
-function phLeadSets(L){const open=L.filter(l=>!["Won","Lost"].includes(l.step)),notR=open.filter(l=>!l.call&&!l.em&&!l.welcomedAt&&!l.tx);
+function phLeadSets(L){const open=L.filter(l=>!["Won","Lost"].includes(l.step)),notR=open.filter(l=>!l.call&&!l.em&&!l.welcomedAt&&!l.tx&&!txOf(l).tx);
  return [["todo","To reach",notR],["work","Active",open.filter(l=>!notR.includes(l))],["calls","Calls",open.filter(l=>l.call)],["all","All",L]]}
 function phLeadRows(L,raw){const T=phLeadSets(L),f=LD.pf||"todo",A=(raw?L:(T.find(t=>t[0]===f)||T[0])[2]).slice().sort((a,b)=>(a.days||0)-(b.days||0));
  if(!A.length)return `<div class="pempty">${f==="todo"?"Everyone's been reached. Nice.":"Nothing here."}</div>`;
@@ -3378,7 +3378,7 @@ function render(){
   const ov=S.work.filter(isOver).length, nl=S.leads.filter(l=>l.step==='New').length;
   const items=[['home','Home','home'],can.leads()&&['leads','Leads','leads',nl],can.leads()&&['calls','Calls','cal',S.calls.length],['clients','Clients','clients'],['work','Monthly deliverables','work',ov,1],can.leads()&&['msgs','Messages','msg',unreadTotal(),1],['chat','Team talk','chat',ttCounts().any,1],['reports','Reports','report'],can.costs()&&['costs','Costs & profit','money'],can.costs()&&['settings','Settings','gear']].filter(Boolean);
   $('#side').innerHTML=`<div class="lg">${LOGO}</div>`+items.map(([v,l,ic,b,r])=>`<button class="${act(v)?'on':''}" onclick="${v==='reports'?"stack=[{v:'reports'}];render()":['home','leads','clients','work','chat','msgs','blogs'].includes(v)?(v==='clients'?"filt='all';":'')+`tab('${v}')`:`stack=[{v:'${v}'}];render()`}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${HIC[ic]||ICON[ic]}</svg>${l}${b?`<span class="bd ${r?'r':''}">${b}</span>`:''}</button>`).join('')+`<div class="sp"></div>`;
-  const navOn=(m=>({lead:"leads",convo:"msgs"})[m]||m)((stack[1]||stack[0]).v);$("#nav").innerHTML=tabs.map(([v,l])=>`<button class="${navOn===v?"on":""}" onclick="${v==="clients"?"filt='all';":""}tab('${v}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[v]}</svg>${l}${(n=>n?`<span class="nb ${v==="chat"?"g":""}">${n>99?"99+":n}</span>`:"")(v==="chat"?ttCounts().any:v==="leads"?S.leads.filter(l=>!["Won","Lost"].includes(l.step)&&!l.call&&!l.em&&!l.welcomedAt&&!l.tx).length:v==="msgs"?unreadTotal()+emUnread():0)}</button>`).join("");setBadge();
+  const navOn=(m=>({lead:"leads",convo:"msgs"})[m]||m)((stack[1]||stack[0]).v);$("#nav").innerHTML=tabs.map(([v,l])=>`<button class="${navOn===v?"on":""}" onclick="${v==="clients"?"filt='all';":""}tab('${v}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[v]}</svg>${l}${(n=>n?`<span class="nb ${v==="chat"?"g":""}">${n>99?"99+":n}</span>`:"")(v==="chat"?ttCounts().any:v==="leads"?S.leads.filter(l=>!["Won","Lost"].includes(l.step)&&!l.call&&!l.em&&!l.welcomedAt&&!l.tx&&!txOf(l).tx).length:v==="msgs"?unreadTotal()+emUnread():0)}</button>`).join("");setBadge();
 }
 $("#back").onclick=back;
 document.querySelector("header .logo").onclick=()=>tab("home");
@@ -3430,7 +3430,7 @@ async function loadAll(){const all=[];for(let f=0;;f+=1000){const {data,error}=a
  const W=by("work");const PKD=new Set(S.clients.filter(c=>c.kind==="parked").map(c=>c.id));S.work=W.filter(w=>w.m===NOWM&&!PKD.has(w.cid));
  BL.length=0;by("co").forEach(c=>BL.push(c));
  S.comments={};rows.filter(r=>r.kind==="comments").forEach(r=>S.comments[r.id]=r.data.a);
- S.msgs={};rows.filter(r=>r.kind==="thread").forEach(r=>S.msgs[r.id]=r.data);S.email={};rows.filter(r=>r.kind==="email").forEach(r=>S.email[r.id]=r.data);
+ S.msgs={};rows.filter(r=>r.kind==="thread").forEach(r=>S.msgs[r.id]=r.data);syncTx();S.email={};rows.filter(r=>r.kind==="email").forEach(r=>S.email[r.id]=r.data);
  S.chat=one("doc","chat",{a:[]}).a;setTimeout(ttLoad,0);S.calls=one("doc","calls",{a:[]}).a;S.lost=one("setting","lost",{a:[]}).a;
  const au=one("setting","autos",null);if(au)S.autos=au.a;const pk=one("config","pk",null);if(pk)Object.keys(pk).forEach(k=>PK[k]=pk[k]);
  S.costs={};if(can.costs()){const {data}=await sb.from("costs").select("*");(data||[]).forEach(c=>S.costs[c.client_id]={fee:+c.fee,ads:+c.ads,wl:+c.wl})}
@@ -3452,7 +3452,8 @@ async function start(){
  loaded=true;stack=[{v:"home"}];if(window.__gopen&&role==="owner"){stack=[{v:"home"},{v:"settings",sec:"Connections"}]}render();autosave();if(window.__gmsg)toast(window.__gmsg);
  setInterval(autosave,1500);
  document.addEventListener("visibilitychange",async()=>{if(document.visibilityState==="visible"&&!sheetOpen&&!document.activeElement.matches("input,textarea")){await autosave();await loadAll();render()}});
- sb.channel("thr").on("postgres_changes",{event:"*",schema:"public",table:"records",filter:"kind=eq.thread"},p=>{if(!p.new||!p.new.id)return;const was=S.msgs[p.new.id];S.msgs[p.new.id]=p.new.data;const top=stack[stack.length-1];if(top&&top.v==="convo"&&top.k===p.new.id&&p.new.data.unread){S.msgs[p.new.id].unread=0;smsApi({action:"seen",k:p.new.id})}try{render()}catch(e){}}).subscribe();
+ sb.channel("thr").on("postgres_changes",{event:"*",schema:"public",table:"records",filter:"kind=eq.thread"},p=>{if(!p.new||!p.new.id)return;const was=S.msgs[p.new.id];S.msgs[p.new.id]=p.new.data;syncTx();const top=stack[stack.length-1];if(top&&top.v==="convo"&&top.k===p.new.id&&p.new.data.unread){S.msgs[p.new.id].unread=0;smsApi({action:"seen",k:p.new.id})}try{render()}catch(e){}}).subscribe();
+sb.channel("ldup").on("postgres_changes",{event:"UPDATE",schema:"public",table:"records",filter:"kind=eq.lead"},p=>{const n=p.new&&p.new.data;if(!n)return;const l=S.leads.find(x=>x.id===p.new.id);if(!l)return;let ch=0;["qa","qual","qualAt","txWelcome","seq","em","emails","step"].forEach(f=>{if(n[f]!==undefined&&JSON.stringify(n[f])!==JSON.stringify(l[f])){if(f==="step"&&!/^(New|Contacted)$/.test(n[f]))return;l[f]=n[f];ch=1}});if(ch)try{render()}catch(e){}}).subscribe();
  sb.channel("rec").on("postgres_changes",{event:"INSERT",schema:"public",table:"records",filter:"kind=eq.lead"},async()=>{if(role!=="owner")return;await autosave();await loadAll();render();toast("New lead just came in")}).subscribe();
 }
 function bootLive(){
@@ -3468,7 +3469,7 @@ const NTYPES=[["lead","New leads","Someone fills out a form or a Facebook ad"],[
 let swReg=null;
 if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").then(r=>{swReg=r}).catch(()=>{});navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.bbOpen&&typeof loaded!=="undefined"&&loaded)loadAll().then(()=>render())})}
 function emUnread(){try{return emRows().filter(r=>r.un).length}catch(e){return 0}}
-function setBadge(){try{if(!navigator.setAppBadge)return;const fresh=role==="owner"?(S.leads||[]).filter(l=>!["Won","Lost"].includes(l.step)&&!l.call&&!l.em&&!l.welcomedAt&&!l.tx&&l.at&&Date.now()-new Date(l.at)<864e5).length:0,tt=(()=>{try{return ttCounts().any}catch(e){return 0}})();const n=fresh+unreadTotal()+emUnread()+tt;n>0?navigator.setAppBadge(n):navigator.clearAppBadge()}catch(e){}}
+function setBadge(){try{if(!navigator.setAppBadge)return;const fresh=role==="owner"?(S.leads||[]).filter(l=>!["Won","Lost"].includes(l.step)&&!l.call&&!l.em&&!l.welcomedAt&&!l.tx&&!txOf(l).tx&&l.at&&Date.now()-new Date(l.at)<864e5).length:0,tt=(()=>{try{return ttCounts().any}catch(e){return 0}})();const n=fresh+unreadTotal()+emUnread()+tt;n>0?navigator.setAppBadge(n):navigator.clearAppBadge()}catch(e){}}
 const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const isStandalone=()=>window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 function b64u(s){const p="=".repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from([...b].map(c=>c.charCodeAt(0)))}
@@ -3535,8 +3536,10 @@ async function billRun(cid){const v=parseFloat((document.getElementById("billSpe
  const r=await billcall({action:"bill",cid,spend:v});toast(r.ok?(r.run.status==="charged"?"Charged and receipt sent":"Bill emailed with a pay link"):(r.err||r.error||"Couldn't bill"));billLoad(cid)}
 
 // ===== Leads on a computer: sales command center =====
-function lxStatus(l){const e=l.em||l.welcomedAt,t=l.tx;if(l.step==="Won")return ["Won","g"];if(l.step==="Lost")return ["Lost",""];if(l.call)return [`Call ${fmtD(l.call.day).split(",")[0]} ${l.call.time}`,"g"];if(["Discovery","Proposal"].includes(l.step))return [l.step,"g"];
- const em=(S.email||{})[l.id];if(em&&(em.items||[]).some(i=>i.dir==="in"))return ["Replied","g"];if(e||t)return [`${t?"Texted":"Emailed"} ${fmtS(new Date(t||e))}`,"b"];return ["Not reached","r"]}
+function syncTx(){S.txm={};Object.entries(S.msgs||{}).forEach(([k,T])=>{if(!T||!T.items)return;const o=T.items.filter(i=>i.dir==="out");S.txm[k]={tx:o.length?o[o.length-1].at:null,inb:T.items.some(i=>i.dir==="in")}})}
+const txOf=l=>((S.txm||{})[l.id]||{});
+function lxStatus(l){const e=l.em||l.welcomedAt,t=l.tx||txOf(l).tx;if(l.step==="Won")return ["Won","g"];if(l.step==="Lost")return ["Lost",""];if(l.call)return [`Call ${fmtD(l.call.day).split(",")[0]} ${l.call.time}`,"g"];if(["Discovery","Proposal"].includes(l.step))return [l.step,"g"];
+ const em=(S.email||{})[l.id];if(txOf(l).inb||(em&&(em.items||[]).some(i=>i.dir==="in")))return [l.qual==="serious"?"🔥 Serious":l.qual==="notyet"?"Not ready yet":"Replied",l.qual==="notyet"?"b":"g"];if(e||t)return [`${t?"Texted":"Emailed"} ${fmtS(new Date(t||e))}`,"b"];return ["Not reached","r"]}
 function lxNu(l){const x=(NU.L||[]).find(y=>y.id===l.id);if(!x||!l.email)return "";if(x.stop)return `Follow-up stopped: ${x.stop}`;if(!NU.S||!NU.S.on)return "Follow-up: waiting for you to turn it on";return `Follow-up: email ${Math.min(x.step+1,5)} of 5 next`}
 function lxRows(A){if(!A.length)return `<div class="lxempty">No leads here.</div>`;
  return A.map(l=>{const src=(l.src&&l.src[0])||"",st=lxStatus(l),trade=l.trade||l.ad||((l.answers||[]).find(a=>/type of business/i.test(a.q))||{}).a||"";
@@ -3550,7 +3553,7 @@ function lxRows(A){if(!A.length)return `<div class="lxempty">No leads here.</div
 function lxDetail(l){if(!l)return `<div class="lxempty">Pick a lead to see everything about them.</div>`;const st=lxStatus(l),src=(l.src&&l.src[0])||"Unknown";
  const skip=/^(first name|last name|full name|email|work email|phone|phone number)$/i;const ans=(l.answers||[]).filter(a=>a.a&&!skip.test(a.q));
  const steps=["New","Contacted","Discovery","Proposal","Won","Lost"];
- const tl=[...(l.welcomedAt?[[l.welcomedAt,"Welcome email sent automatically"]]:[]),...(l.emails||[]).map(e=>[e.at,(e.auto?"Dave sent: ":"Emailed: ")+e.subj]),...(l.tx?[[l.tx,"Texted"]]:[]),...(l.call?[[new Date(l.call.day).toISOString(),"Call booked: "+fmtD(l.call.day)+" "+l.call.time]]:[]),...(((S.email||{})[l.id]||{}).items||[]).filter(i=>i.dir==="in").map(i=>[i.at,"They replied: "+(i.snip||i.subj||"")])].filter(x=>x[0]).sort((a,b)=>a[0]<b[0]?1:-1).slice(0,8);
+ const tl=[...(l.welcomedAt?[[l.welcomedAt,"Welcome email sent automatically"]]:[]),...(l.emails||[]).map(e=>[e.at,(e.auto?"Dave sent: ":"Emailed: ")+e.subj]),...(l.tx?[[l.tx,"Texted"]]:[]),...(txOf(l).tx?[[txOf(l).tx,"Texted"]]:[]),...(l.call?[[new Date(l.call.day).toISOString(),"Call booked: "+fmtD(l.call.day)+" "+l.call.time]]:[]),...(((S.email||{})[l.id]||{}).items||[]).filter(i=>i.dir==="in").map(i=>[i.at,"They replied: "+(i.snip||i.subj||"")])].filter(x=>x[0]).sort((a,b)=>a[0]<b[0]?1:-1).slice(0,8);
  return `<div class="lxd"><div class="lxdh"><span class="ldav big">${esc(ini(l.n))}</span><div class="grow"><h2>${esc(l.n)}</h2><span>${esc([l.biz,l.trade||l.ad].filter(Boolean).join(" · ")||"No business name yet")}</span></div><i class="lxpill ${st[1]}">${esc(st[0])}</i></div>
  <div class="lxacts">${l.phone?`<a class="lxbtn p" href="tel:${esc(l.phone)}">${svgI("phone")}Call</a><button class="lxbtn" onclick="textLead('${l.id}')">${svgI("text")}Text</button>`:""}${l.email?`<a class="lxbtn" href="mailto:${esc(l.email)}">${svgI("mail")}Email</a>`:""}<button class="lxbtn" onclick="copyBook('${l.code}')">${svgI("cal")}Booking link</button><button class="lxbtn" onclick="go('lead',{id:'${l.id}'})">Full page</button></div>
  <div class="lxstage">${steps.map(s=>`<button class="${l.step===s?"on":""} ${s==="Won"?"w":s==="Lost"?"l":""}" onclick="lxStep('${l.id}','${s}')">${s}</button>`).join("")}</div>
@@ -3566,7 +3569,7 @@ function lxList(L){const T=phLeadSets(L).concat([["won","Won",L.filter(l=>l.step
  return A.sort((a,b)=>(a.days||0)-(b.days||0))}
 function lxPaint(){const L=S.leads||[],A=lxList(L);if(!A.find(l=>l.id===LD.sel))LD.sel=(A[0]||{}).id;const r=document.getElementById("lxrows"),d=document.getElementById("lxdet");if(r)r.innerHTML=lxRows(A);if(d)d.innerHTML=lxDetail(L.find(l=>l.id===LD.sel))}
 function lxDesk(L){if(!NU.at&&!NU.busy)setTimeout(nuLoad,0);const T=phLeadSets(L).concat([["won","Won",L.filter(l=>l.step==="Won")]]),f=LD.pf||"todo",A=lxList(L);if(!A.find(l=>l.id===LD.sel))LD.sel=(A[0]||{}).id;
- const m30=L.filter(l=>l.days<30),reached=L.filter(l=>l.em||l.welcomedAt||l.tx||l.call),calls=L.filter(l=>l.call),prop=L.filter(l=>l.step==="Proposal"),now=new Date(),won=L.filter(l=>l.step==="Won"&&(!l.wonAt||new Date(l.wonAt).getMonth()===now.getMonth()));
+ const m30=L.filter(l=>l.days<30),reached=L.filter(l=>l.em||l.welcomedAt||l.tx||txOf(l).tx||l.call),calls=L.filter(l=>l.call),prop=L.filter(l=>l.step==="Proposal"),now=new Date(),won=L.filter(l=>l.step==="Won"&&(!l.wonAt||new Date(l.wonAt).getMonth()===now.getMonth()));
  const fun=[["New this month",m30.length,""],["Reached",reached.length,""],["Calls booked",calls.length,""],["Proposals",prop.length,""],["Won",won.length,"g"]];
  const bySrc={};m30.forEach(l=>{const k=((l.src&&l.src[0])||"Not tagged").replace("Facebook lead ad","Facebook");bySrc[k]=(bySrc[k]||0)+1});const SB=Object.entries(bySrc).sort((a,b)=>b[1]-a[1]).slice(0,4),mx=Math.max(1,...SB.map(x=>x[1]));
  const srcs=[...new Set(L.map(l=>(l.src&&l.src[0])||"Not tagged"))];
@@ -3922,7 +3925,7 @@ function teamBar(){const ppl=["lead","web","dom","masuum"];return `<div class="t
  return `<button class="tb" onclick="wTeam('${k}')"><span class="tbn">${esc(PEOPLE[k].n)}</span><span class="tbt"><i style="width:${pc}%"></i></span><span class="tbs">${d} of ${a.length}${o?` · <b style="color:var(--red)">${o} behind</b>`:""}</span></button>`}).join("")}</div>`}
 function teamHome(){const nm=PEOPLE[role].n.split(" ")[0],g=(h=>h<12?"Good morning":h<17?"Good afternoon":"Good evening")(new Date().getHours());
  const all=S.work.filter(w=>w.m===NOWM),mine=all.filter(mineW),md=mine.filter(w=>w.done).length,over=all.filter(isOver),u=unreadTotal()+emUnread(),k=ttCounts(),q=role==="web"?wQueue():[];
- const nr=S.leads.filter(l=>!["Won","Lost"].includes(l.step)&&!l.call&&!l.em&&!l.welcomedAt&&!l.tx);
+ const nr=S.leads.filter(l=>!["Won","Lost"].includes(l.step)&&!l.call&&!l.em&&!l.welcomedAt&&!l.tx&&!txOf(l).tx);
  const kick={dom:"Domains, social & keeping everyone on track",lead:"Google Ads & the team",web:"Websites & publishing"}[role];
  const tiles=[
   role==="web"?[q.length,"Ready to publish","webQueue()",0,q.length?"r":"g"]:[nr.length,"Leads not reached","tab('leads')",0,nr.length?"r":"g"],
