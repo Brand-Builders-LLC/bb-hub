@@ -2136,7 +2136,7 @@ function bookCall(lid,day,time,kind){const l=S.leads.find(x=>x.id===lid);l.step=
 setTimeout(()=>{},0);
 const FUBUSY={1:[[540,660],[840,930]],2:[[480,600],[780,900]],3:[[600,690],[900,990]],4:[[540,630],[720,810]],5:[[480,570],[810,960]]};
 const CALS=[["alex@gobrandbuilders.com","Brand Builders · new calls book here",true],["alex@fencingunlimited.com","Fencing Unlimited estimates & Cahaba appointments",true],["alexharris81@gmail.com","Personal",true]];
-const BK={len:30,start:540,end:1020,notice:24,ahead:14,between:15};
+const BK={len:30,start:600,end:1080,notice:24,ahead:14,between:15};
 S.msgs={};
 function thr(k){return S.msgs[k]=S.msgs[k]||{items:[],unread:0}}
 function addMsg(k,m){const T=thr(k);T.items.push(m);if(m.dir==="in")T.unread++;}
