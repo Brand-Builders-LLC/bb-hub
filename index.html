@@ -1760,6 +1760,7 @@ button.pgti{cursor:pointer;transition:transform .08s,background .12s}button.pgti
 .ttfull .ttctl>*{flex:none}.ttfull .ttctl input[type=date]{max-width:140px}
 }
 .cvh{min-height:44px}@media(min-width:701px){.cvh h1{color:#fff}.cvh .s{color:#c9d1cc}}
+.qast{font-style:normal;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;margin-left:8px;vertical-align:middle;background:#eef1ef;color:#334}.qast.g{background:#1DB954;color:#05130b}.qast.a{background:#fff3d6;color:#7a5300}.qast.r{background:#ffe1e1;color:#a11}.qast.x{background:#eee;color:#666}
 </style>
 </head>
 <body><div id="bgtopo" aria-hidden="true"></div>
@@ -2386,6 +2387,10 @@ function ldBody(L,STG){if(!L.length)return `<div class="empty">No leads match.</
  const vis=L.filter(l=>l.step!=="Lost").sort((x,y)=>pri(x)-pri(y)||(pri(x)===0?y.days-x.days:x.days-y.days));
  const lost=L.length-vis.length;
  return `<div class="ldgrid">${vis.map(ldCard).join("")}</div>${lost?`<div class="s" style="margin-top:8px">${lost} lost lead${lost>1?"s":""} hidden. <a href="#" onclick="LD.view='list';render();return false" style="color:var(--grn);font-weight:700">See them in the list</a></div>`:""}`}
+function qaCard(l){const q=l.qa||{},T=(S.msgs||{})[l.id]||{};if(!l.qual&&!Object.keys(q).length)return "";
+ const st={serious:["🔥 Serious","g"],notyet:["Not ready yet","a"],handoff:["Needs you","r"],done:["Not interested","x"],asking:["Dave is asking","b"]}[l.qual]||["Dave is asking","b"];
+ const rows=[["Looking for",q.wants],["Has a website",q.hasSite],["Crew",q.crew],["Revenue",q.revenue],["Next year goal",q.goal],["Marketing / month",q.budget],["Timeline",q.timeline]].filter(r=>r[1]);
+ return `<h3>Dave's fit check <i class="qast ${st[1]}">${st[0]}</i></h3><div class="lxbox"><div class="lxkv">${rows.map(r=>`<span>${r[0]}</span><b>${esc(r[1])}</b>`).join("")||'<span>So far</span><b>Waiting on answers</b>'}</div>${T.handoff?`<div class="s" style="margin-top:8px;white-space:normal">Dave handed this to you: ${esc(T.handoff.why||"")}</div>`:""}<button class="lxbtn" style="margin-top:10px" onclick="go('convo',{k:'${l.id}'})">${svgI("text")}Open the texts</button></div>`}
 function lead(p){
   seedMsgs();const l=S.leads.find(x=>x.id===p.id);emSeen(l.id);const T=thr(l.id);
   const ST=["New","Contacted","Discovery","Proposal","Won"],ci=ST.indexOf(l.step),lost=l.step==="Lost";
@@ -3489,7 +3494,7 @@ async function nPref(k,btn){const sub=await pushSub();if(!sub)return;const {data
 async function nTest(btn){if(btn)btn.disabled=true;try{const {data:{session}}=await sb.auth.getSession();const r=await fetch(SB_URL+"/functions/v1/notify",{method:"POST",headers:{"Content-Type":"application/json",authorization:"Bearer "+session.access_token},body:JSON.stringify({type:"test",title:"You're all set",body:"This is how new leads, booked calls and replies will show up.",url:"/"})});const j=await r.json();toast(j.sent?"Test sent. Look for the banner.":"Test didn't go out: "+(j.error||"no device found"))}catch(e){toast("Test failed")}if(btn)btn.disabled=false}
 const _renderN=render;render=function(){_renderN();if(loaded&&document.getElementById("ncard"))fillN()};
 function meSheet(){const nm=(typeof meU!=="undefined"&&meU&&meU.name)||"Alex",em=(typeof meU!=="undefined"&&meU&&meU.email)||"";openSheet(`<div class="mesh"><span class="lav">${esc(ini(nm))}</span><h2>${esc(nm)}</h2><div class="s">${esc(em)}</div><button class="btn" style="width:100%;margin-top:22px" onclick="closeSheet();go('settings',{sec:'Notifications'})">Notifications</button><button class="btn p" style="width:100%;margin-top:10px" onclick="signOut()">Sign out</button><button class="btn" style="width:100%;margin-top:10px" onclick="closeSheet()">Close</button></div>`)}
-function textLead(id){const l=S.leads.find(x=>x.id===id);const m=fillMsg(S.autos[0].msg,l);if(ISPH()){location.href="sms:"+l.phone.replace(/[^\d+]/g,"")+"?&body="+encodeURIComponent(m)}else{navigator.clipboard&&navigator.clipboard.writeText(m);toast("Welcome text copied. Send it to "+l.phone+" from your phone.")}if(!l.texted){l.texted=new Date();if(l.step==="New")l.step="Contacted";render()}}
+function textLead(id){if(!window.PREVIEW&&typeof sb!=="undefined"&&sb){go('convo',{k:id});return}const l=S.leads.find(x=>x.id===id);const m=fillMsg(S.autos[0].msg,l);if(ISPH()){location.href="sms:"+l.phone.replace(/[^\d+]/g,"")+"?&body="+encodeURIComponent(m)}else{navigator.clipboard&&navigator.clipboard.writeText(m);toast("Welcome text copied. Send it to "+l.phone+" from your phone.")}if(!l.texted){l.texted=new Date();if(l.step==="New")l.step="Contacted";render()}}
 const _render=render;render=function(){if(!loaded&&!SEED)return;_render();};
 // ---------- Google connection (support@ sends email, alex@ calendar) ----------
 
@@ -3551,7 +3556,7 @@ function lxDetail(l){if(!l)return `<div class="lxempty">Pick a lead to see every
  <div class="lxstage">${steps.map(s=>`<button class="${l.step===s?"on":""} ${s==="Won"?"w":s==="Lost"?"l":""}" onclick="lxStep('${l.id}','${s}')">${s}</button>`).join("")}</div>
  <div class="lxbox"><div class="lxkv"><span>Phone</span><b>${l.phone?`<a href="tel:${esc(l.phone)}">${esc(l.phone)}</a>`:"–"}</b><span>Email</span><b>${l.email?`<a href="mailto:${esc(l.email)}">${esc(l.email)}</a>`:"–"}</b><span>Location</span><b>${esc([l.city,l.state,l.zip].filter(Boolean).join(", ")||"–")}</b><span>Came from</span><b>${esc(src)}${l.campaign?` · ${esc(l.campaign)}`:""}</b><span>Came in</span><b>${l.at?fmtD(new Date(l.at)):"–"}</b></div></div>
  ${l.note||(l.needs||[]).length?`<h3>What they said</h3><div class="lxbox quote">${l.note?esc(l.note):""}${(l.needs||[]).length?`<div class="lxneeds">${l.needs.map(n=>`<em>${esc(n)}</em>`).join("")}</div>`:""}</div>`:""}
- ${ans.length?`<h3>Their form answers</h3><div class="lxbox"><div class="lxkv">${ans.map(a=>`<span>${esc(a.q.replace(/\?$/,""))}</span><b>${esc(a.a)}</b>`).join("")}</div></div>`:""}
+ ${qaCard(l)}${ans.length?`<h3>Their form answers</h3><div class="lxbox"><div class="lxkv">${ans.map(a=>`<span>${esc(a.q.replace(/\?$/,""))}</span><b>${esc(a.a)}</b>`).join("")}</div></div>`:""}
  <h3>Your notes</h3><textarea class="lxnotes" placeholder="Anything you learn on a call: what they need, budget, timing…" oninput="lxNote('${l.id}',this.value)">${esc(l.notes||"")}</textarea>
  <h3>Timeline</h3><div class="lxbox">${tl.length?tl.map(([d,t])=>`<div class="lxtl"><i></i><span>${esc(t)}</span><em>${fmtS(new Date(d))}</em></div>`).join(""):`<div class="s">Nothing yet.</div>`}${lxNu(l)?`<div class="lxnu">${svgI("mail")}${esc(lxNu(l))}</div>`:""}</div></div>`}
 let lxNT;function lxNote(id,v){const l=S.leads.find(x=>x.id===id);if(!l)return;l.notes=v;clearTimeout(lxNT);lxNT=setTimeout(()=>{try{autosave()}catch(e){}},800)}
